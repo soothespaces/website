@@ -45,7 +45,9 @@ select ok(
 -- An admin's location wins: re-running the seed's insert leaves that space alone.
 insert into public.spaces (slug, building_slug, name, source, is_listed)
 select 'test-seed-links-space', slug, 'Test Space', 'manual', true
-from public.buildings limit 1;
+from public.buildings
+where place_kind = 'campus'
+limit 1;
 
 insert into public.space_locations (space_id, floor, room_number, created_by)
 select id, 1, '1001', 'admin@umich.edu' from public.spaces where slug = 'test-seed-links-space';
