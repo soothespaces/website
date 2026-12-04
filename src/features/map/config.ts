@@ -3,9 +3,11 @@ import type { ResolvedTheme } from "@/lib/use-resolved-theme";
 // The id the campus map registers under in <MapProvider>.
 export const CAMPUS_MAP_ID = "campus";
 
-// Central Ann Arbor and the U-M campuses: [west, south, east, north].
+// Central Ann Arbor, the U-M campuses, and the public libraries and cafes
+// that sit outside that box (Malletts Creek, Briarwood, Zeeb Road, east
+// Washtenaw). [west, south, east, north]. The opening view stays on campus.
 export const CAMPUS_BOUNDS: [number, number, number, number] = [
-  -83.785, 42.248, -83.678, 42.318,
+  -83.852, 42.23, -83.655, 42.322,
 ];
 
 export const CAMPUS_MIN_ZOOM = 12;

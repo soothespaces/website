@@ -176,8 +176,10 @@ const SECTIONS = [
         </ul>
         <p>
           We do not sell personal information, and we do not use it for
-          advertising. We do not take crowd levels from Google Popular Times or
-          by scraping Google Maps.
+          advertising. A typical busyness chart, when a place has one, is
+          Google Maps&apos; usual crowd level for that whole place. It is not a
+          live count, it is not tied to your account, and the app does not
+          scrape Google Maps while you use it.
         </p>
       </>
     ),

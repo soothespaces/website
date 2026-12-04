@@ -4,6 +4,7 @@ import { spaceTitle } from "@/features/spaces";
 import { HeartFilledIcon } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
+import { busynessPlace } from "@/features/map/busyness-places";
 import { useMapState } from "@/features/map/map-state";
 import type { MapData } from "@/features/map/use-map-data";
 import { useSession } from "@/lib/auth/use-session";
@@ -54,6 +55,14 @@ function spotFor(favorite: Favorite, data: MapData) {
     return { key: `space:${favorite.id}`, name: spaceTitle(space), selection: { kind: "space" as const, slug: space.slug } };
   }
   if (favorite.buildingSlug) {
+    const place = busynessPlace(favorite.buildingSlug);
+    if (place) {
+      return {
+        key: `building:${favorite.id}`,
+        name: place.shortName,
+        selection: { kind: "building" as const, slug: place.slug, recordNumber: null, name: place.shortName },
+      };
+    }
     const building = data.buildingsBySlug.get(favorite.buildingSlug);
     if (!building) return null;
     return {

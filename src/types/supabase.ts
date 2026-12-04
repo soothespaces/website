@@ -196,6 +196,7 @@ export type Database = {
           lng: number | null;
           name: string;
           official_id: string | null;
+          place_kind: string;
           ramp_access: string | null;
           short_name: string | null;
           slug: string;
@@ -215,6 +216,7 @@ export type Database = {
           lng?: number | null;
           name: string;
           official_id?: string | null;
+          place_kind?: string;
           ramp_access?: string | null;
           short_name?: string | null;
           slug: string;
@@ -233,6 +235,7 @@ export type Database = {
           lng?: number | null;
           name?: string;
           official_id?: string | null;
+          place_kind?: string;
           ramp_access?: string | null;
           short_name?: string | null;
           slug?: string;

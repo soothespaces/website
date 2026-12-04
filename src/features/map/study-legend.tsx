@@ -45,6 +45,18 @@ export function StudyLegend() {
             <span>Not a study building</span>
           </li>
         </ul>
+        <h2 className="pt-1 text-xs font-medium tracking-wide text-muted-foreground">NOT U-M</h2>
+        <ul className="flex flex-col gap-1.5">
+          <li className="flex items-center gap-2 text-sm">
+            <span aria-hidden="true" className="size-3 shrink-0 rotate-45 border-2 border-foreground bg-card" />
+            <span>Public library</span>
+          </li>
+          <li className="flex items-center gap-2 text-sm">
+            <span aria-hidden="true" className="size-3 shrink-0 rounded-full border-2 border-foreground bg-card" />
+            <span>Cafe</span>
+          </li>
+        </ul>
+        <p className="text-xs text-muted-foreground">Typical busyness only</p>
       </div>
     </section>
   );

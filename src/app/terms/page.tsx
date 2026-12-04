@@ -196,10 +196,20 @@ const SECTIONS = [
           present the map data as your own.
         </p>
         <p>
-          We do not take crowd levels from Google Popular Times. Scraping Google
-          Maps would break Google&apos;s terms, so the site does not do it. Live
-          busyness, where we have it, comes from Waitz for that building or from
-          recent check-ins. It describes the place, and it can lag.
+          Where a place has a typical busyness chart, that chart is Google
+          Maps&apos; usual crowd level for the whole place. The chart is
+          labeled &ldquo;Typical busyness from Google Maps.&rdquo; It is not a
+          live count, and it does not say how a room or a floor feels. The app
+          does not scrape Google Maps while you use it. Live busyness, where we
+          have it, comes from Waitz for that building or from recent check-ins.
+          It describes the place, and it can lag.
+        </p>
+        <p>
+          Some pins are public libraries and cafes in Ann Arbor. They are not
+          University of Michigan buildings. For those places the site lists a
+          name, an address, and a typical busyness chart when Google Maps has
+          one for the whole place. It does not list hours, noise, light,
+          seating, or access for them.
         </p>
       </>
     ),

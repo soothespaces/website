@@ -5,6 +5,8 @@ import { CheckInHereButton } from "@/features/check-in/check-in-here";
 import { FloorSwitcher } from "@/features/map/panel/floor-switcher";
 import { useMapState } from "@/features/map/map-state";
 import type { PanelScreenProps } from "@/features/side-view/builtin-screens";
+import { busynessPlace } from "@/features/map/busyness-places";
+import { BusynessPanel } from "./busyness-panel";
 import { buildingSubtitle } from "./copy";
 import { BuildingFacts, buildingEntrances } from "./facts";
 import { BuildingHeader } from "./header";
@@ -25,6 +27,11 @@ export function BuildingPanelScreen({ route }: PanelScreenProps) {
   const failed = useBuildingLoadFailed(slug);
 
   if (route.kind !== "building") return null;
+
+  const place = busynessPlace(slug);
+  if (place) {
+    return <BusynessPanel place={place} onBack={canGoBack ? back : clear} onClose={clear} />;
+  }
 
   const known = slug ? data.buildingsBySlug.get(slug) : undefined;
   const recordNumber = route.recordNumber ?? known?.recordNumber ?? null;
