@@ -1,7 +1,11 @@
-// Public libraries and cafes in Ann Arbor. They are not U-M buildings.
-// Coordinates and street addresses come from OpenStreetMap (retrieved
-// 2026-12-04). The only crowd fact the app will show is a typical Google
-// Maps curve on building_popular_times, and only when a row exists.
+// Ann Arbor District Library branches, plus cafes a student can actually
+// reach: downtown Ann Arbor (including central campus) and the Plymouth Road
+// strip beside North Campus. That strip is the outer limit. Cafes farther
+// out (Zeeb, Westgate, Briarwood, Washtenaw toward Ypsilanti) are omitted.
+// These places are not U-M buildings. Coordinates and street addresses come
+// from OpenStreetMap (retrieved 2026-12-04). The only crowd fact the app
+// will show is a typical Google Maps curve on building_popular_times, and
+// only when a row exists.
 
 export type BusynessVenue = "library" | "cafe";
 
@@ -71,57 +75,12 @@ export const BUSYNESS_PLACES: readonly BusynessPlace[] = [
     venue: "cafe",
   },
   {
-    slug: "starbucks-ann-arbor-saline",
-    name: "Starbucks",
-    shortName: "Starbucks on Ann Arbor-Saline Road",
-    address: "3141 Ann Arbor-Saline Road, Ann Arbor",
-    lat: 42.2414024,
-    lng: -83.7680244,
-    venue: "cafe",
-  },
-  {
     slug: "starbucks-plymouth",
     name: "Starbucks",
     shortName: "Starbucks on Plymouth Road",
     address: "2793 Plymouth Road, Ann Arbor",
     lat: 42.302901,
     lng: -83.7057173,
-    venue: "cafe",
-  },
-  {
-    slug: "starbucks-waters",
-    name: "Starbucks",
-    shortName: "Starbucks on Waters Road",
-    address: "2000 West Waters Road, Ann Arbor",
-    lat: 42.2436499,
-    lng: -83.7696695,
-    venue: "cafe",
-  },
-  {
-    slug: "starbucks-washtenaw",
-    name: "Starbucks",
-    shortName: "Starbucks on Washtenaw Avenue",
-    address: "3601 Washtenaw Avenue, Ann Arbor",
-    lat: 42.255706,
-    lng: -83.6880809,
-    venue: "cafe",
-  },
-  {
-    slug: "starbucks-washtenaw-east",
-    name: "Starbucks",
-    shortName: "Starbucks on East Washtenaw Avenue",
-    address: "4585 Washtenaw Avenue, Ann Arbor",
-    lat: 42.2522924,
-    lng: -83.6691535,
-    venue: "cafe",
-  },
-  {
-    slug: "starbucks-zeeb",
-    name: "Starbucks",
-    shortName: "Starbucks on Zeeb Road",
-    address: "120 South Zeeb Road, Ann Arbor",
-    lat: 42.2859716,
-    lng: -83.8393001,
     venue: "cafe",
   },
   {
@@ -149,15 +108,6 @@ export const BUSYNESS_PLACES: readonly BusynessPlace[] = [
     address: "3393 Plymouth Road, Ann Arbor",
     lat: 42.3049518,
     lng: -83.694649,
-    venue: "cafe",
-  },
-  {
-    slug: "sweetwaters-westgate",
-    name: "Sweetwaters Coffee & Tea",
-    shortName: "Sweetwaters at Westgate",
-    address: "2503 Jackson Avenue, Ann Arbor",
-    lat: 42.2787343,
-    lng: -83.78293,
     venue: "cafe",
   },
   {

@@ -205,7 +205,8 @@ const SECTIONS = [
           It describes the place, and it can lag.
         </p>
         <p>
-          Some pins are public libraries and cafes in Ann Arbor. They are not
+          Some pins are Ann Arbor District Library branches, and cafes in
+          downtown Ann Arbor or along Plymouth Road by North Campus. They are not
           University of Michigan buildings. For those places the site lists a
           name, an address, and a typical busyness chart when Google Maps has
           one for the whole place. It does not list hours, noise, light,
