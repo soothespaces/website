@@ -9,8 +9,8 @@ select plan(5);
 
 select is(
   (select count(*)::int from public.buildings where place_kind = 'busyness'),
-  21,
-  'public libraries and cafes are loaded'
+  15,
+  'public libraries and nearby cafes are loaded'
 );
 
 select is(
@@ -22,7 +22,7 @@ select is(
       and lat is not null
       and lng is not null
       and address is not null),
-  21,
+  15,
   'busyness places are pins with an address and no campus footprint'
 );
 

@@ -18,26 +18,63 @@ test("every busyness place is a pin inside the map, with nothing else claimed", 
     assert.equal("hours" in place, false);
     assert.equal("features" in place, false);
   }
-  assert.equal(BUSYNESS_PLACES.length, 21);
+  assert.equal(BUSYNESS_PLACES.length, 15);
+  assert.equal(BUSYNESS_PLACES.filter((place) => place.venue === "cafe").length, 10);
   assert.equal(isBusynessPlace("aadl-downtown"), true);
   assert.equal(isBusynessPlace("harold-t-and-vivian-b-shapiro-library"), false);
+  for (const slug of [
+    "starbucks-zeeb",
+    "starbucks-waters",
+    "starbucks-washtenaw",
+    "starbucks-washtenaw-east",
+    "starbucks-ann-arbor-saline",
+    "sweetwaters-westgate",
+  ]) {
+    assert.equal(isBusynessPlace(slug), false, slug);
+  }
 });
 
-test("the bounds reach past the old campus box for outlying branches and cafes", () => {
+test("cafes stay in downtown or on the Plymouth Road edge of North Campus", () => {
+  const downtown = { lat: 42.2807, lng: -83.748 };
+  const northCampus = { lat: 42.291, lng: -83.716 };
+  for (const place of BUSYNESS_PLACES.filter((entry) => entry.venue === "cafe")) {
+    const nearest = Math.min(km(place, downtown), km(place, northCampus));
+    assert.ok(nearest < 2.6, `${place.slug} is ${nearest.toFixed(2)} km out`);
+  }
+  const plymouth = BUSYNESS_PLACES.filter((place) => place.slug.endsWith("plymouth"));
+  assert.deepEqual(
+    plymouth.map((place) => place.slug).sort(),
+    ["starbucks-plymouth", "sweetwaters-plymouth"],
+  );
+});
+
+test("the bounds still cover Malletts Creek without the far cafes", () => {
   const malletts = BUSYNESS_PLACES.find((place) => place.slug === "aadl-malletts-creek");
-  const zeeb = BUSYNESS_PLACES.find((place) => place.slug === "starbucks-zeeb");
-  const east = BUSYNESS_PLACES.find((place) => place.slug === "starbucks-washtenaw-east");
   assert.ok(malletts && malletts.lat < 42.248);
-  assert.ok(zeeb && zeeb.lng < -83.785);
-  assert.ok(east && east.lng > -83.678);
+  assert.ok(malletts.lat > south);
+  assert.ok(west > -83.85, "the map no longer reaches Zeeb Road");
+  assert.ok(east < -83.67, "the map no longer reaches east Washtenaw");
 });
 
 test("search finds a cafe by street and does not list them when the query is empty", () => {
   assert.deepEqual(matchBusynessPlaces("  "), []);
+  assert.deepEqual(matchBusynessPlaces("zeeb"), []);
   assert.deepEqual(
-    matchBusynessPlaces("zeeb").map((place) => place.slug),
-    ["starbucks-zeeb"],
+    matchBusynessPlaces("plymouth").map((place) => place.slug).sort(),
+    ["starbucks-plymouth", "sweetwaters-plymouth"],
   );
   assert.equal(venueLabel("library"), "Public library");
   assert.equal(venueLabel("cafe"), "Cafe");
 });
+
+function km(
+  a: { lat: number; lng: number },
+  b: { lat: number; lng: number },
+): number {
+  const dLat = ((a.lat - b.lat) * Math.PI) / 180;
+  const dLng = ((a.lng - b.lng) * Math.PI) / 180;
+  const lat = ((a.lat + b.lat) * Math.PI) / 360;
+  const x = dLng * Math.cos(lat) * 6371;
+  const y = dLat * 6371;
+  return Math.hypot(x, y);
+}
