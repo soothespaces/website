@@ -9,6 +9,7 @@ import { DragHandleIcon } from "@/components/ui/icons";
 import { useFavorites, type Favorite, type FavoriteTarget } from "@/lib/data/favorites";
 import { isOpenNow, openStatus } from "@/lib/data/opening-hours";
 import { useRoomSlots } from "@/lib/data/room-slots";
+import { busynessPlace } from "@/features/map/busyness-places";
 import { useMapState } from "@/features/map/map-state";
 import { cx } from "@/lib/cx";
 import { useStudyPreferences } from "@/lib/settings/settings-provider";
@@ -460,6 +461,11 @@ function RoomsFree({ slug, from, onCount }: { slug: string; from: Date; onCount:
 
 function openItem(item: RotationItem, push: ReturnType<typeof useMapState>["push"], data: ReturnType<typeof useMapState>["data"]) {
   if (item.wholeBuilding && item.buildingSlug) {
+    const place = busynessPlace(item.buildingSlug);
+    if (place) {
+      push({ kind: "building", slug: place.slug, name: place.shortName });
+      return;
+    }
     const building = data.buildingsBySlug.get(item.buildingSlug);
     push({
       kind: "building",
@@ -508,6 +514,27 @@ function toRotationItem(
     };
   }
   if (!favorite.buildingSlug) return null;
+  const place = busynessPlace(favorite.buildingSlug);
+  if (place) {
+    return {
+      favorite,
+      name: place.shortName,
+      place: place.venue === "library" ? "Public library" : "Cafe",
+      wholeBuilding: true,
+      buildingSlug: place.slug,
+      spaceId: null,
+      slug: null,
+      target: { kind: "building", buildingSlug: place.slug },
+      catalog: {
+        id: `building:${place.slug}`,
+        name: place.shortName,
+        building_slug: place.slug,
+        lat: place.lat,
+        lng: place.lng,
+        building: { slug: place.slug, lat: place.lat, lng: place.lng },
+      },
+    };
+  }
   const building = buildings.get(favorite.buildingSlug);
   const name = building?.shortName || building?.name || "Saved building";
   return {

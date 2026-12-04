@@ -40,7 +40,7 @@ export const HELP_TOPICS: HelpTopic[] = [
       {
         question: "Where does the information come from?",
         answer:
-          "Official features, such as natural light or whiteboards, come from the U-M Library. Noise, light and busyness come from students' check-ins. When nothing recent has been reported, a space says so instead of guessing.",
+          "Official features, such as natural light or whiteboards, come from the U-M Library. Noise, light, and how busy a campus space is right now come from students' check-ins. When nothing recent has been reported, a space says so instead of guessing. A typical busyness chart, when one is shown, is Google Maps' usual crowd level for the whole place. Public libraries and cafes in Ann Arbor are not U-M buildings. For those, the site lists a name, an address, and that typical chart when Google has one. It does not list hours, noise, light, seating, or access for them.",
       },
     ],
   },

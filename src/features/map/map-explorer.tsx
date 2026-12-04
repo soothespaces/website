@@ -19,6 +19,8 @@ import { ROOM_AVAILABILITY_HIT_LAYER, RoomAvailabilityPin } from "./layers/floor
 import { normalizeRoomNumber, propertyRoomNumber } from "./layers/room-match";
 import { entranceFloorName as floorName } from "@/features/side-view/building/copy";
 import { useRoomsData } from "@/features/side-view/rooms-map/rooms-data";
+import { busynessPlace, BUSYNESS_PLACES, type BusynessPlace } from "./busyness-places";
+import { BusynessPins } from "./layers/busyness-pins";
 import { SpacePins } from "./layers/space-pins";
 import { LayersPanel } from "./layers-panel";
 import { MarkerFocusGuard } from "./marker-focus-guard";
@@ -96,6 +98,16 @@ export function MapExplorer() {
     function show(target: MapSelection) {
       if (!map) return;
       if (target.kind === "building") {
+        const place = target.slug ? busynessPlace(target.slug) : null;
+        if (place) {
+          map.easeTo({
+            center: [place.lng, place.lat],
+            zoom: Math.max(map.getZoom(), 16),
+            padding,
+            duration,
+          });
+          return;
+        }
         const bounds = request.bounds ?? (target.recordNumber ? boundsOfBuilding(target.recordNumber) : null);
         const fit = bounds ? map.cameraForBounds(bounds, { padding, maxZoom: 18 }) : null;
         const ours = target.slug ? buildingsBySlug.get(target.slug) : undefined;
@@ -214,6 +226,10 @@ export function MapExplorer() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [entrance, setEntrance]);
 
+  function onSelectPlace(place: BusynessPlace) {
+    select({ kind: "building", slug: place.slug, recordNumber: null, name: place.shortName }, { replace: true });
+  }
+
   function onSelectSpot(spot: SpaceSpot) {
     if (spot.key.startsWith("space:")) {
       select({ kind: "space", slug: spot.spaces[0].slug }, { replace: true });
@@ -263,6 +279,13 @@ export function MapExplorer() {
       <CurbRampLayer colors={colors} visible={layers.curbRamps} />
       <EntranceLayer entrances={entrances} colors={colors} visible={layers.entrances} />
       {layers.spaces ? <SpacePins spots={spots} selectedKey={selectedSpotKey} onSelect={onSelectSpot} /> : null}
+      {layers.places ? (
+        <BusynessPins
+          places={BUSYNESS_PLACES}
+          selectedSlug={selectedBuilding?.slug && busynessPlace(selectedBuilding.slug) ? selectedBuilding.slug : null}
+          onSelect={onSelectPlace}
+        />
+      ) : null}
       <MarkerFocusGuard />
 
       {entrance ? <EntrancePopup entrance={entrance} onClose={() => setEntrance(null)} /> : null}

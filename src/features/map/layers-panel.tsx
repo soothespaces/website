@@ -11,10 +11,12 @@ export type LayerToggles = {
   entrances: boolean;
   curbRamps: boolean;
   spaces: boolean;
+  places: boolean;
 };
 
-const OPTIONS: { key: keyof LayerToggles; label: string; hint?: string; swatch: "pin" | "door" | "ramp" | "campus" }[] = [
+const OPTIONS: { key: keyof LayerToggles; label: string; hint?: string; swatch: "pin" | "door" | "ramp" | "campus" | "place" }[] = [
   { key: "spaces", label: "Study spaces", swatch: "pin" },
+  { key: "places", label: "Libraries and cafes", hint: "Not part of U-M. Typical busyness only.", swatch: "place" },
   { key: "entrances", label: "Accessible entrances", hint: "Filled: automatic door", swatch: "door" },
   { key: "curbRamps", label: "Curb ramps", swatch: "ramp" },
   { key: "campus", label: "Campus detail", hint: "Paths, lawns and buildings from U-M", swatch: "campus" },
@@ -36,6 +38,13 @@ function Swatch({ kind }: { kind: (typeof OPTIONS)[number]["swatch"] }) {
       return <span aria-hidden="true" className={`${base} h-1 w-3.5 rounded-full bg-primary`} />;
     case "campus":
       return <span aria-hidden="true" className={`${base} size-3.5 rounded-sm border border-muted-foreground/50 bg-muted`} />;
+    case "place":
+      return (
+        <span aria-hidden="true" className={`${base} flex items-center gap-0.5`}>
+          <span className="size-2.5 rotate-45 border-2 border-foreground bg-card" />
+          <span className="size-2.5 rounded-full border-2 border-foreground bg-card" />
+        </span>
+      );
   }
 }
 

@@ -284,6 +284,7 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
     entrances: true,
     curbRamps: true,
     spaces: true,
+    places: true,
   });
   const [floorChoice, setFloorChoice] = useState<{ building: string; floor: number | null } | null>(null);
   const [userMoved, setUserMoved] = useState(false);

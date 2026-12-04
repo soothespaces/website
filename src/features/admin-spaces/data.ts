@@ -1,4 +1,5 @@
 import "server-only";
+import { isBusynessPlace } from "@/features/map/busyness-places";
 import { floorsFor, type TaggableFloor } from "@/features/admin-photos/data";
 import { createClient } from "@/lib/supabase/server";
 import type { AdminSpace, Ring, SpaceLocation } from "./space";
@@ -19,7 +20,9 @@ export async function getSpaceBuildings(): Promise<SpaceBuilding[]> {
   const supabase = await createClient();
   const { data, error } = await supabase.from("buildings").select("slug, name, short_name, lat, lng").order("name");
   if (error) throw new Error(`Couldn't read buildings: ${error.message}`);
-  const buildings = data.map(({ short_name, ...b }) => ({ ...b, shortName: short_name?.trim() || null, floors: floorsFor(b.slug) }));
+  const buildings = data
+    .filter((building) => !isBusynessPlace(building.slug))
+    .map(({ short_name, ...b }) => ({ ...b, shortName: short_name?.trim() || null, floors: floorsFor(b.slug) }));
   return [...buildings.filter((b) => b.floors.length), ...buildings.filter((b) => !b.floors.length)];
 }
 

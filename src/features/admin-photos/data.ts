@@ -1,4 +1,5 @@
 import "server-only";
+import { isBusynessPlace } from "@/features/map/busyness-places";
 import { floors } from "@/features/floor-alignment/floors";
 import { plansByBuilding } from "@/features/map/floor-plan-index";
 import { createClient } from "@/lib/supabase/server";
@@ -34,7 +35,9 @@ export async function getBuildingOptions(): Promise<BuildingOption[]> {
   const { data, error } = await supabase.from("buildings").select("slug, name").order("name");
   if (error) throw new Error(`Couldn't read buildings: ${error.message}`);
   const plans = taggableFloors();
-  const options = data.map((b) => ({ ...b, floors: plans.get(b.slug) ?? [] }));
+  const options = data
+    .filter((building) => !isBusynessPlace(building.slug))
+    .map((b) => ({ ...b, floors: plans.get(b.slug) ?? [] }));
   return [...options.filter((b) => b.floors.length), ...options.filter((b) => !b.floors.length)];
 }
 
