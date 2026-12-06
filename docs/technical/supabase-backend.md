@@ -258,8 +258,8 @@ create index on private.check_ins (user_id, created_at desc);
 ```
 
 - `on delete set null` for users: deleting an account keeps the aggregate stable and
-  leaves the row with no link to anyone. **Open question** (cascade is the other
-  option).
+  leaves the row with no link to anyone. Decided 2026-12-06 with
+  [Deleting an account](#deleting-an-account).
 - No free text, and nothing about the person, per ADR 0007.
 
 ### `public.user_settings` (WP2)
@@ -309,6 +309,29 @@ user can see their own check-in history. Migration
   `building_slug`, and `position` for "My order" (lower first). Each space or building
   can be saved once per user. Owner-only RLS for select, insert, update and delete,
   like `user_settings`; `anon` has no access.
+
+### Deleting an account (added 2026-12-06)
+
+Migration `20261206200000_delete_my_account.sql` adds `public.delete_my_account()`,
+`security definer`, executable by `authenticated` only, no arguments. It raises
+`42501` without a signed-in user, otherwise deletes the caller's own rows and then
+`auth.users where id = auth.uid()`. The app calls it from a Server Action with the
+user's session (`src/features/account/actions.ts`), so the secret key never enters
+the app runtime. Deleting an account that is already gone is not an error.
+
+| Table | On delete |
+|---|---|
+| `auth.users` | Deleted. Supabase's `auth.identities`, `sessions`, `mfa_factors`, `one_time_tokens` and the OAuth/WebAuthn tables cascade, so the next Google sign-in creates a new user with a new id |
+| `public.user_settings` | Deleted (explicitly, and `on delete cascade`) |
+| `public.favorites` | Deleted (explicitly, and `on delete cascade`), demo rows included |
+| `private.check_ins` | Kept with `user_id = null` (explicitly, and `on delete set null`). Public totals don't change; `my_check_in_history()` no longer returns them |
+| `private.admins` | Untouched. Keyed by email, so an admin who signs up again with the same address is still an admin |
+| `floor_alignments.aligned_by`, `photos.uploaded_by`, `space_locations.created_by` | Untouched. Admin emails on team content, no foreign key to `auth.users` |
+| `storage.objects.owner` | No foreign key to `auth.users` on current Supabase Storage, so an admin's uploads stay |
+
+After deleting, the action signs out like `/auth/signout`, and the browser clears
+every `soothe-`, `soothespaces:` and `sb-` key from local and session storage
+(`src/features/account/client-state.ts`) before a full reload of `/?account=deleted`.
 
 ### Opening hours and Google places (added 2026-10-09)
 
@@ -443,6 +466,7 @@ than `auth.uid()` so Postgres evaluates it once per query instead of once per ro
 | `submit_check_in()` | no execute | execute | |
 | `check_in_summary()`, `check_in_overview()` | execute | execute | |
 | `hook_before_user_created()` | no execute | no execute | Called by `supabase_auth_admin` only |
+| `delete_my_account()` | no execute | execute | Deletes only the caller's account |
 
 Reference tables:
 
@@ -896,13 +920,15 @@ supabase/migrations/
   20261019030000_space_editor.sql          admin    hand edits to spaces, space_locations
   20261020060000_hide_photo_uploader.sql   admin    anon can't read photos.uploaded_by
   20261020060100_check_in_where_only.sql   WP2      a check-in needs only Where (SOS-137)
+  20261206200000_delete_my_account.sql     WP2      delete_my_account() for "Delete account"
 supabase/tests/
   mvp_backend.test.sql                     shared   pgTAP, run by `supabase test db`
   bookable_items.test.sql, photo_placement.test.sql, hours_and_google.test.sql,
   building_entrances.test.sql, classroom_meetings.test.sql,
   own_history_and_favorites.test.sql, printers.test.sql, classrooms.test.sql,
   admin_photos.test.sql, space_editor.test.sql, photo_uploader.test.sql,
-  check_in_where_only.test.sql, seed_space_links.test.sql
+  check_in_where_only.test.sql, seed_space_links.test.sql,
+  delete_my_account.test.sql
                                            per-migration checks
 ```
 
@@ -978,7 +1004,8 @@ MVP tables beyond what's above.
 
 1. mguide noise mapping: `moderate` → `conversational` and `social` → `loud`? (WP3)
 2. Exactly `@umich.edu`, or also subdomains like `@med.umich.edu`? (WP4)
-3. Account deletion: anonymize check-ins (`set null`, proposed) or delete them? (WP4)
+3. ~~Account deletion: anonymize check-ins (`set null`, proposed) or delete them?~~
+   Anonymize: see [Deleting an account](#deleting-an-account). (WP4)
 4. Minimum count before per-value distributions are shown? (WP4)
 5. Room check-ins roll up into the parent space's summary: not for the MVP? (WP4, WP5)
 6. Building base list: mguide's 466 with official fields layered on top by
