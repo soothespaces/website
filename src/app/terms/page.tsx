@@ -119,9 +119,10 @@ const SECTIONS = [
         <p>
           You give the project permission to store your check-in and to show it
           to the public only as part of those anonymous totals, for as long as
-          we keep the row. You can ask us to delete your rows, as described in
-          the privacy policy. Deleting them removes them from totals going
-          forward.
+          we keep the row. If you delete your account, the rows stay in those
+          totals with no link to you. You can ask us to remove your rows
+          instead, before you delete the account, as described in the privacy
+          policy. Removing them takes them out of totals going forward.
         </p>
       </>
     ),
@@ -238,8 +239,8 @@ const SECTIONS = [
     title: "Stopping or ending use",
     body: (
       <p>
-        You may stop using the site at any time, and you may ask us to delete
-        your account. We may stop operating the project, or remove a feature.
+        You may stop using the site at any time, and you may delete your
+        account in Account preferences. We may stop operating the project, or remove a feature.
         It is a class project with a fixed team, not an ongoing University
         service.
       </p>
@@ -252,8 +253,8 @@ const SECTIONS = [
       <p>
         If these terms change, we will update the date at the top of this page.
         Continuing to use the site after that date means you accept the updated
-        terms. If you do not accept them, stop using the site and ask us to
-        delete your account.
+        terms. If you do not accept them, stop using the site and delete your
+        account.
       </p>
     ),
   },

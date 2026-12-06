@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ContentPage } from "@/components/content-page";
 import { ROUTES } from "@/lib/site";
 
-export const LEGAL_UPDATED = "2026-10-08";
-export const LEGAL_UPDATED_LABEL = "October 8, 2026";
+export const LEGAL_UPDATED = "2026-12-06";
+export const LEGAL_UPDATED_LABEL = "December 6, 2026";
 
 // Uniqnames from docs/product/overview.md. UM addresses are uniqname@umich.edu.
 export const TEAM_CONTACTS = [
@@ -50,9 +50,10 @@ export function LegalContact() {
       <p>
         Soothe Spaces is maintained by Tanner Aslan, Gjonpjer Kola, Calvin Yi,
         and Mark Zhu, students at the University of Michigan. To ask about the
-        privacy policy or the terms of service, or to delete an account and
-        the check-ins tied to it, email the team from the @umich.edu address
-        on that account:
+        privacy policy or the terms of service, or to remove the check-ins
+        tied to your account, email the team from the @umich.edu address on
+        that account. You can delete the account itself in Account
+        preferences.
       </p>
       <ul>
         {TEAM_CONTACTS.map((person) => (
@@ -63,8 +64,9 @@ export function LegalContact() {
         ))}
       </ul>
       <p>
-        Do not post a deletion request in a public place. Include the email
-        address on the account so we can tell the request is yours.
+        Do not post a removal request in a public place. Include the email
+        address on the account so we can tell the request is yours, and send
+        it before you delete the account.
       </p>
     </>
   );
