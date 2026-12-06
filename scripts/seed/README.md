@@ -14,6 +14,7 @@ for the design.
 | `fetch.mjs` | Pulls every source into `raw/`. |
 | `build.mjs` | `raw/` + `overrides.json` to `supabase/seed.sql`, one `-- @section` per table group. |
 | `section.mjs` | Prints chosen sections of `seed.sql` as one transaction, to load a single part. |
+| `check-locations.mjs` | Checks every seeded `space_locations` room against the floor-plan GeoJSON in `public/floor-plans/`; exits 1 on a room the map can't color. Run it after changing `overrides.json` `spaceRooms` or a floor's readings. |
 
 ## Refresh the snapshots
 
