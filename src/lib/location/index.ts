@@ -42,7 +42,7 @@ export interface OneShotPositionResult {
   errorMessage?: string;
 }
 
-const PRE_PROMPT_STORAGE_KEY = "soothespaces:location-pre-prompt-acknowledged";
+export const PRE_PROMPT_STORAGE_KEY = "soothespaces:location-pre-prompt-acknowledged";
 const EARTH_RADIUS_METERS = 6_371_000;
 
 /**

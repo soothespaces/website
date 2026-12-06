@@ -4,9 +4,9 @@
 export const LOCATION_DISMISS_MS = 7 * 24 * 60 * 60 * 1000;
 export const LOCATION_SHOW_DELAY_MS = 4_000;
 
-const DISMISS_KEY = "soothespaces:location-prompt-dismissed-until";
-const DENIED_KEY = "soothespaces:location-prompt-denied";
-const VISIT_KEY = "soothespaces:location-prompt-shown";
+export const DISMISS_KEY = "soothespaces:location-prompt-dismissed-until";
+export const DENIED_KEY = "soothespaces:location-prompt-denied";
+export const VISIT_KEY = "soothespaces:location-prompt-shown";
 
 export type LocationPromptPermission = "unknown" | "prompt" | "granted" | "denied";
 
