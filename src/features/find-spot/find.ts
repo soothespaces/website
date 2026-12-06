@@ -10,8 +10,6 @@ import { buildCandidates, freeRoomsNow, roomsForSpace, type RoomRow } from "./ca
 
 /** The best pick plus up to three more for "Try another". */
 export const PICKS = 4;
-/** How many top places get a LibCal check when a group needs a room. */
-const ROOM_SHORTLIST = 8;
 /** At most this many buildings are asked about rooms, in parallel. */
 const ROOM_BUILDINGS = 3;
 
@@ -93,7 +91,8 @@ export async function findSpotNow(input: FindInput, loaders: FindLoaders): Promi
 
   const busyness = await settleWithin(loaders.busyness(input.now), timeout, null, loaders.onError);
   const base = { hoursBySlug: input.hoursBySlug, busynessByBuilding: busyness, origin: input.origin, now: input.now };
-  const first = findSpots(buildCandidates(pool, base), context, { limit: ROOM_SHORTLIST });
+  // Ranked in full: a group's room space can sit below open areas until LibCal is read.
+  const first = findSpots(buildCandidates(pool, base), context, { limit: pool.length });
 
   const group = input.groupSize;
   if (first.mode !== "open" || (group !== "2_3" && group !== "4_plus")) {
@@ -103,7 +102,7 @@ export async function findSpotNow(input: FindInput, loaders: FindLoaders): Promi
   const rows = await settleWithin(loaders.roomRows(), timeout, null, loaders.onError);
   if (!rows || rows.length === 0) return { mode: first.mode, picks: first.picks.slice(0, PICKS) };
 
-  // Ask LibCal only about buildings near the top that have rooms for these places.
+  // Ask LibCal only about the best-placed buildings with rooms for these places.
   const buildings: string[] = [];
   for (const pick of first.picks) {
     const slug = pick.space.building?.slug;

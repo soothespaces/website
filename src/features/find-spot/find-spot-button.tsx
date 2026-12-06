@@ -82,7 +82,7 @@ export function FindSpot({ catalog }: { catalog: HomeCatalog }) {
         return;
       }
       if (current.error) {
-        setState({ kind: "error", message: "Study spaces failed to load.", reload: true });
+        setState({ kind: "error", message: "Couldn’t pick a spot: study spaces didn’t load.", reload: true });
         return;
       }
       const now = new Date();

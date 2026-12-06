@@ -216,6 +216,23 @@ describe("spotReason", () => {
     assert.ok(parts.includes("a room is free"));
   });
 
+  it("names a louder level only when it was asked for, or for a group", () => {
+    const talky = candidate("x", OPEN_LATE, { space: { noise: "conversational" } });
+    assert.equal(spotReason(talky, [], "just_me", "open"), "Open until 2 AM");
+    assert.equal(spotReason(talky, ["conversational"], "just_me", "open"), "OK to talk, open until 2 AM");
+    assert.equal(spotReason(talky, [], "2_3", "open"), "OK to talk, open until 2 AM");
+  });
+
+  it("puts a free room early for a group", () => {
+    const reason = spotReason(
+      candidate("x", OPEN_LATE, { freeRooms: 1, space: { noise: "conversational", daylight: "bright_daylight" } }),
+      [],
+      "4_plus",
+      "open",
+    );
+    assert.equal(reason, "OK to talk, a room is free, natural light, open until 2 AM");
+  });
+
   it("falls back to a plain line when nothing is known", () => {
     assert.equal(spotReason(candidate("x", { kind: "closed", minutesUntilOpen: null, opensAt: null }), [], null, "later"), "A good place to study");
   });

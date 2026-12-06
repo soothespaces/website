@@ -56,7 +56,19 @@ function Card({ session, pick }: { session: FindSession; pick: FoundSpot }) {
   // Focus the result after the space screen has put focus on its title, then
   // fill the live region.
   useEffect(() => {
-    const frame = requestAnimationFrame(() => headingRef.current?.focus({ preventScroll: true }));
+    // The title's focus may have scrolled the phone sheet past the card.
+    // Back to the top, so Back and the card both show.
+    const frame = requestAnimationFrame(() => {
+      headingRef.current?.focus({ preventScroll: true, focusVisible: true } as FocusOptions);
+      const card = cardRef.current;
+      if (!card) return;
+      // The card sits just under the toolbar, so the top of each panel scroller shows it.
+      for (let node = card.parentElement; node && node !== document.body; node = node.parentElement) {
+        if (node.scrollTop > 0) node.scrollTop = 0;
+        if (node.hasAttribute("data-map-sheet")) break;
+      }
+      card.scrollIntoView({ block: "nearest" });
+    });
     const timer = setTimeout(() => setAnnouncement(findSpotAnnouncement(session, pick)), ANNOUNCE_DELAY_MS);
     return () => {
       cancelAnimationFrame(frame);
@@ -93,9 +105,9 @@ function Card({ session, pick }: { session: FindSession; pick: FoundSpot }) {
       ref={cardRef}
       aria-labelledby={headingId}
       data-find-spot-card={slug}
-      className="flex flex-col gap-2 rounded-lg border border-input bg-muted/40 px-3 py-2.5"
+      className="relative flex flex-col gap-2 rounded-lg border border-input bg-muted/40 px-3 py-2.5"
     >
-      <div className="flex items-start gap-2">
+      <div className="flex items-start gap-2 pr-8">
         <TargetIcon className="mt-0.5 text-primary" />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <h2 id={headingId} ref={headingRef} tabIndex={-1} className="text-sm font-semibold break-words">
@@ -109,22 +121,23 @@ function Card({ session, pick }: { session: FindSession; pick: FoundSpot }) {
           ) : null}
           <p className="text-sm break-words">{pick.reason}</p>
         </div>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          shape="circle"
-          aria-label="Hide suggestion"
-          onClick={hide}
-          className="-mt-1 -mr-1.5"
-        >
-          <CloseIcon />
-        </Button>
       </div>
       {total > 1 ? (
         <Button variant="outline" size="sm" onClick={tryAnother} className="self-start">
           Try another
         </Button>
       ) : null}
+      {/* Last in tab order, after Try another; drawn in the corner. */}
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        shape="circle"
+        aria-label="Hide suggestion"
+        onClick={hide}
+        className="absolute top-1 right-1"
+      >
+        <CloseIcon />
+      </Button>
       <p role="status" className="sr-only">
         {announcement}
       </p>

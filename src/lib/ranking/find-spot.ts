@@ -166,10 +166,16 @@ const FEATURE_ORDER: MatchReasonKey[] = [
   "near_entrance",
 ];
 
-function noisePhrase(noise: string | null | undefined, groupSize: GroupSize | null | undefined): string | null {
+/** Quiet places always say so. Louder ones only when asked for, or for a group. */
+function noisePhrase(
+  noise: string | null | undefined,
+  groupSize: GroupSize | null | undefined,
+  matched: readonly MatchReasonKey[],
+): string | null {
   if (noise === "quiet") return "quiet";
   if (noise === "low_noise") return "low noise";
-  if (noise === "conversational" && needsRoom(groupSize)) return "OK to talk";
+  if (noise === "conversational" && (needsRoom(groupSize) || matched.includes("conversational"))) return "OK to talk";
+  if (noise === "loud" && matched.includes("loud")) return "lively";
   return null;
 }
 
@@ -213,7 +219,7 @@ export function spotReason<T extends CatalogSpace>(
   mode: FindSpotMode,
 ): string {
   const view = toRankableSpace(candidate.space);
-  const noise = noisePhrase(view.noise, groupSize);
+  const noise = noisePhrase(view.noise, groupSize, matched);
   // Daylight is worth saying even when it wasn't asked for.
   const keys = view.daylight === "bright_daylight" && !matched.includes("natural_light") ? [...matched, "natural_light" as const] : matched;
   const features = FEATURE_ORDER.filter((key) => keys.includes(key))
@@ -230,7 +236,7 @@ export function spotReason<T extends CatalogSpace>(
   // Priority order. `slot` is where the part sits in the sentence.
   const wanted: [number, string | null][] = [
     [0, noise],
-    [2, room],
+    [0.5, room],
     [1, features[0] ?? null],
     [3, busy],
     [1.5, features[1] ?? null],
