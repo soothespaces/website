@@ -5,6 +5,9 @@
 #
 # Seed parts come from supabase/seed.sql via scripts/seed/section.mjs and run
 # in one transaction. "photos" runs scripts/photos/import.mjs.
+# "demo_data" loads (or reloads) simulated check-ins and favorites from
+# scripts/demo/generate.mjs, all with is_demo = true; "demo_data_remove"
+# deletes every is_demo row. See docs/technical/demo-data.md.
 #
 # Needs repository secrets:
 #   SUPABASE_DB_URL      Postgres connection string for seed parts. Use the
@@ -34,6 +37,8 @@ on:
           - building_entrances
           - google
           - all
+          - demo_data
+          - demo_data_remove
 
 concurrency:
   group: load-production
@@ -52,6 +57,7 @@ jobs:
           node-version: 22
 
       - name: Check supabase/seed.sql matches scripts/seed
+        if: ${{ !startsWith(inputs.part, 'demo_data') }}
         run: |
           node scripts/seed/build.mjs
           git diff --exit-code supabase/seed.sql
@@ -65,10 +71,15 @@ jobs:
             echo "::error::Add the SUPABASE_DB_URL repository secret first."
             exit 1
           fi
-          node scripts/seed/section.mjs "$PART" > part.sql
+          case "$PART" in
+            demo_data) node scripts/demo/generate.mjs > part.sql ;;
+            demo_data_remove) node scripts/demo/generate.mjs --remove > part.sql ;;
+            *) node scripts/seed/section.mjs "$PART" > part.sql ;;
+          esac
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f part.sql
 
       - name: Row counts
+        if: ${{ !startsWith(inputs.part, 'demo_data') }}
         env:
           DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
@@ -86,6 +97,12 @@ jobs:
             union all select 'classroom_characteristics', count(*) from public.classroom_characteristics
             union all select 'printers', count(*) from public.printers
             union all select 'photos', count(*) from public.photos" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Demo data check
+        if: ${{ startsWith(inputs.part, 'demo_data') }}
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/demo/check.sql | tee -a "$GITHUB_STEP_SUMMARY"
 
   photos:
     if: inputs.part == 'photos'
