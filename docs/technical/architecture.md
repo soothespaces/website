@@ -56,6 +56,74 @@ It draws nothing yet; once `floor_plans.corners` is filled, it renders each plan
 from the `floor-plans` bucket as an image source at those corners, from
 `FLOOR_PLAN_MIN_ZOOM` (17, where selecting a building lands) up.
 
+## Installable app and offline
+
+The site is an installable web app (PWA). The pieces:
+
+- **Manifest:** `src/app/manifest.ts`, served at `/manifest.webmanifest`. It opens on
+  `/map` (the landing page is for first-time visitors), in its own window
+  (`standalone`), in the light `--background` color. `layout.tsx` adds the
+  `theme-color` meta tags for light and dark, the Apple touch icon and the iOS
+  web-app title.
+- **Icons:** `public/icons/` (192, 512, maskable 512) and `public/apple-touch-icon.png`
+  (180), drawn from the logo mark in `src/components/logo.tsx` by
+  `node scripts/pwa/icons.mjs`. Rerun it when the logo changes and commit the PNGs.
+- **Service worker:** `public/sw.js`, hand-written, no library. It is registered by
+  `ServiceWorkerRegistration` (`src/features/pwa/service-worker.tsx`, rendered by the
+  site header) in production builds only; under `next dev` it unregisters any worker
+  left over from a local `npm start` and deletes its caches. `next.config.ts` serves
+  `/sw.js` with `Cache-Control: no-cache`, and it is registered with
+  `updateViaCache: "none"`, so any edit to it reaches browsers on their next page
+  load.
+- **Install button:** Preferences has an "Install the app" section
+  (`src/features/pwa/install-app-section.tsx`). Chrome and Edge get a button that
+  opens the browser's install dialog; iPhone and iPad get "Share, then Add to Home
+  Screen"; Safari on a Mac gets "File, then Add to Dock". Other browsers, and the
+  installed app itself, see nothing. Chrome's automatic install banner is
+  suppressed, so nothing pops up uninvited.
+
+### Caching rules
+
+| Request | Strategy | Cache (entry cap) |
+|---|---|---|
+| `/_next/static/*` (hashed JS, CSS, fonts) | cache first | `soothe-static` (400) |
+| Page loads of `/`, `/map`, `/help`, `/privacy`, `/terms`, `/settings`, `/offline` | network first; the copy is kept, keyed without the query | `soothe-pages` (20) |
+| Other page loads, including `/login` and `/admin/*` | network; the `/offline` page if that fails; never stored | none |
+| `/campus-map/*`, `/floor-plans/*` (GeoJSON in `public/`) | network first, copy kept for offline | `soothe-map-data` (80) |
+| `api.maptiler.com`, `tiles.openfreemap.org` (styles, tiles, glyphs, sprites) | network first, copy kept for offline | `soothe-tiles` (800) |
+| Manifest, icons, favicon | stale while revalidate | `soothe-shell` (30) |
+| Everything else | not handled: the browser fetches it as if there were no worker | none |
+
+"Everything else" includes, on purpose: anything that isn't a GET (sign-out, check-ins,
+Server Actions); `/auth/*` (the OAuth callback must reach the server exactly once);
+`/api/*`; Next's RSC requests; and every other origin, which means **all Supabase
+traffic** (REST, RPC, auth, storage). Nothing that depends on who is signed in is
+stored. The cached pages are prerendered and identical for everyone; the account
+menu and anything personal are drawn in the browser. A page that starts rendering
+per-user HTML on the server must come off the `PAGES` list in `sw.js`.
+
+Network first means an online visitor always gets the current deploy; the stored copy
+is only used when the network fails. Because spaces, busyness and check-ins come
+from Supabase, offline the map shows the basemap, campus detail and floor plans the
+person has already viewed, but no study-space list.
+
+Install stores `/offline` and every `/_next/static` file it references, plus the icons
+and manifest. Pages loaded before the worker took control send it the list of what
+they already fetched (`soothe:cache-resources`), so the map someone opens on their
+first visit is already available offline.
+
+Cache names carry a version: `VERSION` for the build-dependent caches (shell, static,
+pages) and `DATA_VERSION` for the map caches. Bump one in `sw.js` when its caches
+must be thrown away (a new layout, or a rule that stored something it shouldn't
+have); the new worker calls `skipWaiting()` and `clients.claim()`, and on activate
+deletes every `soothe-*` cache it doesn't use. Old build assets in `soothe-static`
+are dropped oldest-first by the entry cap.
+
+To test: `npm run build && npm start`, open `/map`, reload once, then DevTools →
+Network → Offline and reload. DevTools → Application → Service workers shows the
+worker; "Cache storage" shows the caches. Next's `experimental.useOffline` is not
+used.
+
 ## Open questions
 
 - ~~Map rendering library~~: decided, MapLibre GL + react-map-gl + OpenStreetMap
