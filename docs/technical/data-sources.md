@@ -651,6 +651,89 @@ and the basemap and curb ramps into `public/campus-map/*.geojson`;
 The map draws the basemap, curb ramps and accessible doors (see
 [Architecture § Campus map](architecture.md#campus-map)).
 
+## 14. Study spaces outside the Library (added 2026-12-06)
+
+Audit on 2026-12-06, before this pass: 466 buildings, 58 spaces (47 listed: 34 Library,
+13 mguide) in 19 buildings; 31 of the 47 had hours for the current week, all 47 a noise
+level. Nothing was left to take from the existing sources: mguide's `study-spots.json`
+still has the same 24 spaces and the Library's Find a Study Space the same 34. The
+official `department` records (§ 8) would list residence hall lounges, but
+apibuilder.studentlife.umich.edu's TLS certificate had expired on 2026-12-06, so they
+weren't fetched. These sources were added instead; `scripts/seed/fetch-spaces.mjs`
+snapshots the first two into `scripts/seed/raw/spaces/` (with its own `SOURCES.md`),
+separate from `fetch.mjs` so a refresh doesn't shift every other snapshot or trigger
+the Seed snapshot workflow:
+
+- **ITS Campus Computing Sites**
+  ([computer labs map](https://its.umich.edu/computing/computers-software/campus-computing-sites/computer-labs-map)).
+  The list page names 142 sites and links each to a page (`its.umich.edu/sites/node/{id}`)
+  with its room, location notes, weekly hours, access (`Public`, `All valid Mcard`,
+  `Residents Only`, reservation-only…), computers, services (printing, scanning,
+  adjustable-height tables…) and a **noise level** (`Low`, `Medium`, `High`). The fetch
+  reads every page that isn't print-only (103 on 2026-12-06), one a second.
+- **University Unions** ([uunions.umich.edu](https://uunions.umich.edu/spaces-places/)).
+  The Spaces & Places page describes named lounges in the Michigan Union, the Michigan
+  League and Pierpont Commons in prose; each building's page lists its weekly hours.
+- **LibCal groupings** already in `raw/libcal-items.json` (§ 10): North Campus study
+  rooms and seats that had bookable items but no space.
+- **Library CMS rooms** already in `raw/umich-library-cms.json` (§ 12): seat counts
+  for Find a Study Space entries, and Hatcher North 206.
+
+`overrides.json` `officialSpaces` picks the spaces by hand (31, all Central or North
+Campus) and `build.mjs` fills them from the snapshots. Rules:
+
+- Names, summaries and descriptions are the source's words. An ITS space's
+  description lists its access, computers and services; dated holiday notes are left
+  out. Floors come from the source's own words ("on the first floor"), the room number
+  (3021 is on floor 3), the LibCal items, or the CMS floor; otherwise null.
+- Noise: ITS `Low` → `low_noise`, `Medium` → `conversational`, `High` → `loud`. A noise
+  level or feature taken from Unions prose names the exact quote it rests on ("established
+  the lounge as a quiet space" → `quiet`, "generous windows" → `natural_light`), and
+  the build fails if the quote isn't in the snapshot. Nothing else is inferred, so most
+  Unions and LibCal spaces have no noise level.
+- Features: ITS printing → `printing`, scanning → `scanners`, any workstations →
+  `computers` (printing is dropped where a note says the printers were retired);
+  linked LibCal items → `bookable` (and `computers` for "Collaboration Computers"
+  groupings), with seats = the rooms' capacities or one per seat.
+- Hours: ITS sites get their own weekly hours (`access = 'mcard'` for "All valid
+  Mcard" sites); the three Unions buildings get their weekly hours as building hours.
+  Like Google's, they're a regular week with no end date, so they count for 120 days
+  from the fetch and don't know about holidays. Rows are `source = 'manual'` (the
+  table allows no other new value without a migration) with the provider in the label,
+  "Regular hours (ITS Campus Computing Sites)", and the page in `source_url`; the
+  Hours panel credits the provider from the label.
+- Spaces are `source = 'manual'` for the same reason, with `source_url` set. Spaces
+  added in the admin editor keep their `manual-` slugs, and only those can be deleted
+  there; the admin shows the others as "From an official U-M page".
+- Left out: ITS's residence hall sites (all "Residents Only"), departmental and
+  reservation-only labs with no public hours, the Fishbowl's classrooms (classes
+  reserve them), the Shapiro, Hatcher and Music Library computing areas (the Library's
+  own spaces already cover them), the Unions' reflection rooms and the League's outdoor
+  garden.
+
+| Source | Spaces |
+|---|---|
+| University Unions | Michigan Union Study Lounge, All-Season Courtyard, Willis Ward Lounge; Michigan League Underground; Pierpont Commons Piano Lounge (with its ITS page), Atrium, Commons Corner |
+| ITS Campus Computing Sites | Angell Hall Courtyard (Fishbowl); Michigan Union Tap Room and Computing Site (B620); Pierpont Commons Computing Site (BC08); Shapiro Knox Center adaptive technology site; Science Learning Center (Chemistry 1720) and its USB 2165 satellite; School of Social Work B700; Ford School (Weill Hall 3117); Blau Hall 4521; Palmer Commons 3021; SEAS Public Computer Lab (Dana 3313); FXB CAEN Lab (B085); Ford Robotics Building 3000 and GG Brown 2570 (both also LibCal) |
+| LibCal | GG Brown 2502 Collaboration Computers; LBME 1210 Student Conference Room, Huddle Spaces (1300B, 1300C), 1200 Collaboration Computers; FXB First Floor Student Conference Spaces; NCRC Building 28 Student Space (G129); CSRB 2204 Hoteling Space; BBB 1695 Collaboration Pod |
+| Library CMS | Hatcher North 206 (conversational, bookable, monitors, wheelchair accessible, 30 seats) |
+
+After: 89 spaces (78 listed) in 33 buildings; 68 of the 78 have hours for the week
+of 2026-12-07 and 65 a noise level. The ten without hours are three mguide spaces and
+seven LibCal-only North Campus spaces whose buildings no source gives hours for.
+
+**Hatcher fixes in the same pass.** Hatcher had no hours at all: the CMS's "Hatcher
+Library North" and "Hatcher Library South" building records only hold 2019 periods,
+so every Hatcher space and the building got no rows, and because Hatcher is a Library
+building its Google hours were skipped too. lib.umich.edu shows the "Hatcher Library"
+CMS *location*'s hours, which are current; `overrides.json` `libraryHoursPlaces` now
+points both names there (and `spaceHoursPlaces` points the Clark Library seating area
+at the Clark Library's own hours), and the build fails if a Library space ends up with
+no hours on the snapshot date. Hatcher's ramp text, "he south entrance, facing the
+Clements Library…", is truncated in the official apibuilder record itself (mguide's
+copy is an older, different text); `buildingTextFixes` restores the "T" and fails the
+build once U-M fixes the source.
+
 ## Gaps relative to what the app needs
 
 1. **Study-space coverage is still the biggest gap, though much less blank than it
