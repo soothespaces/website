@@ -32,13 +32,23 @@ export function formatPeriodDate(date: string): string {
   );
 }
 
-function creditFor(source: string): string {
-  return SOURCE_CREDIT[source] ?? source;
+/**
+ * Who published a period's hours. Seeded `manual` rows name their publisher
+ * in the label: "Regular hours (University Unions)".
+ */
+function creditFor(period: HoursSourcePeriod): string {
+  if (period.source === "manual") return /\(([^)]+)\)$/.exec(period.label ?? "")?.[1] ?? "the source listed";
+  return SOURCE_CREDIT[period.source] ?? period.source;
+}
+
+/** A regular week with no end date: Google's, or one copied from a page like ITS's. */
+function isRegularWeek(period: HoursSourcePeriod): boolean {
+  return period.source === "google" || (period.source === "manual" && /^Regular hours \(/.test(period.label ?? ""));
 }
 
 function periodRange(period: HoursSourcePeriod): string | null {
-  // Google's valid_from/valid_until is the cache window, not a real term.
-  if (period.source === "google") return null;
+  // A regular week's valid_from/valid_until is the cache window, not a real term.
+  if (isRegularWeek(period)) return null;
   const start = formatPeriodDate(period.validFrom);
   if (period.validFrom === period.validUntil) return start;
   return `${start} – ${formatPeriodDate(period.validUntil)}`;
@@ -67,14 +77,14 @@ export function hoursSourceNote(periods: readonly HoursSourcePeriod[]): string |
   );
   const lines = ordered.map(periodLine).filter((line) => line.length > 0);
   if (!lines.length) return null;
-  const sources = [...new Set(ordered.map((period) => period.source).filter((source) => source.length > 0))];
-  if (sources.length === 0) return lines.join(" ");
-  if (sources.length === 1) return `${lines.join(" ")} From ${creditFor(sources[0]!)}.`;
+  const credits = [...new Set(ordered.filter((period) => period.source.length > 0).map(creditFor))];
+  if (credits.length === 0) return lines.join(" ");
+  if (credits.length === 1) return `${lines.join(" ")} From ${credits[0]}.`;
   return ordered
     .map((period) => {
       const line = periodLine(period);
       if (!line) return "";
-      return period.source ? `${line} From ${creditFor(period.source)}.` : line;
+      return period.source ? `${line} From ${creditFor(period)}.` : line;
     })
     .filter((line) => line.length > 0)
     .join(" ");

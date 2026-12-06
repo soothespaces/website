@@ -92,6 +92,20 @@ test("Google hours omit the cache window, and a one-day range is a single date",
   assert.equal(hoursSourceNote([]), null);
 });
 
+test("hours copied from an official page credit the publisher the label names", () => {
+  assert.equal(
+    hoursSourceNote([
+      {
+        label: "Regular hours (ITS Campus Computing Sites)",
+        validFrom: "2026-12-06",
+        validUntil: "2027-04-05",
+        source: "manual",
+      },
+    ]),
+    "Regular hours (ITS Campus Computing Sites). From ITS Campus Computing Sites.",
+  );
+});
+
 test("periods are named in date order, and a single day is not a range", () => {
   assert.equal(
     hoursSourceNote([
