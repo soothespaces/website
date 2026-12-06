@@ -2,6 +2,7 @@
 
 import { useEffect, useId, type KeyboardEvent } from "react";
 import { Skeleton } from "@/components/ui/feedback";
+import { FindSpotCard } from "@/features/find-spot";
 import { useMapState } from "@/features/map/map-state";
 import type { PanelRoute } from "@/features/side-view/panel-route";
 import type { SpaceListDensity } from "@/features/spaces";
@@ -173,6 +174,7 @@ export function SpaceScreen({ route }: { route: PanelRoute; density: SpaceListDe
         backLabel={spaceBackLabel(parent ?? (building ? { kind: "building", slug: building.slug } : undefined), buildingDisplayName(building))}
         onBack={onBack}
       />
+      <FindSpotCard slug={route.id} />
       {!detail.loaded ? (
         <div role="status">
           <span className="sr-only">Loading photo…</span>

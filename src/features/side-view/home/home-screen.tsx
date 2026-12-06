@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { BackIcon } from "@/components/ui/icons";
 import { ErrorNote } from "@/components/ui/error-note";
 import { Skeleton } from "@/components/ui/feedback";
+import { FindSpot } from "@/features/find-spot";
 import { SpaceSearchField } from "@/features/spaces";
 import { EMPTY_SPACE_FILTERS, spaceFiltersActive } from "@/features/map/space-filters";
 import { useMapState } from "@/features/map/map-state";
@@ -53,6 +54,7 @@ export function HomeScreen({ density }: PanelScreenProps) {
         </div>
       ) : (
         <>
+          <FindSpot catalog={catalog} />
           <GroupSize />
           <QuickChips />
           {catalog.loaded && catalog.error ? (

@@ -293,6 +293,41 @@ export function nextClose(hours: OpeningHours | null, now: Date): string | null 
   return `Closes ${WEEKDAY_SHORT[close.weekday]} ${closeClock(close.minute)}`;
 }
 
+/**
+ * Where `now` sits in the hours, in minutes. "Find me a spot" ranks on this.
+ * - open: `minutesLeft` until this continuous stretch ends, or null when it
+ *   stays open past the days we can see (a 24-hour building).
+ * - closed: `minutesUntilOpen` to the next opening we can see, and its time:
+ *   "7 AM" within the next 20 hours, otherwise "Mon 8 AM". Null when no
+ *   opening is listed in the coming week.
+ * - unknown: no hours are stored for this place or date.
+ */
+export type OpenWindow =
+  | { state: "open"; minutesLeft: number | null }
+  | { state: "closed"; minutesUntilOpen: number | null; opensAt: string | null }
+  | { state: "unknown" };
+
+export function openWindow(hours: OpeningHours | null, now: Date): OpenWindow {
+  if (!hours) return { state: "unknown" };
+  const placed = placeNow(hours, now);
+  if (!placed) return { state: "unknown" };
+  const current = openSpan(placed);
+  if (current) {
+    const end = continuousEnd(placed, current);
+    return { state: "open", minutesLeft: end == null ? null : end - placed.absolute };
+  }
+  const next = placed.spans.find((span) => span.start > placed.absolute);
+  if (!next) return { state: "closed", minutesUntilOpen: null, opensAt: null };
+  const minutesUntilOpen = next.start - placed.absolute;
+  const opens = describeClose(next.start, hours.byDate[0]!.date);
+  const clock = formatClock(opens.minute);
+  return {
+    state: "closed",
+    minutesUntilOpen,
+    opensAt: minutesUntilOpen < 20 * 60 ? clock : `${WEEKDAY_SHORT[opens.weekday]} ${clock}`,
+  };
+}
+
 function hoursLabel(intervals: readonly HourInterval[]): string {
   if (isOpenAllDay(intervals)) return "Open 24 hours";
   if (!intervals.length) return "Closed";
