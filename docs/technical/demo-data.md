@@ -96,8 +96,9 @@ Production data only goes in through the **Load production data** workflow
 - `demo_data` applies the idempotent `is_demo` migration, deletes earlier demo
   rows, loads fresh ones in one transaction, and prints who matched and the
   counts. Then it prints what the aggregate functions return for a few demo-path
-  spaces (`scripts/demo/check.sql`). Reloading is safe; real rows are never
-  touched.
+  spaces (`scripts/demo/check.sql`). Reloading is safe: the load checksums the
+  real (not demo) check-ins and favorites before and after, and rolls back if
+  they differ.
 - `demo_data_remove` deletes every `is_demo` row and prints how many.
 
 Run `demo_data` the evening before the demo or that morning (times are relative
