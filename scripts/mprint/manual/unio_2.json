@@ -1,0 +1,26 @@
+{
+ "sheet": "unio_2",
+ "sha256": "d0c4b44b4777005f7963b7291cefe75af5bda6604ce8dbcf967e046d77fa291a",
+ "width": 1600,
+ "height": 2419,
+ "corners": [
+  [
+   -83.7420961,
+   42.2755427
+  ],
+  [
+   -83.7410229,
+   42.2755683
+  ],
+  [
+   -83.7409707,
+   42.2743677
+  ],
+  [
+   -83.7420439,
+   42.2743422
+  ]
+ ],
+ "alignedBy": "Claude, fit_outline.py fit to unio_7's outline (outlines.geojson): fits floor 7's own outline (0.33 m median, 0.94 overlap, the West Quad wing included); FO's footprint left it 2 m off",
+ "alignedAt": "2026-12-07"
+}

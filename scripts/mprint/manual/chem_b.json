@@ -1,0 +1,26 @@
+{
+ "sheet": "chem_b",
+ "sha256": "818b3b66b440fced5543edcec63283af64a54e48b4e7389a563664e32b8cf713",
+ "width": 3102,
+ "height": 1698,
+ "corners": [
+  [
+   -83.7379792,
+   42.2784172
+  ],
+  [
+   -83.7360516,
+   42.2784158
+  ],
+  [
+   -83.7360526,
+   42.2776351
+  ],
+  [
+   -83.7379802,
+   42.2776365
+  ]
+ ],
+ "alignedBy": "Claude, fit_outline.py fit to chem_4's outline (outlines.geojson): fits floor 4's own outline (1.18 m median, 0.91 overlap) better than FO's footprint, whose curved annex the basement doesn't have. Checked by eye",
+ "alignedAt": "2026-12-07"
+}
