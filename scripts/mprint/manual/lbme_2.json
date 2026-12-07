@@ -1,0 +1,26 @@
+{
+ "sheet": "lbme_2",
+ "sha256": "063b7017a50300fab0d75f06d854bd38aba4f65a49fae66116004114cac6ebe7",
+ "width": 2974,
+ "height": 1924,
+ "corners": [
+  [
+   -83.7130495,
+   42.289514
+  ],
+  [
+   -83.7130589,
+   42.2883549
+  ],
+  [
+   -83.7140726,
+   42.2883594
+  ],
+  [
+   -83.7140632,
+   42.2895185
+  ]
+ ],
+ "alignedBy": "Claude, copied from lbme_1: LBME's CAEN-style sheets share one 2974x1924 pixel frame (top and bottom edges of every floor's outline match to the pixel); lbme_1 was aligned by hand in /admin/floors",
+ "alignedAt": "2026-12-07"
+}

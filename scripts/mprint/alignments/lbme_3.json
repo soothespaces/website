@@ -1,0 +1,48 @@
+{
+ "image": "lbme_3.png",
+ "sha256": "325682345082e51f40e76b2ba47b5194f5c9a274f704af74bccbeadb8badf59b",
+ "width": 2974,
+ "height": 1924,
+ "wall": 200,
+ "close": 0,
+ "upHint": 90,
+ "footprint": "footprints/lurie-biomedical-engineering.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.042381,
+ "cmPerPixel": 4.238,
+ "imageUpDegreesFromNorth": 93.932,
+ "fit": {
+  "medianMeters": 1.223,
+  "p90Meters": 3.791,
+  "fractionWithin1m": 0.434,
+  "fractionWithin0_5m": 0.265,
+  "iou": 0.834,
+  "planCoveredByFootprint": 0.948,
+  "footprintCoveredByPlan": 0.873,
+  "medianMetersEastHalf": 1.484,
+  "medianMetersWestHalf": 1.128
+ },
+ "usable": true,
+ "corners": [
+  [
+   -83.7130495,
+   42.289514
+  ],
+  [
+   -83.7130589,
+   42.2883549
+  ],
+  [
+   -83.7140726,
+   42.2883594
+  ],
+  [
+   -83.7140632,
+   42.2895185
+  ]
+ ],
+ "aligned": "manual",
+ "alignedBy": "Claude, copied from lbme_1: LBME's CAEN-style sheets share one 2974x1924 pixel frame (top and bottom edges of every floor's outline match to the pixel); lbme_1 was aligned by hand in /admin/floors",
+ "alignedAt": "2026-12-07"
+}

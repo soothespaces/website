@@ -1,0 +1,48 @@
+{
+ "image": "ggbl_4.png",
+ "sha256": "9d0b5565fbb0e4f6a378961796ed9375500892358b68abb70eb01ebefa85c3e3",
+ "width": 6299,
+ "height": 4200,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/gg-brown.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.043332,
+ "cmPerPixel": 4.333,
+ "imageUpDegreesFromNorth": 0.377,
+ "fit": {
+  "medianMeters": 1.703,
+  "p90Meters": 11.681,
+  "fractionWithin1m": 0.442,
+  "fractionWithin0_5m": 0.31,
+  "iou": 0.636,
+  "planCoveredByFootprint": 0.943,
+  "footprintCoveredByPlan": 0.661,
+  "medianMetersEastHalf": 1.897,
+  "medianMetersWestHalf": 1.498
+ },
+ "usable": true,
+ "corners": [
+  [
+   -83.7156469,
+   42.2939578
+  ],
+  [
+   -83.7123095,
+   42.2939628
+  ],
+  [
+   -83.712305,
+   42.2923168
+  ],
+  [
+   -83.7156424,
+   42.2923118
+  ]
+ ],
+ "aligned": "manual",
+ "alignedBy": "Claude, copied from ggbl_2: GG Brown's sheets share one 6299x4200 pixel frame: ggbl_3's automatic fit lands within 0.5 m of ggbl_2's hand alignment, and the floors' outlines share their edges within a meter",
+ "alignedAt": "2026-12-07"
+}

@@ -1,0 +1,46 @@
+{
+ "image": "palm_7.png",
+ "sha256": "a0a49920f47ce34d0d9471634775dbc9cc8b58573394e0ff1bda151419ad29b4",
+ "width": 680,
+ "height": 1580,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/palmer-commons.json",
+ "spurDropped": true,
+ "transform": "similarity",
+ "metersPerPixel": 0.050596,
+ "cmPerPixel": 5.06,
+ "imageUpDegreesFromNorth": -1.81,
+ "fit": {
+  "medianMeters": 0.053,
+  "p90Meters": 1.519,
+  "fractionWithin1m": 0.758,
+  "fractionWithin0_5m": 0.742,
+  "iou": 0.932,
+  "planCoveredByFootprint": 0.999,
+  "footprintCoveredByPlan": 0.933,
+  "medianMetersEastHalf": 0.394,
+  "medianMetersWestHalf": 0.039
+ },
+ "usable": true,
+ "corners": [
+  [
+   -83.7340735,
+   42.2810645
+  ],
+  [
+   -83.733656,
+   42.2810743
+  ],
+  [
+   -83.7336254,
+   42.2803565
+  ],
+  [
+   -83.7340429,
+   42.2803468
+  ]
+ ],
+ "aligned": "auto"
+}

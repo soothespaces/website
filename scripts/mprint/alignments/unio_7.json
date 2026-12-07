@@ -1,0 +1,46 @@
+{
+ "image": "unio_7.png",
+ "sha256": "6132ff9d4e170ace12d889b28c68f71cc0601363b3812bc507a765aedcd0d8f5",
+ "width": 1600,
+ "height": 2458,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/michigan-union.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.054605,
+ "cmPerPixel": 5.46,
+ "imageUpDegreesFromNorth": -1.736,
+ "fit": {
+  "medianMeters": 0.841,
+  "p90Meters": 2.132,
+  "fractionWithin1m": 0.539,
+  "fractionWithin0_5m": 0.368,
+  "iou": 0.914,
+  "planCoveredByFootprint": 0.966,
+  "footprintCoveredByPlan": 0.944,
+  "medianMetersEastHalf": 0.452,
+  "medianMetersWestHalf": 1.157
+ },
+ "usable": true,
+ "corners": [
+  [
+   -83.7420846,
+   42.2755487
+  ],
+  [
+   -83.7410244,
+   42.2755725
+  ],
+  [
+   -83.740975,
+   42.2743673
+  ],
+  [
+   -83.7420353,
+   42.2743436
+  ]
+ ],
+ "aligned": "auto"
+}

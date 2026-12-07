@@ -1,0 +1,48 @@
+{
+ "image": "usb_1.png",
+ "sha256": "a176839cc75539231c6fa862fcabb98eca4dd0bc1b5f502ee2bd01a5832a0425",
+ "width": 2974,
+ "height": 1924,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/usb.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.041973,
+ "cmPerPixel": 4.197,
+ "imageUpDegreesFromNorth": -0.038,
+ "fit": {
+  "medianMeters": 1.46,
+  "p90Meters": 6.196,
+  "fractionWithin1m": 0.401,
+  "fractionWithin0_5m": 0.221,
+  "iou": 0.759,
+  "planCoveredByFootprint": 0.997,
+  "footprintCoveredByPlan": 0.76,
+  "medianMetersEastHalf": 1.225,
+  "medianMetersWestHalf": 1.658
+ },
+ "usable": true,
+ "corners": [
+  [
+   -83.7356597,
+   42.2801863
+  ],
+  [
+   -83.7340894,
+   42.2802177
+  ],
+  [
+   -83.734062,
+   42.2794661
+  ],
+  [
+   -83.7356322,
+   42.2794347
+  ]
+ ],
+ "aligned": "manual",
+ "alignedBy": "Claude, copied from usb_3: USB's CAEN-style sheets share one 2974x1924 pixel frame: usb_2 to usb_4 fitted to identical corners, and usb_1's outline shares their right and bottom edges to the pixel; usb_1's own outline doesn't fit FO's footprint",
+ "alignedAt": "2026-12-07"
+}

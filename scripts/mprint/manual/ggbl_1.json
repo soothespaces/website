@@ -1,0 +1,26 @@
+{
+ "sheet": "ggbl_1",
+ "sha256": "6c6dd32f402f83b36c1502f1fc7d152470731c1d7050897d92229f523365ed75",
+ "width": 6299,
+ "height": 4200,
+ "corners": [
+  [
+   -83.7156469,
+   42.2939578
+  ],
+  [
+   -83.7123095,
+   42.2939628
+  ],
+  [
+   -83.712305,
+   42.2923168
+  ],
+  [
+   -83.7156424,
+   42.2923118
+  ]
+ ],
+ "alignedBy": "Claude, copied from ggbl_2: GG Brown's sheets share one 6299x4200 pixel frame: ggbl_3's automatic fit lands within 0.5 m of ggbl_2's hand alignment, and the floors' outlines share their edges within a meter",
+ "alignedAt": "2026-12-07"
+}
