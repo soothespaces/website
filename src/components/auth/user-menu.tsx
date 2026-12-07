@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams, useSelectedLayoutSegment } from "next/navigation";
 import { DropdownMenu } from "radix-ui";
 import { useRef } from "react";
 import { loginHref } from "@/lib/auth/paths";
@@ -16,12 +16,16 @@ export function UserMenu() {
   const signOutForm = useRef<HTMLFormElement>(null);
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  // The page actually rendered. The service worker serves the offline page
+  // at other pages' addresses, so the pathname can't tell.
+  const segment = useSelectedLayoutSegment();
 
   // Reserve the space so the header doesn't shift when the session loads.
   if (loading) return <div className="h-9 w-20" aria-hidden />;
 
   if (!user) {
-    if (pathname === "/login") return null;
+    // Signing in needs the network, which the offline page doesn't have.
+    if (pathname === "/login" || segment === "offline") return null;
     const query = searchParams.toString();
     return (
       <Button asChild variant="outline" size="sm" className="pointer-coarse:min-h-11">

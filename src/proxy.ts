@@ -22,7 +22,10 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Skip static files, image optimization and common static assets.
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    // Skip static files, image optimization and common static assets. The
+    // service worker and manifest are skipped too: browsers fetch them on
+    // their own for update checks, which need no session and must not be
+    // redirected (a redirected worker script fails to update).
+    "/((?!_next/static|_next/image|favicon.ico|sw\\.js$|manifest\\.webmanifest$|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

@@ -18,7 +18,7 @@ What we're building, for whom, and why.
 
 How it's built.
 
-- [Architecture](technical/architecture.md) — system design, frontend/backend/data flow
+- [Architecture](technical/architecture.md) — system design, frontend/backend/data flow, the installable app and its offline caching
 - [Data Sources](technical/data-sources.md) — what data we actually have, and gaps
 - [Data Model](technical/data-model.md) — schema for spaces, amenities, ratings, tags
 - [Supabase Backend Plan](technical/supabase-backend.md) — schemas, tables, RLS, auth gate, Storage, seed pipeline and migration owners for the MVP
