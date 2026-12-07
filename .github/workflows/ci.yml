@@ -9,10 +9,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# A newer push to the same branch or PR cancels the run it supersedes.
+# A newer push to a PR cancels the run it supersedes. Pushes to main always
+# finish, so every commit on main gets a result.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
