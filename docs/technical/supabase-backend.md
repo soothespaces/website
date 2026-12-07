@@ -920,6 +920,9 @@ supabase/migrations/
   20261019030000_space_editor.sql          admin    hand edits to spaces, space_locations
   20261020060000_hide_photo_uploader.sql   admin    anon can't read photos.uploaded_by
   20261020060100_check_in_where_only.sql   WP2      a check-in needs only Where (SOS-137)
+  20261108220000_hide_admin_emails.sql     admin    admin emails, classroom contacts off the Data API
+  20261109060000_short_names.sql           WP3      short names for buildings and spaces
+  20261206120000_demo_data_flag.sql        demo     is_demo on check_ins and favorites (docs/technical/demo-data.md)
   20261206200000_delete_my_account.sql     WP2      delete_my_account() for "Delete account"
 supabase/tests/
   mvp_backend.test.sql                     shared   pgTAP, run by `supabase test db`
@@ -928,7 +931,7 @@ supabase/tests/
   own_history_and_favorites.test.sql, printers.test.sql, classrooms.test.sql,
   admin_photos.test.sql, space_editor.test.sql, photo_uploader.test.sql,
   check_in_where_only.test.sql, seed_space_links.test.sql,
-  delete_my_account.test.sql
+  demo_data_flag.test.sql, delete_my_account.test.sql
                                            per-migration checks
 ```
 
@@ -946,6 +949,8 @@ The migrations workflow runs `npx supabase test db`. The suite covers:
 - A user can read and write their own `user_settings` row and can't see anyone else's.
 - `my_check_in_history()` returns only the caller's own listed targets, and `anon`
   can't execute it. A user can save, reorder and delete only their own `favorites`.
+- `is_demo` defaults to false; `submit_check_in()` never sets it, a client can't set
+  or clear it on `favorites`, and deleting `is_demo` rows keeps real ones.
 - The hook returns an error for `a@gmail.com` and `a@umich.edu.evil.com`, and `{}` for
   `a@umich.edu`.
 

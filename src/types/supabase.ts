@@ -438,6 +438,7 @@ export type Database = {
           building_slug: string | null;
           created_at: string;
           id: number;
+          is_demo: boolean;
           position: number;
           space_id: string | null;
           user_id: string;
@@ -447,6 +448,7 @@ export type Database = {
           building_slug?: string | null;
           created_at?: string;
           id?: never;
+          is_demo?: boolean;
           position?: number;
           space_id?: string | null;
           user_id?: string;
@@ -455,6 +457,7 @@ export type Database = {
           building_slug?: string | null;
           created_at?: string;
           id?: never;
+          is_demo?: boolean;
           position?: number;
           space_id?: string | null;
           user_id?: string;
