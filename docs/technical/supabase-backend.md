@@ -928,7 +928,7 @@ supabase/migrations/
   20261108220000_hide_admin_emails.sql     admin    admin emails, classroom contacts off the Data API
   20261109060000_short_names.sql           WP3      short names for buildings and spaces
   20261206120000_demo_data_flag.sql        demo     is_demo on check_ins and favorites (docs/technical/demo-data.md)
-  20261207120000_seeded_manual_spaces.sql  WP3      official study spaces added as manual rows (#76)
+  20261207120000_seeded_manual_spaces.sql  WP3      seeded manual spaces; admins delete only manual- ones
   20261207130000_delete_my_account.sql     WP2      delete_my_account() for "Delete account"
 supabase/tests/
   mvp_backend.test.sql                     shared   pgTAP, run by `supabase test db`
