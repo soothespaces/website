@@ -122,3 +122,12 @@ test("a floor-plan outline sets the setting, and missing attributes stay null", 
   assert.equal(resolveAttributes(space({ enclosed: false }), null).setting?.value, "Open");
   assert.equal(resolveAttributes(space({ source: "mguide", noiseLevel: "quiet" }), null).noise?.sourceLabel, SOURCE_LABELS.mguide);
 });
+
+test("a seeded official space names its publisher; one added here has no source line", () => {
+  const its = space({ source: "manual", noiseLevel: "loud", sourceUrl: "https://its.umich.edu/sites/node/3224" });
+  assert.equal(resolveAttributes(its, null).noise?.sourceLabel, "ITS listing");
+  const unions = space({ source: "manual", sourceUrl: "https://uunions.umich.edu/spaces-places/" });
+  assert.equal(resolveAttributes(unions, null).seating?.sourceLabel, "University Unions listing");
+  const added = space({ source: "manual", noiseLevel: "quiet", sourceUrl: null });
+  assert.equal(resolveAttributes(added, null).noise?.sourceLabel, SOURCE_LABELS.added);
+});

@@ -83,7 +83,7 @@ test("Google hours omit the cache window, and a one-day range is a single date",
     hoursSourceNote([
       { label: "Regular hours (Google Maps)", validFrom: "2026-10-09", validUntil: "2027-02-06", source: "google" },
     ]),
-    "Regular hours (Google Maps). From Google Maps.",
+    "Regular hours. From Google Maps.",
   );
   assert.equal(
     hoursSourceNote([{ label: null, validFrom: "2026-08-30", validUntil: "2027-05-08", source: "um_library" }]),
@@ -102,7 +102,7 @@ test("hours copied from an official page credit the publisher the label names", 
         source: "manual",
       },
     ]),
-    "Regular hours (ITS Campus Computing Sites). From ITS Campus Computing Sites.",
+    "Regular hours. From ITS Campus Computing Sites.",
   );
 });
 

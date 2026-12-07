@@ -54,10 +54,20 @@ function periodRange(period: HoursSourcePeriod): string | null {
   return `${start} – ${formatPeriodDate(period.validUntil)}`;
 }
 
+/** The label without a trailing "(Google Maps)" that the "From" line already says. */
+function periodLabel(period: HoursSourcePeriod): string | null {
+  const label = period.label?.trim();
+  if (!label) return null;
+  const credit = creditFor(period);
+  const suffix = ` (${credit})`;
+  return label.endsWith(suffix) ? label.slice(0, -suffix.length) : label;
+}
+
 function periodLine(period: HoursSourcePeriod): string {
   const range = periodRange(period);
-  if (period.label && range) return `${period.label}, ${range}.`;
-  if (period.label) return `${period.label}.`;
+  const label = periodLabel(period);
+  if (label && range) return `${label}, ${range}.`;
+  if (label) return `${label}.`;
   if (range) return `${range}.`;
   return "";
 }
