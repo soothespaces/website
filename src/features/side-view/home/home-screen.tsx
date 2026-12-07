@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { BackIcon } from "@/components/ui/icons";
 import { ErrorNote } from "@/components/ui/error-note";
 import { Skeleton } from "@/components/ui/feedback";
 import { FindSpot } from "@/features/find-spot";
+import { watchFindSpotRequests } from "@/features/find-spot/request";
 import { SpaceSearchField } from "@/features/spaces";
 import { EMPTY_SPACE_FILTERS, spaceFiltersActive } from "@/features/map/space-filters";
 import { useMapState } from "@/features/map/map-state";
@@ -25,6 +26,8 @@ export function HomeScreen({ density }: PanelScreenProps) {
   const { search, data, filters, setFilters } = useMapState();
   const catalog = useHomeCatalog();
   const [browsing, setBrowsing] = useState(false);
+  // "Find me a spot now" from the welcome tour needs the button on screen.
+  useEffect(() => watchFindSpotRequests(() => setBrowsing(false)), []);
   const query = search.query.trim();
   const showList = browsing || query.length > 0;
   const filtered = useMemo(
