@@ -37,6 +37,7 @@ function attributesOf(space: SpaceDetail): AttributeSpace {
     features: space.features,
     capacity: space.capacity,
     source: space.source,
+    sourceUrl: space.spaceSourceUrl,
     editedFields: space.editedFields,
     // Open vs enclosed waits on BK2. Leave this unset so the setting row
     // shows seating text only.

@@ -73,6 +73,21 @@ export const SOURCE_LABELS: Record<Enums["space_source"], string> = {
   manual: "Added here",
 };
 
+/**
+ * Where a space came from. The seed also writes `manual` rows, for spaces
+ * taken from official U-M pages (ITS, University Unions, LibCal); only
+ * spaces added in the editor have a manual- slug.
+ */
+export function sourceLabel(space: { source: Enums["space_source"]; slug: string }): string {
+  if (space.source === "manual" && !isAddedHere(space)) return "an official U-M page";
+  return SOURCE_LABELS[space.source];
+}
+
+/** Added in the editor, so it can be deleted; the seed would bring back any other space. */
+export function isAddedHere(space: { source: Enums["space_source"]; slug: string }): boolean {
+  return space.source === "manual" && space.slug.startsWith("manual-");
+}
+
 /** A slug for a space added by hand; the manual- prefix keeps it clear of the sources' slugs. */
 export function manualSlug(name: string) {
   const base = name

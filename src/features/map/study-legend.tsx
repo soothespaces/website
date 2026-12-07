@@ -16,6 +16,7 @@ export function StudyLegend() {
   return (
     <section
       aria-label="Study buildings"
+      data-map-legend=""
       className="absolute right-2.5 bottom-8 z-10 max-md:bottom-[46%] rounded-md bg-card text-card-foreground shadow-[0_0_0_1px_var(--input)]"
     >
       <Button

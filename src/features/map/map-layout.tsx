@@ -32,8 +32,10 @@ export function MapLayout() {
               <MapExplorer />
             </CampusMap>
             <MapSearchBar open={searching && !wide} onOpen={() => setSearching(true)} />
-            <MapSheet />
+            {/* Before the sheet, so an expanded sheet covers it and makes it
+                inert along with the map (QA-008). */}
             <LocationPrompt />
+            <MapSheet />
           </div>
         </div>
         {/* Widening the window while searching leaves the dock to do the job. */}

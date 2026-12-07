@@ -67,9 +67,27 @@
   "_libraryHoursBuildings": "Library CMS buildings whose hours are the whole building's hours, -> buildings.slug. Every Library study space also gets its own library's hours.",
   "libraryHoursBuildings": {
     "Shapiro Library": "harold-t-and-vivian-b-shapiro-library",
-    "Hatcher Library North": "harlan-h-hatcher-graduate-library",
+    "Hatcher Library": "harlan-h-hatcher-graduate-library",
     "Taubman Health Sciences Library": "alfred-a-taubman-health-sciences-library"
   },
+  "_libraryHoursPlaces": "Find a Study Space building names whose hours sit on another Library CMS place. The CMS's Hatcher Library North and South building records only hold 2019 periods; lib.umich.edu shows the \"Hatcher Library\" location's hours for both.",
+  "libraryHoursPlaces": {
+    "Hatcher Library North": "Hatcher Library",
+    "Hatcher Library South": "Hatcher Library"
+  },
+  "_spaceHoursPlaces": "Library spaces inside a unit with its own hours (the CMS location has field_hours_different_from_build). Wins over libraryHoursPlaces.",
+  "spaceHoursPlaces": {
+    "clark-library-seating-area": "Clark Library"
+  },
+  "_buildingTextFixes": "Corrections to building text the sources carry wrong. find must match the start of the source value, so the build fails (and the fix can be dropped) once U-M corrects it. The official Hatcher ramp text lost the T of \"The\".",
+  "buildingTextFixes": [
+    {
+      "building": "harlan-h-hatcher-graduate-library",
+      "field": "ramp_access",
+      "find": "he south entrance, facing the Clements Library",
+      "replace": "The south entrance, facing the Clements Library"
+    }
+  ],
   "_classroomBuildings": "Registrar building codes in mguide's room-schedules.json that don't match buildings.acronym, or match more than one building. 'CODE-X' applies to rooms whose number starts with X. Checked against mguide's own classroom building list (pasted by Tanner 2026-10-15).",
   "classroomBuildings": {
     "400NIB": "north-ingalls-building",
@@ -178,6 +196,56 @@
       "lid": "11261",
       "grouping": "Collaboration Computers - 3rd West Alcove",
       "space": "art-architecture-and-engineering-library-floor-3"
+    },
+    {
+      "lid": "14919",
+      "grouping": "Student Conference Room",
+      "space": "lbme-student-conference-room"
+    },
+    {
+      "lid": "14919",
+      "grouping": "Huddle Space",
+      "space": "lbme-huddle-spaces"
+    },
+    {
+      "lid": "14919",
+      "grouping": "Collaboration Computers",
+      "space": "lbme-collaboration-computers"
+    },
+    {
+      "lid": "23054",
+      "grouping": "First Floor Student Conference Spaces",
+      "space": "fxb-student-conference-spaces"
+    },
+    {
+      "lid": "11414",
+      "grouping": "Student Space",
+      "space": "ncrc-student-space"
+    },
+    {
+      "lid": "15851",
+      "grouping": "Hoteling Space",
+      "space": "csrb-hoteling-space"
+    },
+    {
+      "lid": "11258",
+      "grouping": "Collaboration Computers - 1695",
+      "space": "bbb-collaboration-pod"
+    },
+    {
+      "lid": "11265",
+      "grouping": "Collaboration Computers - 2502",
+      "space": "gg-brown-2502-collaboration-computers"
+    },
+    {
+      "lid": "11265",
+      "grouping": "Collaboration Computers - 2570",
+      "space": "gg-brown-2570"
+    },
+    {
+      "lid": "11359",
+      "grouping": "Collaboration Computers - 3000",
+      "space": "ford-robotics-building-3000"
     }
   ],
   "_spaceRooms": "Rooms a space is in, as printed on the floor plan, where no LibCal item gives one or LibCal's isn't drawn. A space listed here takes only these rooms. 3100 is the Shapiro Reading Room (scripts/mprint/rooms/known.json). Hatcher 212A is a glass room inside the open area the plan prints as 212.",
@@ -259,6 +327,234 @@
     "fine-arts-library-floor-2": "Floor 2 · Fine Arts Library",
     "weiser-hall-commons": "Floor 1 · Commons",
     "pierpont-commons-study": "Floor 2 · Study lounge",
-    "law-library-reading-room": "Main floor · Reading room"
-  }
+    "law-library-reading-room": "Main floor · Reading room",
+    "michigan-union-study-lounge": "Floor 1 · Quiet Study Lounge",
+    "michigan-union-all-season-courtyard": "All-Season Courtyard",
+    "michigan-union-willis-ward-lounge": "Willis Ward Lounge",
+    "michigan-union-tap-room": "Tap Room",
+    "michigan-union-computing-site": "Computing site (B620)",
+    "michigan-league-underground": "Underground",
+    "pierpont-commons-piano-lounge": "Floor 1 · Piano Lounge",
+    "pierpont-commons-atrium": "Atrium",
+    "pierpont-commons-commons-corner": "Commons Corner",
+    "pierpont-commons-computing-site": "Computing site (BC08)",
+    "angell-hall-fishbowl": "Fishbowl",
+    "shapiro-knox-center": "Floor 2 · Knox Center (SSD students only)",
+    "science-learning-center": "Floor 1 · Science Learning Center",
+    "science-learning-center-satellite": "Floor 2 · Science Learning Center satellite",
+    "school-of-social-work-computing-site": "Computing site (B700)",
+    "weill-hall-computing-site": "Floor 3 · Computing site",
+    "blau-hall-computing-site": "Floor 4 · Computing site",
+    "palmer-commons-computing-site": "Floor 3 · Computing site",
+    "dana-building-public-computer-lab": "Floor 3 · Public computer lab",
+    "fxb-caen-lab": "CAEN lab (B085)",
+    "ford-robotics-building-3000": "Floor 3 · Room 3000",
+    "gg-brown-2570": "Floor 2 · Room 2570 collaboration computers",
+    "gg-brown-2502-collaboration-computers": "Floor 2 · Room 2502 collaboration computers",
+    "lbme-student-conference-room": "Floor 1 · Student Conference Room",
+    "lbme-huddle-spaces": "Floor 1 · Huddle spaces",
+    "lbme-collaboration-computers": "Floor 1 · Collaboration computers",
+    "fxb-student-conference-spaces": "Floor 1 · Student conference spaces",
+    "ncrc-student-space": "Student space (G129)",
+    "csrb-hoteling-space": "Floor 2 · Hoteling space",
+    "bbb-collaboration-pod": "Floor 1 · Collaboration pod"
+  },
+  "_unionsHoursBuildings": "University Unions building pages whose weekly hours are the building's hours, -> buildings.slug.",
+  "unionsHoursBuildings": {
+    "union": "michigan-union",
+    "league": "michigan-league",
+    "pierpont": "wilbur-k-pierpont-commons"
+  },
+  "_officialSpaces": "Study spaces outside the Find a Study Space list, from official U-M pages snapshotted in raw/spaces/ (fetch-spaces.mjs) and raw/. unions: [page, heading] on uunions.umich.edu, for the name's place, summary and description. its: an ITS Campus Computing Sites node id, for room, hours, noise level (Low/Medium/High), printing, scanning and computers. libcal: the LibCal location page; the items come from libcalSpaces rules and make the space bookable, with their seats and floor. noise and features name a value and the exact quote in the unions text it rests on. floor is set only where the source names it; otherwise it comes from the ITS room number or the LibCal items. Only ITS sites listed as Public or \"All valid Mcard\" are used (the build fails on any other access): residence hall sites are Residents Only, and reservation-only labs such as GG Brown 2570 are used through LibCal alone.",
+  "officialSpaces": [
+    {
+      "slug": "michigan-union-study-lounge",
+      "building": "michigan-union",
+      "name": "Michigan Union Study Lounge",
+      "floor": 1,
+      "floor_label": "First floor",
+      "unions": ["spaces-places", "Study Lounge"],
+      "noise": { "value": "quiet", "quote": "established the lounge as a quiet space" }
+    },
+    {
+      "slug": "michigan-union-all-season-courtyard",
+      "building": "michigan-union",
+      "name": "Michigan Union All-Season Courtyard",
+      "unions": ["spaces-places", "All-Season Courtyard"],
+      "features": [{ "value": "natural_light", "quote": "bright and sunny" }]
+    },
+    {
+      "slug": "michigan-union-willis-ward-lounge",
+      "building": "michigan-union",
+      "name": "Michigan Union Willis Ward Lounge",
+      "unions": ["spaces-places", "Willis Ward Lounge"]
+    },
+    {
+      "slug": "michigan-union-tap-room",
+      "building": "michigan-union",
+      "name": "Michigan Union Tap Room",
+      "its": 3355
+    },
+    {
+      "slug": "michigan-union-computing-site",
+      "building": "michigan-union",
+      "name": "Michigan Union Computing Site (B620)",
+      "its": 3353
+    },
+    {
+      "slug": "michigan-league-underground",
+      "building": "michigan-league",
+      "name": "Michigan League Underground",
+      "unions": ["spaces-places", "Underground"]
+    },
+    {
+      "slug": "pierpont-commons-piano-lounge",
+      "building": "wilbur-k-pierpont-commons",
+      "name": "Pierpont Commons Piano Lounge",
+      "floor": 1,
+      "floor_label": "First floor",
+      "unions": ["spaces-places", "Piano Lounge"],
+      "its": 3388
+    },
+    {
+      "slug": "pierpont-commons-atrium",
+      "building": "wilbur-k-pierpont-commons",
+      "name": "Pierpont Commons Atrium",
+      "unions": ["spaces-places", "Atrium"],
+      "features": [{ "value": "natural_light", "quote": "generous windows" }]
+    },
+    {
+      "slug": "pierpont-commons-commons-corner",
+      "building": "wilbur-k-pierpont-commons",
+      "name": "Pierpont Commons Corner",
+      "unions": ["spaces-places", "Commons Corner"]
+    },
+    {
+      "slug": "pierpont-commons-computing-site",
+      "building": "wilbur-k-pierpont-commons",
+      "name": "Pierpont Commons Computing Site (BC08)",
+      "its": 3389
+    },
+    {
+      "slug": "angell-hall-fishbowl",
+      "building": "mason-hall",
+      "name": "Angell Hall Courtyard (Fishbowl)",
+      "its": 3224
+    },
+    {
+      "slug": "shapiro-knox-center",
+      "building": "harold-t-and-vivian-b-shapiro-library",
+      "name": "Shapiro Knox Center Adaptive Technology Computing Site (SSD students only)",
+      "its": 3215
+    },
+    {
+      "slug": "science-learning-center",
+      "building": "willard-h-dow-chemistry-laboratory",
+      "name": "Science Learning Center (Chemistry 1720)",
+      "its": 3418
+    },
+    {
+      "slug": "science-learning-center-satellite",
+      "building": "undergraduate-science-building",
+      "name": "Science Learning Center Satellite (USB 2165)",
+      "its": 3420
+    },
+    {
+      "slug": "school-of-social-work-computing-site",
+      "building": "school-of-social-work-building",
+      "name": "School of Social Work Computing Site (B700)",
+      "its": 3417
+    },
+    {
+      "slug": "weill-hall-computing-site",
+      "building": "joan-sanford-weill-hall",
+      "name": "Ford School Computing Site (Weill Hall 3117)",
+      "its": 3302
+    },
+    {
+      "slug": "blau-hall-computing-site",
+      "building": "jeff-t-blau-hall",
+      "name": "Blau Hall Computing Site (4521)",
+      "its": 3238
+    },
+    {
+      "slug": "palmer-commons-computing-site",
+      "building": "palmer-commons",
+      "name": "Palmer Commons Computing Site (3021)",
+      "its": 3380
+    },
+    {
+      "slug": "dana-building-public-computer-lab",
+      "building": "samuel-trask-dana-building",
+      "name": "SEAS Public Computer Lab (Dana 3313)",
+      "its": 3571
+    },
+    {
+      "slug": "fxb-caen-lab",
+      "building": "francois-xavier-bagnoud-building",
+      "name": "FXB CAEN Lab (B085)",
+      "its": 3310
+    },
+    {
+      "slug": "ford-robotics-building-3000",
+      "building": "ford-robotics-building",
+      "name": "Ford Robotics Building 3000",
+      "its": 3578,
+      "libcal": "https://umich-nc.libcal.com/seats?lid=11359"
+    },
+    {
+      "slug": "gg-brown-2570",
+      "building": "george-g-gg-brown-laboratories",
+      "name": "GG Brown 2570 Collaboration Computers",
+      "libcal": "https://umich-nc.libcal.com/seats?lid=11265"
+    },
+    {
+      "slug": "gg-brown-2502-collaboration-computers",
+      "building": "george-g-gg-brown-laboratories",
+      "name": "GG Brown 2502 Collaboration Computers",
+      "libcal": "https://umich-nc.libcal.com/seats?lid=11265"
+    },
+    {
+      "slug": "lbme-student-conference-room",
+      "building": "ann-and-robert-h-lurie-biomedical-engineering-building",
+      "name": "LBME 1210 Student Conference Room",
+      "libcal": "https://umich-nc.libcal.com/spaces?lid=14919"
+    },
+    {
+      "slug": "lbme-huddle-spaces",
+      "building": "ann-and-robert-h-lurie-biomedical-engineering-building",
+      "name": "LBME Huddle Spaces (1300B, 1300C)",
+      "libcal": "https://umich-nc.libcal.com/spaces?lid=14919"
+    },
+    {
+      "slug": "lbme-collaboration-computers",
+      "building": "ann-and-robert-h-lurie-biomedical-engineering-building",
+      "name": "LBME 1200 Collaboration Computers",
+      "libcal": "https://umich-nc.libcal.com/seats?lid=14919"
+    },
+    {
+      "slug": "fxb-student-conference-spaces",
+      "building": "francois-xavier-bagnoud-building",
+      "name": "FXB First Floor Student Conference Spaces",
+      "libcal": "https://umich-nc.libcal.com/spaces?lid=23054"
+    },
+    {
+      "slug": "ncrc-student-space",
+      "building": "north-campus-research-complex-building-28",
+      "name": "NCRC Building 28 Student Space (G129)",
+      "libcal": "https://umich-nc.libcal.com/seats?lid=11414"
+    },
+    {
+      "slug": "csrb-hoteling-space",
+      "building": "climate-and-space-research-building-csrb",
+      "name": "CSRB 2204 Hoteling Space",
+      "libcal": "https://umich-nc.libcal.com/seats?lid=15851"
+    },
+    {
+      "slug": "bbb-collaboration-pod",
+      "building": "bob-and-betty-beyster-building",
+      "name": "BBB 1695 Collaboration Pod",
+      "libcal": "https://umich-nc.libcal.com/seats?lid=11258"
+    }
+  ]
 }
