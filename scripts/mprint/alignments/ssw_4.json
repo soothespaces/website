@@ -23,24 +23,26 @@
   "medianMetersEastHalf": 0.126,
   "medianMetersWestHalf": 0.053
  },
- "usable": false,
+ "usable": true,
  "corners": [
   [
-   -83.7369343,
-   42.2748592
+   -83.7369345,
+   42.274859
   ],
   [
-   -83.7358737,
-   42.2748661
+   -83.7358741,
+   42.2748658
   ],
   [
-   -83.7358665,
-   42.274269
+   -83.7358671,
+   42.2742688
   ],
   [
-   -83.7369272,
+   -83.7369275,
    42.274262
   ]
  ],
- "aligned": "auto"
+ "aligned": "manual",
+ "alignedBy": "Claude, fit_outline.py fit to ssw_2's outline (outlines.geojson): fits floor 2's own outline to 0.02 m median; it fit FO's footprint to 0.09 m but failed the overlap gate because the upper floor is smaller",
+ "alignedAt": "2026-12-07"
 }

@@ -23,24 +23,26 @@
   "medianMetersEastHalf": 0.621,
   "medianMetersWestHalf": 0.518
  },
- "usable": false,
+ "usable": true,
  "corners": [
   [
-   -83.7406416,
-   42.2727424
+   -83.7406427,
+   42.2727391
   ],
   [
-   -83.7398256,
-   42.2727555
+   -83.7398318,
+   42.2727572
   ],
   [
-   -83.7398028,
-   42.2719742
+   -83.7398001,
+   42.2719807
   ],
   [
-   -83.7406187,
-   42.2719611
+   -83.740611,
+   42.2719625
   ]
  ],
- "aligned": "auto"
+ "aligned": "manual",
+ "alignedBy": "Claude, fit_outline.py fit to weill_5's outline (outlines.geojson): fits floor 5's own outline (0.23 m median, 0.95 overlap)",
+ "alignedAt": "2026-12-07"
 }

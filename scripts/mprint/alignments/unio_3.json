@@ -23,24 +23,26 @@
   "medianMetersEastHalf": 0.673,
   "medianMetersWestHalf": 4.284
  },
- "usable": false,
+ "usable": true,
  "corners": [
   [
-   -83.7421044,
-   42.2756019
+   -83.7420705,
+   42.2755656
   ],
   [
-   -83.7409863,
-   42.2755933
+   -83.7409992,
+   42.2755742
   ],
   [
-   -83.7410044,
-   42.2743177
+   -83.7409814,
+   42.2743519
   ],
   [
-   -83.7421224,
-   42.2743264
+   -83.7420527,
+   42.2743434
   ]
  ],
- "aligned": "auto"
+ "aligned": "manual",
+ "alignedBy": "Claude, fit_outline.py fit to unio_g's outline (outlines.geojson): fits the ground floor's own outline (0.13 m median, 0.94 overlap); FO's footprint left it 1.8 m off",
+ "alignedAt": "2026-12-07"
 }
