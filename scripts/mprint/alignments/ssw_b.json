@@ -1,0 +1,46 @@
+{
+ "image": "ssw_b.png",
+ "sha256": "6cbd8c6fbb18de866c07a3a4bd3f8ed1547cc7cc0c274a4f3fe9a1f0017f7ed9",
+ "width": 1959,
+ "height": 1302,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/school-of-social-work.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.051113,
+ "cmPerPixel": 5.111,
+ "imageUpDegreesFromNorth": -0.259,
+ "fit": {
+  "medianMeters": 0.69,
+  "p90Meters": 7.515,
+  "fractionWithin1m": 0.654,
+  "fractionWithin0_5m": 0.39,
+  "iou": 0.831,
+  "planCoveredByFootprint": 0.913,
+  "footprintCoveredByPlan": 0.902,
+  "medianMetersEastHalf": 0.553,
+  "medianMetersWestHalf": 0.889
+ },
+ "usable": false,
+ "corners": [
+  [
+   -83.7370596,
+   42.2748674
+  ],
+  [
+   -83.735844,
+   42.2748714
+  ],
+  [
+   -83.7358404,
+   42.2742736
+  ],
+  [
+   -83.737056,
+   42.2742696
+  ]
+ ],
+ "aligned": "auto"
+}
