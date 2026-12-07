@@ -12,6 +12,10 @@ export const CONTRAST_VALUES = ["system", "normal", "more"] as const;
 export const TEXT_VALUES = [100, 112.5, 125, 150] as const;
 export const MOTION_VALUES = ["system", "reduce"] as const;
 export const VIEW_VALUES = ["map", "list"] as const;
+// The welcome tour. "pending" from an account's first sign-in until the tour
+// is finished or closed, then "done". Null (left out of the document) on
+// guest devices and on accounts saved before the tour existed.
+export const ONBOARDING_VALUES = ["pending", "done"] as const;
 
 export const STUDY_NOISE_VALUES = ["quiet", "low_noise", "conversational", "any"] as const;
 // Board: Open room / Enclosed / Either.
@@ -37,6 +41,7 @@ export type ContrastSetting = (typeof CONTRAST_VALUES)[number];
 export type TextSetting = (typeof TEXT_VALUES)[number];
 export type MotionSetting = (typeof MOTION_VALUES)[number];
 export type DefaultView = (typeof VIEW_VALUES)[number];
+export type OnboardingState = (typeof ONBOARDING_VALUES)[number];
 export type StudyNoise = (typeof STUDY_NOISE_VALUES)[number];
 export type StudySetting = (typeof STUDY_SETTING_VALUES)[number];
 export type StudyBrightness = (typeof STUDY_BRIGHTNESS_VALUES)[number];
@@ -61,6 +66,8 @@ export type Settings = {
   motion: MotionSetting;
   defaultView: DefaultView;
   study: StudyPreferences;
+  /** Welcome tour state. Null until an account's first sign-in sets it. */
+  onboarding: OnboardingState | null;
 };
 
 export const DEFAULT_STUDY: StudyPreferences = {
@@ -91,9 +98,15 @@ export const DEFAULT_SETTINGS: Settings = {
   motion: "system",
   defaultView: "map",
   study: DEFAULT_STUDY,
+  onboarding: null,
 };
 
-const KNOWN_KEYS = ["theme", "contrast", "text", "motion", "defaultView", "study"] as const;
+const KNOWN_KEYS = ["theme", "contrast", "text", "motion", "defaultView", "study", "onboarding"] as const;
+
+/** An account with nothing saved yet: no row, or an empty object. */
+export function isEmptySettings(value: unknown): boolean {
+  return value == null || (isPlainObject(value) && Object.keys(value).length === 0);
+}
 
 function isOneOf<T extends string>(values: readonly T[], value: unknown): value is T {
   return typeof value === "string" && (values as readonly unknown[]).includes(value);
@@ -165,6 +178,7 @@ export function parseSettings(raw: unknown): {
     else if (key === "text" && isText(value)) settings.text = value;
     else if (key === "motion" && isOneOf(MOTION_VALUES, value)) settings.motion = value;
     else if (key === "defaultView" && isOneOf(VIEW_VALUES, value)) settings.defaultView = value;
+    else if (key === "onboarding" && isOneOf(ONBOARDING_VALUES, value)) settings.onboarding = value;
     else if (key === "study") {
       const parsed = parseStudy(value);
       settings.study = parsed.study;
@@ -180,7 +194,11 @@ export function settingsDocument(
   extras: Record<string, unknown>,
 ): Record<string, unknown> {
   const { study: studyExtras, ...rest } = extras;
-  const document: Record<string, unknown> = { ...rest, ...settings };
+  const { onboarding, ...known } = settings;
+  const document: Record<string, unknown> = { ...rest, ...known };
+  // Left out until set. An account with no value counts as already onboarded
+  // (it was saved before the tour existed), so a device must not invent one.
+  if (onboarding != null) document.onboarding = onboarding;
   // Keep unrecognized study keys under `study`, ahead of the fields we know,
   // so the next save does not drop them.
   if (isPlainObject(studyExtras)) document.study = { ...studyExtras, ...settings.study };
