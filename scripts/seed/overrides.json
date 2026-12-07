@@ -339,7 +339,7 @@
     "pierpont-commons-commons-corner": "Commons Corner",
     "pierpont-commons-computing-site": "Computing site (BC08)",
     "angell-hall-fishbowl": "Fishbowl",
-    "shapiro-knox-center": "Floor 2 · Knox Center adaptive technology",
+    "shapiro-knox-center": "Floor 2 · Knox Center (SSD students only)",
     "science-learning-center": "Floor 1 · Science Learning Center",
     "science-learning-center-satellite": "Floor 2 · Science Learning Center satellite",
     "school-of-social-work-computing-site": "Computing site (B700)",
@@ -349,16 +349,15 @@
     "dana-building-public-computer-lab": "Floor 3 · Public computer lab",
     "fxb-caen-lab": "CAEN lab (B085)",
     "ford-robotics-building-3000": "Floor 3 · Room 3000",
-    "gg-brown-2570": "Floor 2 · Room 2570",
-    "gg-brown-2502-collaboration-computers": "Floor 2 · Room 2502",
+    "gg-brown-2570": "Floor 2 · Room 2570 collaboration computers",
+    "gg-brown-2502-collaboration-computers": "Floor 2 · Room 2502 collaboration computers",
     "lbme-student-conference-room": "Floor 1 · Student Conference Room",
     "lbme-huddle-spaces": "Floor 1 · Huddle spaces",
     "lbme-collaboration-computers": "Floor 1 · Collaboration computers",
     "fxb-student-conference-spaces": "Floor 1 · Student conference spaces",
     "ncrc-student-space": "Student space (G129)",
     "csrb-hoteling-space": "Floor 2 · Hoteling space",
-    "bbb-collaboration-pod": "Floor 1 · Collaboration pod",
-    "hatcher-north-206": "Floor 2 · North 206"
+    "bbb-collaboration-pod": "Floor 1 · Collaboration pod"
   },
   "_unionsHoursBuildings": "University Unions building pages whose weekly hours are the building's hours, -> buildings.slug.",
   "unionsHoursBuildings": {
@@ -366,7 +365,7 @@
     "league": "michigan-league",
     "pierpont": "wilbur-k-pierpont-commons"
   },
-  "_officialSpaces": "Study spaces outside the Find a Study Space list, from official U-M pages snapshotted in raw/spaces/ (fetch-spaces.mjs) and raw/. unions: [page, heading] on uunions.umich.edu, for the name's place, summary and description. its: an ITS Campus Computing Sites node id, for room, hours, noise level (Low/Medium/High), printing, scanning and computers. libcal: the LibCal location page; the items come from libcalSpaces rules and make the space bookable, with their seats and floor. cmsRoom: a Library CMS room path, for noise, features and seats. noise and features name a value and the exact quote in the unions text it rests on. floor is set only where the source names it; otherwise it comes from the ITS room number or the LibCal items. Residence hall computing sites are left out: ITS lists them as Residents Only.",
+  "_officialSpaces": "Study spaces outside the Find a Study Space list, from official U-M pages snapshotted in raw/spaces/ (fetch-spaces.mjs) and raw/. unions: [page, heading] on uunions.umich.edu, for the name's place, summary and description. its: an ITS Campus Computing Sites node id, for room, hours, noise level (Low/Medium/High), printing, scanning and computers. libcal: the LibCal location page; the items come from libcalSpaces rules and make the space bookable, with their seats and floor. noise and features name a value and the exact quote in the unions text it rests on. floor is set only where the source names it; otherwise it comes from the ITS room number or the LibCal items. Only ITS sites listed as Public or \"All valid Mcard\" are used (the build fails on any other access): residence hall sites are Residents Only, and reservation-only labs such as GG Brown 2570 are used through LibCal alone.",
   "officialSpaces": [
     {
       "slug": "michigan-union-study-lounge",
@@ -445,7 +444,7 @@
     {
       "slug": "shapiro-knox-center",
       "building": "harold-t-and-vivian-b-shapiro-library",
-      "name": "Shapiro Knox Center Adaptive Technology Computing Site",
+      "name": "Shapiro Knox Center Adaptive Technology Computing Site (SSD students only)",
       "its": 3215
     },
     {
@@ -506,8 +505,7 @@
     {
       "slug": "gg-brown-2570",
       "building": "george-g-gg-brown-laboratories",
-      "name": "GG Brown 2570",
-      "its": 3313,
+      "name": "GG Brown 2570 Collaboration Computers",
       "libcal": "https://umich-nc.libcal.com/seats?lid=11265"
     },
     {
@@ -557,12 +555,6 @@
       "building": "bob-and-betty-beyster-building",
       "name": "BBB 1695 Collaboration Pod",
       "libcal": "https://umich-nc.libcal.com/seats?lid=11258"
-    },
-    {
-      "slug": "hatcher-north-206",
-      "building": "harlan-h-hatcher-graduate-library",
-      "name": "Hatcher North 206",
-      "cmsRoom": "/locations-and-hours/hatcher-library/hatcher-library-north/hatcher-206"
     }
   ]
 }

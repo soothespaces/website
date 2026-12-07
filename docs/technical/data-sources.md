@@ -677,15 +677,26 @@ the Seed snapshot workflow:
 - **LibCal groupings** already in `raw/libcal-items.json` (§ 10): North Campus study
   rooms and seats that had bookable items but no space.
 - **Library CMS rooms** already in `raw/umich-library-cms.json` (§ 12): seat counts
-  for Find a Study Space entries, and Hatcher North 206.
+  for Find a Study Space entries, matched by page path. (Hatcher North 206 also has a
+  CMS room record, but nothing in it says students can study there, so it isn't a
+  space.)
 
-`overrides.json` `officialSpaces` picks the spaces by hand (31, all Central or North
+`overrides.json` `officialSpaces` picks the spaces by hand (30, all Central or North
 Campus) and `build.mjs` fills them from the snapshots. Rules:
 
 - Names, summaries and descriptions are the source's words. An ITS space's
-  description lists its access, computers and services; dated holiday notes are left
-  out. Floors come from the source's own words ("on the first floor"), the room number
-  (3021 is on floor 3), the LibCal items, or the CMS floor; otherwise null.
+  description lists its access, computers and services; dated holiday notes
+  ("12/20 - …") are left out, but access notes such as "24/7 access is available from
+  the West Quad South Courtyard" stay. Floors come from the source's own words ("on
+  the first floor"), the room number (3021 is on floor 3) or the LibCal items;
+  otherwise null.
+- Access: only ITS sites listed as `Public` or `All valid Mcard` become spaces, and
+  the build fails on any other value (residence halls are "Residents Only"; labs
+  such as GG Brown 2570 are "Reservation Only", so GG Brown 2570 comes from LibCal
+  alone). A blank access counts as public only when the site calls itself public
+  ("SEAS Public Computer Lab"). A restricted site's summary, the line the space page
+  shows, starts with its access ("Access: All valid Mcard."), and the Knox Center,
+  which is only for students registered with SSD, says so in its name.
 - Noise: ITS `Low` → `low_noise`, `Medium` → `conversational`, `High` → `loud`. A noise
   level or feature taken from Unions prose names the exact quote it rests on ("established
   the lounge as a quiet space" → `quiet`, "generous windows" → `natural_light`), and
@@ -701,10 +712,14 @@ Campus) and `build.mjs` fills them from the snapshots. Rules:
   from the fetch and don't know about holidays. Rows are `source = 'manual'` (the
   table allows no other new value without a migration) with the provider in the label,
   "Regular hours (ITS Campus Computing Sites)", and the page in `source_url`; the
-  Hours panel credits the provider from the label.
-- Spaces are `source = 'manual'` for the same reason, with `source_url` set. Spaces
-  added in the admin editor keep their `manual-` slugs, and only those can be deleted
-  there; the admin shows the others as "From an official U-M page".
+  Hours panel credits the provider from the label ("Regular hours. From ITS Campus
+  Computing Sites.").
+- Spaces are `source = 'manual'` for the same reason, with `source_url` set. The space
+  page labels their listed values by the publisher in `source_url` ("ITS listing",
+  "University Unions listing", "LibCal listing"). Spaces added in the admin editor keep
+  their `manual-` slugs, and only those can be deleted (the editor and, since
+  `20261207120000_seeded_manual_spaces.sql`, the delete policy); the admin shows the
+  others as "From an official U-M page".
 - Left out: ITS's residence hall sites (all "Residents Only"), departmental and
   reservation-only labs with no public hours, the Fishbowl's classrooms (classes
   reserve them), the Shapiro, Hatcher and Music Library computing areas (the Library's
@@ -714,13 +729,12 @@ Campus) and `build.mjs` fills them from the snapshots. Rules:
 | Source | Spaces |
 |---|---|
 | University Unions | Michigan Union Study Lounge, All-Season Courtyard, Willis Ward Lounge; Michigan League Underground; Pierpont Commons Piano Lounge (with its ITS page), Atrium, Commons Corner |
-| ITS Campus Computing Sites | Angell Hall Courtyard (Fishbowl); Michigan Union Tap Room and Computing Site (B620); Pierpont Commons Computing Site (BC08); Shapiro Knox Center adaptive technology site; Science Learning Center (Chemistry 1720) and its USB 2165 satellite; School of Social Work B700; Ford School (Weill Hall 3117); Blau Hall 4521; Palmer Commons 3021; SEAS Public Computer Lab (Dana 3313); FXB CAEN Lab (B085); Ford Robotics Building 3000 and GG Brown 2570 (both also LibCal) |
-| LibCal | GG Brown 2502 Collaboration Computers; LBME 1210 Student Conference Room, Huddle Spaces (1300B, 1300C), 1200 Collaboration Computers; FXB First Floor Student Conference Spaces; NCRC Building 28 Student Space (G129); CSRB 2204 Hoteling Space; BBB 1695 Collaboration Pod |
-| Library CMS | Hatcher North 206 (conversational, bookable, monitors, wheelchair accessible, 30 seats) |
+| ITS Campus Computing Sites | Angell Hall Courtyard (Fishbowl); Michigan Union Tap Room and Computing Site (B620, MCard); Pierpont Commons Computing Site (BC08); Shapiro Knox Center adaptive technology site (SSD students only); Science Learning Center (Chemistry 1720) and its USB 2165 satellite; School of Social Work B700; Ford School (Weill Hall 3117); Blau Hall 4521; Palmer Commons 3021; SEAS Public Computer Lab (Dana 3313); FXB CAEN Lab (B085); Ford Robotics Building 3000 (also LibCal) |
+| LibCal | GG Brown 2502 and 2570 Collaboration Computers; LBME 1210 Student Conference Room, Huddle Spaces (1300B, 1300C), 1200 Collaboration Computers; FXB First Floor Student Conference Spaces; NCRC Building 28 Student Space (G129); CSRB 2204 Hoteling Space; BBB 1695 Collaboration Pod |
 
-After: 89 spaces (78 listed) in 33 buildings; 68 of the 78 have hours for the week
-of 2026-12-07 and 65 a noise level. The ten without hours are three mguide spaces and
-seven LibCal-only North Campus spaces whose buildings no source gives hours for.
+After: 88 spaces (77 listed) in 33 buildings; 66 of the 77 have hours for the week
+of 2026-12-07 and 63 a noise level. The eleven without hours are three mguide spaces
+and eight LibCal-only North Campus spaces whose buildings no source gives hours for.
 
 **Hatcher fixes in the same pass.** Hatcher had no hours at all: the CMS's "Hatcher
 Library North" and "Hatcher Library South" building records only hold 2019 periods,

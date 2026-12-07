@@ -12,8 +12,8 @@
 // - Spaces: the U-M Library's 34 "Find a Study Space" records, then mguide.app's
 //   24 curated spaces. mguide spaces in buildings the Library covers are kept
 //   but unlisted (overrides.json). Then overrides.json "officialSpaces": spaces
-//   from ITS Campus Computing Sites, University Unions, LibCal groupings and
-//   Library CMS rooms (raw/spaces/, fetched by fetch-spaces.mjs).
+//   from ITS Campus Computing Sites, University Unions, and LibCal groupings
+//   (raw/spaces/, fetched by fetch-spaces.mjs).
 // - Bookable items: every LibCal room and seat from the three instances'
 //   location pages, with room number and floor parsed from the title.
 // - Building entrances: every exterior door on the U-M Facilities campus map
@@ -332,7 +332,7 @@ for (const s of librarySpaces) {
 // overrides.officialSpaces picks study spaces from the snapshots in
 // raw/spaces/ (fetch-spaces.mjs): ITS Campus Computing Sites, University
 // Unions' Spaces & Places page, LibCal groupings (linked through
-// libcalSpaces) and Library CMS rooms. Every value comes from one of those;
+// libcalSpaces). Every value comes from one of those;
 // a noise level or feature taken from prose names the quote it rests on, and
 // the build checks the quote is in the source text. Rows use source 'manual'
 // (the schema has no value per provider) with source_url naming the page.
@@ -423,6 +423,15 @@ const officialSpaces = overrides.officialSpaces.map((o) => {
     const site = itsSites.sites.find((s) => s.node === o.its) ?? fail(`No ITS site ${o.its} for ${o.slug}`);
     if (!site.url) fail(`ITS site ${o.its} is print-only`);
     const fetchedOn = officialFetchedOn(itsSites.fetched_at);
+    // Only sites anyone (or any U-M ID holder) can walk into become spaces.
+    // ITS leaves access blank on a few pages; those count as public only when
+    // the site calls itself public ("SEAS Public Computer Lab").
+    const access =
+      site.access === "Public" || (!site.access && /\bPublic\b/.test(site.title ?? ""))
+        ? "public"
+        : /^All valid Mcard$/i.test(site.access ?? "")
+          ? "mcard"
+          : fail(`${o.slug}: ITS lists access "${site.access}"; only public and MCard sites become spaces`);
     row.source_url ??= site.url;
     // U-M room numbers lead with the floor: 3021 is on floor 3. B and G rooms
     // (basement, ground) are left without one.
@@ -437,8 +446,9 @@ const officialSpaces = overrides.officialSpaces.map((o) => {
         .filter((f) => f && !(f === "printing" && printersRetired)),
     );
     if (site.computers.some((c) => /^\d+ .*Workstations$/.test(c) && !/^0 /.test(c))) row.features.push("computers");
-    // Location notes stay; dated holiday notes don't age well.
-    const notes = site.notes.filter((n) => !/holiday|closure|closed|reopen|\d+\/\d+/i.test(n));
+    // Location and access notes stay; dated holiday notes ("12/20 - …") don't
+    // age well. "24/7" isn't a date.
+    const notes = site.notes.filter((n) => !/holiday|closure|closed|reopen|\b(?:1[0-2]|0?[1-9])\/(?:[12]\d|3[01]|0?[1-9])\b/i.test(n));
     const facts = [
       ...notes,
       site.room ? `ITS computing site, room ${site.room}.` : null,
@@ -446,7 +456,12 @@ const officialSpaces = overrides.officialSpaces.map((o) => {
       site.computers.length ? `Computers: ${site.computers.join(", ")}.` : null,
       site.features.length ? `Services: ${site.features.join(", ")}.` : null,
     ].filter(Boolean);
-    if (!o.unions) row.summary = notes.find((n) => !/printers/i.test(n)) ?? null;
+    // The summary is what the space page shows, so a restricted site leads
+    // with who can get in.
+    const restriction = site.access && site.access !== "Public" ? `Access: ${site.access}.` : null;
+    const summaryNotes = notes.filter((n) => !/printers/i.test(n)).map((n) => n.replace(/\s*\n\s*/g, " "));
+    if (!o.unions) row.summary = [restriction, ...summaryNotes].filter(Boolean).join(" ") || null;
+    else if (restriction) row.summary = `${restriction} ${row.summary ?? ""}`.trim();
     row.description = [row.description, facts.join("\n")].filter(Boolean).join("\n\n");
     for (const [weekday, intervals] of itsWeek(site)) {
       const base = {
@@ -457,22 +472,13 @@ const officialSpaces = overrides.officialSpaces.map((o) => {
         valid_until: addDays(fetchedOn, GOOGLE_HOURS_DAYS),
         weekday,
         // "All valid Mcard": only U-M ID holders get in.
-        access: /mcard/i.test(site.access ?? "") ? "mcard" : "public",
+        access,
         source: "manual",
         source_url: site.url,
       };
       if (!intervals.length) officialHours.push({ ...base, opens: null, closes: null });
       for (const interval of intervals) officialHours.push({ ...base, ...interval });
     }
-  }
-  if (o.cmsRoom) {
-    const room = libraryCms.rooms.find((r) => r.path === o.cmsRoom) ?? fail(`No Library CMS room ${o.cmsRoom}`);
-    row.source = "um_library";
-    row.source_url = new URL(room.path, LIBRARY_ORIGIN).href;
-    row.noise_level = NOISE.has(room.field_noise_level) ? room.field_noise_level : null;
-    row.features.push(...(room.field_space_features ?? []).filter((f) => FEATURES.has(f)));
-    row.capacity = number(room.field_capacity) > 0 ? number(room.field_capacity) : null;
-    row.floor ??= parseFloor(libraryCms.floors.find((f) => f.id === room.floor)?.name);
   }
   if (o.libcal) row.source_url ??= o.libcal;
   // Prose-backed values: the quote must be in the source text.

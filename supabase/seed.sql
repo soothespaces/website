@@ -2,9 +2,9 @@
 -- raw/SOURCES.md for where and when each snapshot was fetched). Don't edit by
 -- hand: change overrides.json or re-fetch, then rebuild.
 --
--- 466 buildings (446 with footprints), 89 spaces (78 listed),
+-- 466 buildings (446 with footprints), 88 spaces (77 listed),
 -- 224 LibCal bookable items (203 listed, 193 linked to a space), 143 space locations,
--- 963 Library opening-hours rows, 140 from ITS and University Unions pages,
+-- 963 Library opening-hours rows, 133 from ITS and University Unions pages,
 -- 2653 building entrances (1281 linked to a building).
 -- 27 Google places (scripts/serpapi/raw/places/), 128 Google opening-hours rows, 522 popular-times rows.
 -- 9124 class meetings in 771 classrooms (771 linked to a building, 2 zero-length meetings skipped).
@@ -1205,7 +1205,9 @@ The Willis Ward Lounge was named in honor of one of the most successful athletes
 Access: Public.
 Computers: 6 Windows Workstations, 6 Mac Workstations.
 Services: B&W Printing.', null, null, 'conversational'::public.noise_level, '{computers,printing}'::public.space_feature[], null, null, null, 'manual'::public.space_source, 'https://its.umich.edu/sites/node/3355', null, true),
-  ('michigan-union-computing-site', 'michigan-union', 'Michigan Union Computing Site (B620)', 'Computing site (B620)', null, 'ITS computing site, room B620.
+  ('michigan-union-computing-site', 'michigan-union', 'Michigan Union Computing Site (B620)', 'Computing site (B620)', 'Access: All valid Mcard. Access via the Union is currently available M-F 8-6. 24/7 access is available from the West Quad South Courtyard off of East Madison.', 'Access via the Union is currently available M-F 8-6.
+24/7 access is available from the West Quad South Courtyard off of East Madison.
+ITS computing site, room B620.
 Access: All valid Mcard.
 Computers: 29 Windows Workstations, 18 Mac Workstations.
 Services: B&W Printing, Color Printing, Tabloid Printing, Scanning, Photocopying, Adjustable Height Tables.', null, null, 'low_noise'::public.noise_level, '{computers,printing,scanners}'::public.space_feature[], null, null, null, 'manual'::public.space_source, 'https://its.umich.edu/sites/node/3353', null, true),
@@ -1226,7 +1228,7 @@ ITS computing site, room G440.
 Access: Public.
 Computers: 85 Windows Workstations, 45 Mac Workstations.
 Services: B&W Printing, Color Printing, Tabloid Printing, Poster Printing, Consulting, Scanning, Color Photocopying.', null, null, 'loud'::public.noise_level, '{computers,printing,scanners}'::public.space_feature[], null, null, null, 'manual'::public.space_source, 'https://its.umich.edu/sites/node/3224', null, true),
-  ('shapiro-knox-center', 'harold-t-and-vivian-b-shapiro-library', 'Shapiro Knox Center Adaptive Technology Computing Site', 'Floor 2 · Knox Center adaptive technology', 'MCard required; only open to students registered with SSD.', 'MCard required; only open to students registered with SSD.
+  ('shapiro-knox-center', 'harold-t-and-vivian-b-shapiro-library', 'Shapiro Knox Center Adaptive Technology Computing Site (SSD students only)', 'Floor 2 · Knox Center (SSD students only)', 'Access: All valid Mcard. MCard required; only open to students registered with SSD.', 'MCard required; only open to students registered with SSD.
 ITS computing site, room 2064.
 Access: All valid Mcard.
 Computers: 11 Windows Workstations, 4 Mac Workstations.
@@ -1261,18 +1263,15 @@ Access: Public.
 Services: B&W Printing, Color Printing, Scanning, Photocopying.', null, null, 'low_noise'::public.noise_level, '{printing,scanners}'::public.space_feature[], null, null, null, 'manual'::public.space_source, 'https://its.umich.edu/sites/node/3310', null, true),
   ('ford-robotics-building-3000', 'ford-robotics-building', 'Ford Robotics Building 3000', 'Floor 3 · Room 3000', null, 'ITS computing site, room 3000.
 Access: Public.', 3, null, 'low_noise'::public.noise_level, '{bookable,computers}'::public.space_feature[], 1, null, null, 'manual'::public.space_source, 'https://its.umich.edu/sites/node/3578', null, true),
-  ('gg-brown-2570', 'george-g-gg-brown-laboratories', 'GG Brown 2570', 'Floor 2 · Room 2570', null, 'ITS computing site, room 2570.
-Access: Reservation Only - Full Room.
-Services: B&W Printing.', 2, null, 'low_noise'::public.noise_level, '{bookable,computers,printing}'::public.space_feature[], 4, null, null, 'manual'::public.space_source, 'https://its.umich.edu/sites/node/3313', null, true),
-  ('gg-brown-2502-collaboration-computers', 'george-g-gg-brown-laboratories', 'GG Brown 2502 Collaboration Computers', 'Floor 2 · Room 2502', null, null, 2, null, null, '{bookable,computers}'::public.space_feature[], 4, null, null, 'manual'::public.space_source, 'https://umich-nc.libcal.com/seats?lid=11265', null, true),
+  ('gg-brown-2570', 'george-g-gg-brown-laboratories', 'GG Brown 2570 Collaboration Computers', 'Floor 2 · Room 2570 collaboration computers', null, null, 2, null, null, '{bookable,computers}'::public.space_feature[], 4, null, null, 'manual'::public.space_source, 'https://umich-nc.libcal.com/seats?lid=11265', null, true),
+  ('gg-brown-2502-collaboration-computers', 'george-g-gg-brown-laboratories', 'GG Brown 2502 Collaboration Computers', 'Floor 2 · Room 2502 collaboration computers', null, null, 2, null, null, '{bookable,computers}'::public.space_feature[], 4, null, null, 'manual'::public.space_source, 'https://umich-nc.libcal.com/seats?lid=11265', null, true),
   ('lbme-student-conference-room', 'ann-and-robert-h-lurie-biomedical-engineering-building', 'LBME 1210 Student Conference Room', 'Floor 1 · Student Conference Room', null, null, 1, null, null, '{bookable}'::public.space_feature[], 10, null, null, 'manual'::public.space_source, 'https://umich-nc.libcal.com/spaces?lid=14919', null, true),
   ('lbme-huddle-spaces', 'ann-and-robert-h-lurie-biomedical-engineering-building', 'LBME Huddle Spaces (1300B, 1300C)', 'Floor 1 · Huddle spaces', null, null, 1, null, null, '{bookable}'::public.space_feature[], 12, null, null, 'manual'::public.space_source, 'https://umich-nc.libcal.com/spaces?lid=14919', null, true),
   ('lbme-collaboration-computers', 'ann-and-robert-h-lurie-biomedical-engineering-building', 'LBME 1200 Collaboration Computers', 'Floor 1 · Collaboration computers', null, null, 1, null, null, '{bookable,computers}'::public.space_feature[], 4, null, null, 'manual'::public.space_source, 'https://umich-nc.libcal.com/seats?lid=14919', null, true),
   ('fxb-student-conference-spaces', 'francois-xavier-bagnoud-building', 'FXB First Floor Student Conference Spaces', 'Floor 1 · Student conference spaces', null, null, 1, null, null, '{bookable}'::public.space_feature[], 12, null, null, 'manual'::public.space_source, 'https://umich-nc.libcal.com/spaces?lid=23054', null, true),
   ('ncrc-student-space', 'north-campus-research-complex-building-28', 'NCRC Building 28 Student Space (G129)', 'Student space (G129)', null, null, 0, null, null, '{bookable}'::public.space_feature[], 15, null, null, 'manual'::public.space_source, 'https://umich-nc.libcal.com/seats?lid=11414', null, true),
   ('csrb-hoteling-space', 'climate-and-space-research-building-csrb', 'CSRB 2204 Hoteling Space', 'Floor 2 · Hoteling space', null, null, 2, null, null, '{bookable}'::public.space_feature[], 4, null, null, 'manual'::public.space_source, 'https://umich-nc.libcal.com/seats?lid=15851', null, true),
-  ('bbb-collaboration-pod', 'bob-and-betty-beyster-building', 'BBB 1695 Collaboration Pod', 'Floor 1 · Collaboration pod', null, null, 1, null, null, '{bookable,computers}'::public.space_feature[], 1, null, null, 'manual'::public.space_source, 'https://umich-nc.libcal.com/seats?lid=11258', null, true),
-  ('hatcher-north-206', 'harlan-h-hatcher-graduate-library', 'Hatcher North 206', 'Floor 2 · North 206', null, null, 2, null, 'conversational'::public.noise_level, '{bookable,external_monitors,wheelchair_accessible}'::public.space_feature[], 30, null, null, 'um_library'::public.space_source, 'https://www.lib.umich.edu/locations-and-hours/hatcher-library/hatcher-library-north/hatcher-206', null, true)
+  ('bbb-collaboration-pod', 'bob-and-betty-beyster-building', 'BBB 1695 Collaboration Pod', 'Floor 1 · Collaboration pod', null, null, 1, null, null, '{bookable,computers}'::public.space_feature[], 1, null, null, 'manual'::public.space_source, 'https://umich-nc.libcal.com/seats?lid=11258', null, true)
 on conflict (slug) do update set
   building_slug = case when 'building_slug' = any(spaces.edited_fields) then spaces.building_slug else excluded.building_slug end,
   name = case when 'name' = any(spaces.edited_fields) then spaces.name else excluded.name end,
@@ -2372,13 +2371,6 @@ from (values
   ('ford-robotics-building-3000', null, 'Regular hours (ITS Campus Computing Sites)', '2026-12-06', '2027-04-05', 4, '07:00', '19:00', 'public', 'manual', 'https://its.umich.edu/sites/node/3578'),
   ('ford-robotics-building-3000', null, 'Regular hours (ITS Campus Computing Sites)', '2026-12-06', '2027-04-05', 5, '07:00', '19:00', 'public', 'manual', 'https://its.umich.edu/sites/node/3578'),
   ('ford-robotics-building-3000', null, 'Regular hours (ITS Campus Computing Sites)', '2026-12-06', '2027-04-05', 6, null, null, 'public', 'manual', 'https://its.umich.edu/sites/node/3578'),
-  ('gg-brown-2570', null, 'Regular hours (ITS Campus Computing Sites)', '2026-12-06', '2027-04-05', 0, '00:00', '24:00', 'public', 'manual', 'https://its.umich.edu/sites/node/3313'),
-  ('gg-brown-2570', null, 'Regular hours (ITS Campus Computing Sites)', '2026-12-06', '2027-04-05', 1, '00:00', '24:00', 'public', 'manual', 'https://its.umich.edu/sites/node/3313'),
-  ('gg-brown-2570', null, 'Regular hours (ITS Campus Computing Sites)', '2026-12-06', '2027-04-05', 2, '00:00', '24:00', 'public', 'manual', 'https://its.umich.edu/sites/node/3313'),
-  ('gg-brown-2570', null, 'Regular hours (ITS Campus Computing Sites)', '2026-12-06', '2027-04-05', 3, '00:00', '24:00', 'public', 'manual', 'https://its.umich.edu/sites/node/3313'),
-  ('gg-brown-2570', null, 'Regular hours (ITS Campus Computing Sites)', '2026-12-06', '2027-04-05', 4, '00:00', '24:00', 'public', 'manual', 'https://its.umich.edu/sites/node/3313'),
-  ('gg-brown-2570', null, 'Regular hours (ITS Campus Computing Sites)', '2026-12-06', '2027-04-05', 5, '00:00', '24:00', 'public', 'manual', 'https://its.umich.edu/sites/node/3313'),
-  ('gg-brown-2570', null, 'Regular hours (ITS Campus Computing Sites)', '2026-12-06', '2027-04-05', 6, '00:00', '24:00', 'public', 'manual', 'https://its.umich.edu/sites/node/3313'),
   (null, 'michigan-union', 'Regular hours (University Unions)', '2026-12-06', '2027-04-05', 0, '09:00', '02:00', 'public', 'manual', 'https://uunions.umich.edu/union/'),
   (null, 'michigan-union', 'Regular hours (University Unions)', '2026-12-06', '2027-04-05', 1, '07:00', '02:00', 'public', 'manual', 'https://uunions.umich.edu/union/'),
   (null, 'michigan-union', 'Regular hours (University Unions)', '2026-12-06', '2027-04-05', 2, '07:00', '02:00', 'public', 'manual', 'https://uunions.umich.edu/union/'),

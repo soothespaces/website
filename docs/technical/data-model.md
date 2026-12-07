@@ -27,7 +27,8 @@ that isn't in the data yet — those are marked TBD.
   `entranceType`, `wheelchair`, `automatic`, `access`, `lit`, `covered`, `door`,
   `description`, `osmId`, point geometry. Sparse (e.g. only 96/1,601 have any
   `wheelchair` tag at all) — treat absence as "unknown," never as "no."
-- **StudySpace** — two sources, of different quality. **Primary: UM Library's own 34
+- **StudySpace** — three kinds of source, of different quality (two at first; the third
+  was added 2026-12-06, see below). **Primary: UM Library's own 34
   official records** (see [Data Sources § 9](data-sources.md#9-um-librarys-own-find-study-space-tool-best-source-yet-purpose-built)),
   fields `title`, `slug` (detail page path), `bodySummary` (description),
   `spaceFeatures` (`natural_light`, `wheelchair_accessible`,
@@ -50,7 +51,14 @@ that isn't in the data yet — those are marked TBD.
   `department` type (§ 8) — named lounges/libraries per building, e.g. East Quad's
   `anderson-lounge`, `greene-lounge`, `benzinger-library` — is a real candidate list to
   expand coverage further, though each still needs § 9-style tagging to become a full
-  record.
+  record. **Third: 30 spaces from other official U-M pages** (see
+  [Data Sources § 14](data-sources.md#14-study-spaces-outside-the-library-added-2026-12-06)):
+  ITS Campus Computing Sites (room, weekly hours, access, computers, printing and
+  scanning, and ITS's Low/Medium/High noise level), University Unions' named lounges
+  in the Michigan Union, Michigan League and Pierpont Commons, and North Campus LibCal
+  groupings (bookable, with seats). They're stored as `source = 'manual'` with a
+  `source_url`, and only public or MCard-access sites are used. Spaces added in the
+  admin editor are also `manual`, with a `manual-` slug.
 - **FloorPlan** — one MPrint image (`buildingSlug` + `mprintTag` + `floorNumber`), plus
   its **map anchor**: `corners`, the lat/lng of the image's 4 corners (top-left,
   top-right, bottom-right, bottom-left), produced by the manual alignment tool from
