@@ -3,7 +3,7 @@
 import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
 import dynamic from "next/dynamic";
 import { frameBounds, framePoint, revealBounds, toLngLatBounds } from "./camera";
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { Popup, useMap } from "react-map-gl/maplibre";
 import { useMediaQuery } from "@/lib/use-media-query";
 // The in-app Reduce motion setting (data-motion) as well as the device's (QA-014).
@@ -30,7 +30,7 @@ import { LayersPanel } from "./layers-panel";
 import { MarkerFocusGuard } from "./marker-focus-guard";
 import { WIDE_QUERY } from "./map-layout-config";
 import { recordsOf } from "./building-records";
-import { type MapSelection, useMapState, useSelectedBuilding } from "./map-state";
+import { type CameraRequest, useMapState, useSelectedBuilding } from "./map-state";
 import { useMapColors } from "./use-map-colors";
 import type { Entrance, SpaceSpot } from "./use-map-data";
 
@@ -111,55 +111,99 @@ export function MapExplorer() {
     };
   }, [map]);
 
+  // The latest data, for a request that waits for the map to load.
+  const latest = useRef({ buildingsBySlug, spaces, wide });
+  useEffect(() => {
+    latest.current = { buildingsBySlug, spaces, wide };
+  });
+
+  // Carry out a camera request. False when there's nothing to aim at yet
+  // (the footprints or the building row haven't loaded), so it's retried.
+  const showRequest = useCallback(
+    (request: CameraRequest): boolean => {
+      if (!map || request.awaitingBounds) return false;
+      const { buildingsBySlug: bySlug, spaces: allSpaces, wide: isWide } = latest.current;
+      const duration = prefersReducedMotion() ? 0 : 600;
+      const padding = cameraPadding(map, isWide);
+      const target = request.selection;
+      if (target.kind === "building") {
+        const ours = target.slug ? bySlug.get(target.slug) : undefined;
+        const records = [...new Set([...(target.recordNumber ? [target.recordNumber] : []), ...recordsOf(ours)])];
+        let bounds = request.bounds ?? null;
+        if (!bounds && records.length && map.getSource(FO_BUILDINGS_SOURCE)) {
+          // The footprint can be split across tiles, so take every piece, and
+          // every footprint of a building FO draws as several (Hatcher's wings).
+          const pieces = map.querySourceFeatures(FO_BUILDINGS_SOURCE, {
+            filter: ["in", ["get", "loc_ObjectNum"], ["literal", records]],
+          });
+          const found = boundsOf(pieces.map((piece) => piece.geometry));
+          bounds = found ? toLngLatBounds(found) : null;
+        }
+        if (bounds && (request.key === 0 || request.bounds)) {
+          // A shared link (the map starts on all of campus), or the rooms
+          // map, which frames its floor.
+          frameBounds(map, bounds, { padding, maxZoom: 18.5, minZoom: FLOOR_PLAN_MIN_ZOOM, duration });
+          return true;
+        }
+        if (bounds) {
+          // A click or a search: the least move that shows the building,
+          // zooming in only as far as its floor plan needs to draw.
+          revealBounds(map, bounds, { padding, minZoom: FLOOR_PLAN_MIN_ZOOM - 1, duration });
+          return true;
+        }
+        // No footprint to fit (none, or FO's data is in and doesn't have it):
+        // the building's point.
+        const footprintsIn = Boolean(map.getSource(FO_BUILDINGS_SOURCE)) && map.isSourceLoaded(FO_BUILDINGS_SOURCE);
+        if (ours?.lng != null && ours.lat != null && (!records.length || footprintsIn)) {
+          framePoint(map, [ours.lng, ours.lat], { padding, minZoom: FLOOR_PLAN_MIN_ZOOM, duration });
+          return true;
+        }
+        return false;
+      }
+      const space = allSpaces.find((s) => s.slug === target.slug);
+      const lng = space?.lng ?? space?.building?.lng;
+      const lat = space?.lat ?? space?.building?.lat;
+      if (lng == null || lat == null) return false;
+      framePoint(map, [lng, lat], { padding, minZoom: FLOOR_PLAN_MIN_ZOOM, duration });
+      return true;
+    },
+    [map],
+  );
+
+  // A request that couldn't run yet, retried as the map and data load.
+  const pendingCamera = useRef<CameraRequest | null>(null);
   useEffect(() => {
     if (!map || !camera) return;
     if (handledCamera.current === camera.key) return;
     // Someone already moved the map; the link's opening move is moot.
     if (camera.key === 0 && userMovedAt.current) return;
-    handledCamera.current = camera.key;
-    const request = camera;
-    const duration = prefersReducedMotion() ? 0 : 600;
-    const padding = cameraPadding(map, wide);
-
-    function boundsOfBuilding(records: string[]) {
-      // The footprint can be split across tiles, so take every piece, and
-      // every footprint of a building FO draws as several (Hatcher's wings).
-      const pieces = map!.querySourceFeatures(FO_BUILDINGS_SOURCE, {
-        filter: ["in", ["get", "loc_ObjectNum"], ["literal", records]],
-      });
-      const bounds = boundsOf(pieces.map((piece) => piece.geometry));
-      return bounds ? toLngLatBounds(bounds) : null;
+    if (showRequest(camera)) {
+      handledCamera.current = camera.key;
+      pendingCamera.current = null;
+    } else {
+      pendingCamera.current = camera;
     }
-
-    function show(target: MapSelection) {
-      if (!map) return;
-      if (target.kind === "building") {
-        const ours = target.slug ? buildingsBySlug.get(target.slug) : undefined;
-        const records = [...new Set([...(target.recordNumber ? [target.recordNumber] : []), ...recordsOf(ours)])];
-        const bounds = request.bounds ?? (records.length ? boundsOfBuilding(records) : null);
-        if (bounds && request.key === 0) {
-          // Opening a shared link: the map starts on all of campus.
-          frameBounds(map, bounds, { padding, maxZoom: 18.5, minZoom: FLOOR_PLAN_MIN_ZOOM, duration });
-        } else if (bounds) {
-          // A click or a search: the least move that shows the building,
-          // zooming in only as far as its floor plan needs to draw.
-          revealBounds(map, bounds, { padding, minZoom: FLOOR_PLAN_MIN_ZOOM - 1, duration });
-        } else if (ours?.lng != null && ours.lat != null) {
-          framePoint(map, [ours.lng, ours.lat], { padding, minZoom: FLOOR_PLAN_MIN_ZOOM, duration });
-        }
+    // Only a new request moves the camera, not new data or a resize.
+  }, [map, camera, showRequest]);
+  useEffect(() => {
+    if (!map) return;
+    const retry = () => {
+      const request = pendingCamera.current;
+      if (!request || handledCamera.current === request.key) return;
+      if (request.key === 0 && userMovedAt.current) {
+        pendingCamera.current = null;
         return;
       }
-      const space = spaces.find((s) => s.slug === target.slug);
-      const lng = space?.lng ?? space?.building?.lng;
-      const lat = space?.lat ?? space?.building?.lat;
-      if (lng == null || lat == null) return;
-      framePoint(map, [lng, lat], { padding, minZoom: FLOOR_PLAN_MIN_ZOOM, duration });
-    }
-
-    show(request.selection);
-    // Only a new request moves the camera, not new data or a resize.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map, camera]);
+      if (showRequest(request)) {
+        handledCamera.current = request.key;
+        pendingCamera.current = null;
+      }
+    };
+    map.on("idle", retry);
+    return () => {
+      map.off("idle", retry);
+    };
+  }, [map, showRequest]);
 
   // A click picks the entrance or building under the pointer, or clears the
   // selection on empty ground. Space pins handle their own clicks.
@@ -293,8 +337,11 @@ export function MapExplorer() {
   // What's drawn: the asked-for floor once it has loaded, the last one until
   // then, so nothing flashes on a click or a floor change.
   const settled = useSettledFloor(requested);
-  const plan = settled.plan ?? undefined;
-  const planData = settled.coloring.planData;
+  // The rooms map draws free and booked from its own data, not the noise
+  // colors useSettledFloor waits for, so it shows its floor straight away.
+  const roomsMap = route.kind === "rooms-map";
+  const plan = (roomsMap ? requested : settled.plan) ?? undefined;
+  const planData = roomsMap ? null : settled.coloring.planData;
   // The plate covers the footprint under the plan: one wing's, when the plan
   // is one wing's level, so the other wing keeps its study color.
   const plate = plan ? (plan.wing ? (plan.wing.record ?? null) : (selectedBuilding?.recordNumber ?? null)) : null;
@@ -395,7 +442,7 @@ export function MapExplorer() {
       ) : (
         <FloorPlanLayers
           plan={plan ?? null}
-          coloring={settled.coloring}
+          coloring={roomsMap ? undefined : settled.coloring}
           colors={colors}
           availability={route.kind === "rooms-map"}
           recordNumber={plate}

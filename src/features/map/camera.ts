@@ -104,6 +104,18 @@ export function revealBounds(
   const dx = minX < left ? minX - left : maxX > right ? maxX - right : 0;
   const dy = minY < top ? minY - top : maxY > bottom ? maxY - bottom : 0;
   if (dx === 0 && dy === 0) return;
+  if (map.getPitch() > 1) {
+    // Tilted, a pixel pan is only exact at the center of the screen, so
+    // bring the building to the middle of the padded view instead, at the
+    // same zoom, pitch and bearing.
+    map.easeTo({
+      center: [(west + east) / 2, (south + north) / 2],
+      offset: [(padding.left - padding.right) / 2, (padding.top - padding.bottom) / 2],
+      duration,
+      essential: true,
+    });
+    return;
+  }
   map.panBy([dx, dy], { duration, essential: true });
 }
 

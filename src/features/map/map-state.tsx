@@ -52,6 +52,9 @@ export type CameraRequest = {
   // Used when the building point is not loaded yet. The rooms map frames the
   // floor sheet so the plan is on screen.
   bounds?: [[number, number], [number, number]];
+  // A rooms-map link whose floor index hasn't loaded: wait for the copy of
+  // this request that carries the floor's bounds.
+  awaitingBounds?: boolean;
 };
 
 function planBounds(plans: FloorPlan[] | undefined, floor: number, wing?: string | null): CameraRequest["bounds"] {
@@ -354,7 +357,8 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
       route.kind === "rooms-map" ? planBounds(floorPlans.get(route.slug), route.floor, route.wing) : undefined;
     // Key 0: follow() numbers its requests from 1, so the map can tell this
     // one has been handled even as the data it's rebuilt from keeps loading.
-    return bounds ? { key: 0, selection: place, bounds } : { key: 0, selection: place };
+    if (bounds) return { key: 0, selection: place, bounds };
+    return { key: 0, selection: place, ...(route.kind === "rooms-map" ? { awaitingBounds: true } : {}) };
   }, [userMoved, route, data, floorPlans]);
 
   useEffect(() => {
