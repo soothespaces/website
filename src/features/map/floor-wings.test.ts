@@ -96,12 +96,14 @@ test("each wing's level keeps only its own sheet's features, on every Hatcher fl
       properties: { layer: string; roomNumber?: string };
       geometry: { type: string; coordinates: unknown };
     }[];
-    // The pipeline writes each sheet's rooms, then its ink, north sheet first.
+    // The pipeline writes each sheet's rooms, then its ink, then its outline,
+    // north sheet first.
     const sheets = hatcher.filter((plan) => plan.floor === floor).map((plan) => plan.wing!.code);
+    const last = features.some((feature) => feature.properties.layer === "outline") ? "outline" : "structure";
     let sheet = 0;
     const expected = features.map((feature) => {
       const code = sheets[sheet]!;
-      if (feature.properties.layer === "structure") sheet += 1;
+      if (feature.properties.layer === last) sheet += 1;
       return code;
     });
     let total = 0;

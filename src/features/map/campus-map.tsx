@@ -20,6 +20,7 @@ import {
 import "./campus-map.css";
 import { CollapsedCredit } from "./collapsed-credit";
 import { LayerSlots } from "./slots";
+import { ThreeDToggle } from "./three-d-toggle";
 
 // The campus base map. Changing theme swaps the whole style, which drops
 // anything added imperatively with map.addSource/addLayer. Add sources,
@@ -43,9 +44,12 @@ export default function CampusMap({ children }: { children?: ReactNode }) {
         maxZoom={CAMPUS_MAX_ZOOM}
         maxBounds={CAMPUS_BOUNDS}
         // North stays up: a rotating or tilting map is disorienting, and
-        // the floor-plan overlay is aligned to a north-up view.
+        // the floor-plan overlay is aligned to a north-up view. The 3D
+        // button turns tilting and turning on (<ThreeDToggle>).
         dragRotate={false}
-        pitchWithRotate={false}
+        // Mouse tilting only works when this is set from the start; with
+        // dragRotate off and maxPitch 0 it does nothing until 3D is on.
+        pitchWithRotate
         touchPitch={false}
         maxPitch={0}
         onLoad={(event) => {
@@ -91,6 +95,7 @@ export default function CampusMap({ children }: { children?: ReactNode }) {
             sit under the zoom and locate buttons instead (QA-016). */}
         <AttributionControl key={wide ? "wide" : "phone"} position={wide ? "bottom-right" : "top-right"} compact={!wide} />
         {wide ? null : <CollapsedCredit key="phone-credit" />}
+        <ThreeDToggle />
         <ScaleControl position="bottom-left" />
         <LayerSlots />
         {children}

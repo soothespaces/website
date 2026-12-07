@@ -59,15 +59,21 @@ export function StudyBuildingLayers({
   buildingsBySlug,
   colors,
   show,
+  hiddenRecords = [],
 }: {
   spaces: readonly { building: { slug: string } | null }[];
   buildingsBySlug: ReadonlyMap<string, { recordNumber: string | null; category: string | null }>;
   colors: MapColors;
   show: boolean;
+  // Footprints the open floor's own outline (or the 3D stack) stands in for.
+  hiddenRecords?: readonly string[];
 }) {
   const ready = useNotStudyCross(colors.foreground);
   const counts = useMemo(() => studyCountsByRecord(spaces, buildingsBySlug), [spaces, buildingsBySlug]);
-  const records = useMemo(() => [...counts.keys()], [counts]);
+  const records = useMemo(
+    () => [...counts.keys()].filter((record) => !hiddenRecords.includes(record)),
+    [counts, hiddenRecords],
+  );
   const crossed = useMemo(() => notStudyRecords(buildingsBySlug, counts), [buildingsBySlug, counts]);
   const color = studyColorExpression(counts, {
     "study-1": colors["study-1"],
@@ -105,7 +111,12 @@ export function StudyBuildingLayers({
         type="fill"
         source={FO_BUILDINGS_SOURCE}
         minzoom={12}
-        filter={notStudyFilter(records, crossed) as unknown as FilterSpecification}
+        filter={
+          notStudyFilter(
+            [...counts.keys()],
+            crossed.filter((record) => !hiddenRecords.includes(record)),
+          ) as unknown as FilterSpecification
+        }
         paint={{ "fill-pattern": NOT_STUDY_PATTERN }}
         beforeId={SLOTS.buildingColors}
       />

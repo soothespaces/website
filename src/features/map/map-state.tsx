@@ -106,6 +106,10 @@ type MapState = {
   setEntrance: (entrance: Entrance | null) => void;
   layers: LayerToggles;
   setLayers: (layers: LayerToggles) => void;
+  // The 3D view: tilted, buildings extruded, the open building as a stack
+  // of its floors (three-d.ts).
+  threeD: boolean;
+  setThreeD: (on: boolean) => void;
   floorPlans: Map<string, FloorPlan[]>;
   // The plan drawn for the selected building, or null for none.
   plan: FloorPlan | null;
@@ -317,6 +321,7 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
     curbRamps: true,
     spaces: true,
   });
+  const [threeD, setThreeD] = useState(false);
   const [floorChoice, setFloorChoice] = useState<FloorChoice | null>(null);
   const [userMoved, setUserMoved] = useState(false);
   const [filters, setFilters] = useState<SpaceFilters>(EMPTY_SPACE_FILTERS);
@@ -554,6 +559,8 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
       setEntrance,
       layers,
       setLayers,
+      threeD,
+      setThreeD,
       floorPlans,
       plan,
       level: plan?.level ?? null,
@@ -586,6 +593,7 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
       rememberFloor,
       entrance,
       layers,
+      threeD,
       floorPlans,
       plan,
       setLevel,

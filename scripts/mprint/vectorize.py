@@ -162,7 +162,7 @@ def _ring_coords(ring: np.ndarray, hom: np.ndarray | None, geographic: bool) -> 
     return deduped
 
 
-def _geometry(polygons, hom, geographic) -> dict | None:
+def geometry_of(polygons, hom, geographic) -> dict | None:
     coordinates = []
     for exterior, holes in polygons:
         rings = [_ring_coords(exterior, hom, geographic)]
@@ -202,7 +202,7 @@ def vectorize(image: str, labels_path: str | None, simplify: float, corners_path
 
     features = []
     for record in records:
-        geometry = _geometry(mask_polygons(room_ids == record["id"], simplify), hom, geographic)
+        geometry = geometry_of(mask_polygons(room_ids == record["id"], simplify), hom, geographic)
         if geometry is None or record["centroid"] is None:
             continue
         features.append({
@@ -216,7 +216,7 @@ def vectorize(image: str, labels_path: str | None, simplify: float, corners_path
             },
             "geometry": geometry,
         })
-    structure = _geometry(mask_polygons(gray < spec["wall"], simplify, min_area=1.0), hom, geographic)
+    structure = geometry_of(mask_polygons(gray < spec["wall"], simplify, min_area=1.0), hom, geographic)
     if structure is not None:
         features.append({"type": "Feature", "properties": {"layer": "structure"}, "geometry": structure})
 

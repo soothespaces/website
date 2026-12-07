@@ -17,13 +17,18 @@ export const BUILDINGS_HIT_LAYER = "buildings-hit";
 export function BuildingLayers({
   selectedRecordNumbers,
   colors,
+  drawnElsewhere = [],
 }: {
   // FO's loc_ObjectNum for each footprint of the selected building (two for
   // Hatcher, whose wings FO draws separately).
   selectedRecordNumbers: readonly string[];
   colors: MapColors;
+  // Footprints the open floor plan outlines with its own wall, or the 3D
+  // stack replaces: no FO tint or outline on those.
+  drawnElsewhere?: readonly string[];
 }) {
-  const selected: FilterSpecification = ["in", ["get", "loc_ObjectNum"], ["literal", [...selectedRecordNumbers]]];
+  const records = selectedRecordNumbers.filter((record) => !drawnElsewhere.includes(record));
+  const selected: FilterSpecification = ["in", ["get", "loc_ObjectNum"], ["literal", records]];
   return (
     <>
       <Layer

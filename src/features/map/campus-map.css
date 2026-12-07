@@ -15,6 +15,21 @@
   height: 2.75rem;
 }
 
+/* The 3D button says what it does instead of showing an icon. */
+.maplibregl-ctrl-group button.maplibregl-ctrl-three-d {
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* On, it stays filled under the pointer too (the hover rule below would win). */
+.maplibregl-ctrl-group button.maplibregl-ctrl-three-d[aria-pressed="true"],
+.maplibregl-ctrl-group button.maplibregl-ctrl-three-d[aria-pressed="true"]:hover {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
 .maplibregl-ctrl-group button + button {
   border-top: 1px solid var(--border);
 }
