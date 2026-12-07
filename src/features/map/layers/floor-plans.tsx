@@ -7,7 +7,7 @@ import { SLOTS } from "../slots";
 import type { FloorPlan } from "../use-floor-index";
 import type { MapColors } from "../use-map-colors";
 import { FloorBookableLayer } from "./floor-bookable";
-import { FloorNoiseGlyphLayer, FloorNoiseLayer, useFloorColoring } from "./floor-noise";
+import { FloorNoiseGlyphLayer, FloorNoiseLayer, useFloorColoring, type FloorColoring } from "./floor-noise";
 import { FloorPrintersLayer } from "./floor-printers";
 import { FLOOR_ROOM_LINES } from "./floor-layer-ids";
 import { FloorRoomAvailability } from "./floor-room-availability";
@@ -96,6 +96,7 @@ export function FloorPlanLayers({
   availability = false,
   recordNumber = null,
   highlight = [],
+  coloring: given,
 }: {
   plan: FloorPlan | null;
   colors: MapColors;
@@ -107,9 +108,13 @@ export function FloorPlanLayers({
   recordNumber?: string | null;
   // Room numbers to pick out: the open space's tagged rooms.
   highlight?: readonly string[];
+  // The plan's colors, when the caller already settled on them
+  // (useSettledFloor); otherwise loaded here.
+  coloring?: FloorColoring;
 }) {
   const font = useLabelFont();
-  const coloring = useFloorColoring(plan);
+  const loaded = useFloorColoring(given ? null : plan);
+  const coloring = given ?? loaded;
   if (!plan) return null;
   const id = `floor-plan`;
   // One wing's level shares its floor's GeoJSON with the other wing, so it
@@ -122,8 +127,10 @@ export function FloorPlanLayers({
   const picked = drawnSpellings(coloring.planData, highlight);
   return (
     <>
-      {/* Keyed by URL so switching floors swaps the data in place. */}
-      <Source key={plan.geojson} id={id} type="geojson" data={data}>
+      {/* Not keyed by floor: a new floor's data replaces the old in place
+          (setData), so its layers never come down and back up between
+          floors, which flashed. */}
+      <Source id={id} type="geojson" data={data}>
       {outlined ? (
         <Layer
           id="floor-plan-plate"

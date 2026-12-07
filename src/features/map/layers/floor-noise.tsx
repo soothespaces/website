@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Layer, useMap } from "react-map-gl/maplibre";
-import type { FilterSpecification } from "maplibre-gl";
+import type { ExpressionSpecification } from "maplibre-gl";
 import { CHECK_IN_CONSENSUS_MIN } from "@/lib/data/attributes";
 import {
   overviewMap,
@@ -163,10 +163,17 @@ function stampPlan(
       const properties = feature.properties ?? {};
       if (properties.layer !== "room") return feature;
       const number = typeof properties.roomNumber === "string" ? properties.roomNumber.trim() : "";
+      const level = number ? noiseByRoom.get(number) : undefined;
       return {
         ...feature,
         properties: {
           ...properties,
+          // On the room itself, so the noise and stripe layers filter on a
+          // property that arrives with the data: a per-floor list of rooms in
+          // the filter reached MapLibre's worker separately from the new
+          // floor and left its rooms white for a few frames.
+          ...(level ? { noiseLevel: level } : {}),
+          ...(bookableRooms.has(number) ? { bookable: true } : {}),
           labelRank: labelRank(properties, where, {
             noise: number.length > 0 && noiseByRoom.has(number),
             bookable: bookableRooms.has(number),
@@ -175,14 +182,6 @@ function stampPlan(
       };
     }) as GeoJSON.Feature[],
   };
-}
-
-function roomNumberFilter(rooms: readonly string[]): FilterSpecification {
-  return [
-    "all",
-    ["==", ["get", "layer"], "room"],
-    ["in", ["get", "roomNumber"], ["literal", [...rooms]]],
-  ] as unknown as FilterSpecification;
 }
 
 function toSpace(row: SpaceRow, summary: CheckInSummary | null): FloorSpace {
@@ -361,35 +360,29 @@ export function useFloorColoring(plan: FloorPlan | null): FloorColoring {
 export function FloorNoiseLayer({
   colors,
   minzoom,
-  byNoise,
   source,
 }: {
   colors: MapColors;
   minzoom: number;
-  byNoise: Record<NoiseLevel, string[]>;
+  // Unused: the levels ride on the rooms (stampPlan). Kept so callers can pass it.
+  byNoise?: Record<NoiseLevel, string[]>;
   source?: string;
 }) {
   const opacity = noiseFillOpacity(colors["noise-fill-opacity"]);
   if (!source) return null;
+  const color: unknown[] = ["match", ["get", "noiseLevel"]];
+  for (const level of NOISE_LEVELS) color.push(level, colors[NOISE_TOKEN[level]]);
+  color.push(colors.card);
   return (
-    <>
-      {NOISE_LEVELS.map((level) => {
-        const rooms = byNoise[level];
-        if (rooms.length === 0) return null;
-        return (
-          <Layer
-            key={level}
-            id={`floor-plan-noise-${level}`}
-            type="fill"
-            source={source}
-            minzoom={minzoom}
-            filter={roomNumberFilter(rooms)}
-            paint={{ "fill-color": colors[NOISE_TOKEN[level]], "fill-opacity": opacity }}
-            beforeId={FLOOR_ROOM_LINES}
-          />
-        );
-      })}
-    </>
+    <Layer
+      id="floor-plan-noise"
+      type="fill"
+      source={source}
+      minzoom={minzoom}
+      filter={["all", ["==", ["get", "layer"], "room"], ["has", "noiseLevel"]]}
+      paint={{ "fill-color": color as ExpressionSpecification, "fill-opacity": opacity }}
+      beforeId={FLOOR_ROOM_LINES}
+    />
   );
 }
 
@@ -420,4 +413,29 @@ export function FloorNoiseGlyphLayer({
       beforeId={SLOTS.floorPlans}
     />
   );
+}
+
+/**
+ * The floor to draw: the one asked for once its plan and colors have
+ * loaded, and until then the last one that had (in the same building).
+ * Drawing the request straight away showed a bare plan, then its colors,
+ * then its outline, a flash on every click and floor change. `pending` is
+ * true while the asked-for floor is still loading.
+ */
+export function useSettledFloor(plan: FloorPlan | null): {
+  plan: FloorPlan | null;
+  coloring: FloorColoring;
+  pending: boolean;
+} {
+  const coloring = useFloorColoring(plan);
+  const ready = Boolean(plan && coloring.loaded);
+  const [settled, setSettled] = useState<{ plan: FloorPlan; coloring: FloorColoring } | null>(null);
+  let next = settled;
+  if (!plan) next = null;
+  else if (ready) {
+    if (settled?.plan !== plan || settled.coloring !== coloring) next = { plan, coloring };
+  } else if (settled && settled.plan.building !== plan.building) next = null;
+  // Adjusting state while rendering, as React documents for derived state.
+  if (next !== settled) setSettled(next);
+  return { plan: next?.plan ?? null, coloring: next?.coloring ?? LOADED_EMPTY, pending: Boolean(plan) && !ready };
 }

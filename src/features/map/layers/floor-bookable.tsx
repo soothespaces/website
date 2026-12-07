@@ -1,18 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { FilterSpecification } from "maplibre-gl";
 import { Layer, useMap } from "react-map-gl/maplibre";
 import { FLOOR_ROOM_LINES } from "./floor-layer-ids";
 import { BOOKABLE_PATTERN, bookableStripeImage } from "./floor-bookable-pattern";
-
-function roomNumberFilter(rooms: readonly string[]): FilterSpecification {
-  return [
-    "all",
-    ["==", ["get", "layer"], "room"],
-    ["in", ["get", "roomNumber"], ["literal", [...rooms]]],
-  ] as unknown as FilterSpecification;
-}
 
 function useBookablePattern() {
   const map = useMap().current?.getMap();
@@ -55,14 +46,18 @@ export function FloorBookableLayer({
   source?: string;
 }) {
   const ready = useBookablePattern();
-  if (!source || !ready || rooms.length === 0) return null;
+  // Stays mounted across floors and filters on the rooms' own `bookable`
+  // (stampPlan), so a floor change is one data update, not a filter change
+  // that lands after it. `rooms` only decides whether the plan has any yet.
+  if (!source || !ready) return null;
+  void rooms;
   return (
     <Layer
       id="floor-plan-bookable"
       type="fill"
       source={source}
       minzoom={minzoom}
-      filter={roomNumberFilter(rooms)}
+      filter={["all", ["==", ["get", "layer"], "room"], ["==", ["get", "bookable"], true]]}
       paint={{ "fill-pattern": BOOKABLE_PATTERN }}
       beforeId={FLOOR_ROOM_LINES}
     />

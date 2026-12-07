@@ -9,7 +9,6 @@ import { useMapState } from "./map-state";
 
 // How far the 3D view tilts the map.
 export const THREE_D_PITCH = 55;
-export const THREE_D_MAX_PITCH = 70;
 
 // A "3D" toggle with the zoom and locate buttons. On, the map tilts and the
 // buildings stand up (layers/three-d.tsx); off, it goes back to north-up and
@@ -39,19 +38,21 @@ export function ThreeDToggle() {
       if (!threeD) return;
     }
     const duration = prefersReducedMotion() ? 0 : 700;
-    // <CampusMap> starts flat with tilting and turning off; its props don't
-    // change, so these stay as set here.
     if (threeD) {
-      map.setMaxPitch(THREE_D_MAX_PITCH);
-      map.dragRotate.enable();
-      map.touchPitch.enable();
-      map.keyboard.enableRotation();
-      map.easeTo({ pitch: THREE_D_PITCH, duration });
-      return;
+      // deck.gl's controller takes the drags (three-d-camera.ts); loaded
+      // with the 3D view, not the flat map.
+      let detach: (() => void) | null = null;
+      let cancelled = false;
+      void import("./three-d-camera").then(({ attachDeckCamera }) => {
+        if (cancelled) return;
+        detach = attachDeckCamera(map);
+        map.easeTo({ pitch: THREE_D_PITCH, duration });
+      });
+      return () => {
+        cancelled = true;
+        detach?.();
+      };
     }
-    map.dragRotate.disable();
-    map.touchPitch.disable();
-    map.keyboard.disableRotation();
     // A drag or zoom can cut the ease short; north still has to end up up,
     // as nothing in the flat map can turn it back.
     const flatten = () => {
