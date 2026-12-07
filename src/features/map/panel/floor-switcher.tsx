@@ -55,16 +55,18 @@ export function FloorSwitcher({
           ));
           if (!row.label) return <Fragment key="floors">{buttons}</Fragment>;
           return (
-            <div key={row.label} className="flex flex-wrap items-center gap-1.5">
-              <span aria-hidden="true" className="w-12 text-sm text-muted-foreground">
+            // The label keeps its own column, so a long wing (South 0 to 9)
+            // wraps under its own levels, not under the label.
+            <div key={row.label} className="flex items-start gap-1.5">
+              <span aria-hidden="true" className="flex h-11 w-12 shrink-0 items-center text-sm text-muted-foreground">
                 {row.label}
               </span>
-              {buttons}
+              <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">{buttons}</div>
             </div>
           );
         })}
         {wings ? (
-          <div className="flex">
+          <div className="flex pl-[3.375rem]">
             <ToggleGroup.Item value="off" className={item}>
               Off
             </ToggleGroup.Item>

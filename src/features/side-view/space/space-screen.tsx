@@ -104,10 +104,15 @@ export function SpaceScreen({ route }: { route: PanelRoute; density: SpaceListDe
   // rooms on it pick the wing; with none, a wing its name says.
   const spaceRooms = record ? roomsOnFloor(record.locations, spaceFloor).join("|") : "";
   const namedWing = spaceRooms ? null : wingInName(record?.name, homePlans?.[0]?.wings);
+  // No floor at all ("Hatcher South Open Carrels" is on several): open on
+  // the lowest level of the wing its name says.
+  const wingFloor =
+    spaceFloor == null && namedWing ? (homePlans?.find((plan) => plan.wing?.code === namedWing)?.floor ?? null) : null;
   useEffect(() => {
-    if (!recordSlug || !hasSpacePlan) return;
-    setFloor(spaceFloor, { rooms: spaceRooms ? spaceRooms.split("|") : [], wing: namedWing });
-  }, [recordSlug, hasSpacePlan, spaceFloor, spaceRooms, namedWing, setFloor]);
+    if (!recordSlug) return;
+    if (hasSpacePlan) setFloor(spaceFloor, { rooms: spaceRooms ? spaceRooms.split("|") : [], wing: namedWing });
+    else if (wingFloor != null) setFloor(wingFloor, { wing: namedWing });
+  }, [recordSlug, hasSpacePlan, spaceFloor, spaceRooms, namedWing, wingFloor, setFloor]);
 
   if (route.kind !== "space") return null;
 

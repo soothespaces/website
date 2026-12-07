@@ -428,7 +428,6 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
 
   const buildingSlug = buildingSlugFor(stack, data);
   const floors = buildingSlug ? floorPlans.get(buildingSlug) : undefined;
-  const clickedRecord = selection?.kind === "building" ? selection.recordNumber : null;
   const roomsMapRoom = route.kind === "rooms-map" ? (route.roomId ?? null) : null;
   // What asks for a plan: the rooms map's floor (and wing), a floor someone
   // picked, or nothing, which shows the building's default level.
@@ -436,13 +435,16 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
     if (route.kind === "rooms-map") {
       return { floor: route.floor, wing: route.wing ?? null, rooms: roomsMapRoom ? [roomsMapRoom] : null };
     }
-    if (floorChoice && floorChoice.building === buildingSlug) return { ...floorChoice, record: clickedRecord };
+    if (floorChoice && floorChoice.building === buildingSlug) return floorChoice;
     return null;
-  }, [route, roomsMapRoom, floorChoice, buildingSlug, clickedRecord]);
+  }, [route, roomsMapRoom, floorChoice, buildingSlug]);
   const levelRooms = useLevelRooms(floors, request);
   let plan: FloorPlan | null = null;
   if (floors?.length) {
-    if (!request) plan = defaultLevel(floors, clickedRecord);
+    // Not the selection's record: search and building links carry our
+    // row's record (Hatcher South, 1000181) too. A footprint click picks
+    // its wing through showWing; anything else opens on the first level.
+    if (!request) plan = defaultLevel(floors);
     else if (request.floor != null) {
       const ambiguous = needsWing(floors, request);
       // With two wings on the floor, wait for the rooms that pick one rather

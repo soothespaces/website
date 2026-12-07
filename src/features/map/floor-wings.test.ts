@@ -14,6 +14,7 @@ import {
   roomsOnLevel,
   wingInName,
 } from "./floor-wings.ts";
+import { assignRoomNoise, drawnRoomsOnly, groupByNoise, type RoomPoint } from "./layers/floor-noise-rooms.ts";
 import { studyCountsByRecord } from "./layers/study-building-counts.ts";
 
 const HATCHER = "harlan-h-hatcher-graduate-library";
@@ -181,4 +182,32 @@ test("both Hatcher footprints open the one Hatcher building, and both take its s
   // No wings anywhere: the same object back.
   const shapiroOnly = mapIndex(index.filter((record) => record.building !== HATCHER));
   assert.equal(withWingRecords(data, shapiroOnly), data);
+});
+
+test("South 2 colors and lists only the rooms South 2 draws, not North 2's", () => {
+  const hatcher = mapIndex().get(HATCHER)!;
+  const features = read(`/floor-plans/${HATCHER}/2.geojson`).features;
+  const south = featuresForLevel(features, hatcher.find((plan) => plan.level === "S2")!);
+  const rooms: RoomPoint[] = [...roomsOnLevel(south)].map((roomNumber) => ({ roomNumber, lng: 0, lat: 0 }));
+  const place = (id: string, noise: "quiet" | "low_noise", room: string) => ({
+    id,
+    name: id,
+    listed: true,
+    floor: 2,
+    noise,
+    bookable: false,
+    locations: [{ floor: 2, roomNumber: room, area: null }],
+  });
+  const spaces = [place("reference", "quiet", "200"), place("clark", "low_noise", "260J")];
+  const claimed = assignRoomNoise({ floor: 2, spaces, bookable: [], rooms });
+  // By floor number alone, North's reading room is claimed on South 2 too.
+  assert.equal(claimed.get("200"), "quiet");
+  const drawn = drawnRoomsOnly(claimed, rooms);
+  assert.deepEqual([...drawn], [["260J", "low_noise"]]);
+  assert.deepEqual(groupByNoise(drawn).quiet, []);
+});
+
+test("a building opened any way but a footprint click starts on its first level, North 0", () => {
+  const hatcher = mapIndex().get(HATCHER)!;
+  assert.equal(defaultLevel(hatcher)?.level, "N0");
 });
