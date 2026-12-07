@@ -9,6 +9,7 @@ import {
   THEME_STORAGE_KEY,
   applyDisplayAttributes,
   displayAttributes,
+  isEmptySettings,
   parseSettings,
   readStoredSettings,
   settingsDocument,
@@ -127,6 +128,32 @@ test("an unusable study value falls back without landing in extras", () => {
   const missingLists = parseSettings({ study: { niceToHave: "printer", when: null, noise: "loud" } });
   assert.deepEqual(missingLists.settings.study, DEFAULT_STUDY);
   assert.deepEqual(missingLists.extras, {});
+});
+
+test("the welcome tour state is a known key, left out of the document until set", () => {
+  assert.equal(DEFAULT_SETTINGS.onboarding, null);
+  assert.equal("onboarding" in settingsDocument(DEFAULT_SETTINGS, {}), false);
+
+  const done = parseSettings({ theme: "dark", onboarding: "done" });
+  assert.equal(done.settings.onboarding, "done");
+  assert.deepEqual(done.extras, {});
+  assert.equal(settingsDocument(done.settings, done.extras).onboarding, "done");
+
+  // A value this version doesn't know is dropped, not kept as an extra that
+  // would be written back next to a real one.
+  for (const onboarding of ["skipped", true, 1, null]) {
+    const parsed = parseSettings({ onboarding });
+    assert.equal(parsed.settings.onboarding, null, String(onboarding));
+    assert.equal("onboarding" in parsed.extras, false);
+  }
+});
+
+test("isEmptySettings is true only for a missing or empty row", () => {
+  assert.equal(isEmptySettings(null), true);
+  assert.equal(isEmptySettings(undefined), true);
+  assert.equal(isEmptySettings({}), true);
+  assert.equal(isEmptySettings({ theme: "dark" }), false);
+  assert.equal(isEmptySettings([]), false);
 });
 
 test("text size 112.5 is stored as 112.5 and applied as 112", () => {

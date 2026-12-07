@@ -22,6 +22,7 @@ import {
   InfoCircledIcon as InfoGlyph,
   LayersIcon as LayersGlyph,
   LightningBoltIcon as LightningGlyph,
+  LockClosedIcon as LockGlyph,
   MagnifyingGlassIcon as SearchGlyph,
   MixerHorizontalIcon as FilterGlyph,
   MoonIcon as MoonGlyph,
@@ -100,6 +101,7 @@ export const InfoIcon = icon("InfoIcon", InfoGlyph);
 export const LayersIcon = icon("LayersIcon", LayersGlyph);
 export const LightIcon = icon("LightIcon", LightGlyph);
 export const LightningBoltIcon = icon("LightningBoltIcon", LightningGlyph);
+export const LockIcon = icon("LockIcon", LockGlyph);
 // Radix has no folded-map glyph. The globe is the map icon.
 export const MapIcon = icon("MapIcon", GlobeGlyph);
 export const MenuIcon = icon("MenuIcon", MenuGlyph);

@@ -294,6 +294,23 @@ the guest's localStorage value:
 Rows are created on first save (upsert from the client), not by a trigger on
 `auth.users`, so a bug here can never block sign-in.
 
+`"onboarding": "pending" | "done"` (added 2026-12-06) records the welcome tour.
+A sign-in that finds no row, or `{}`, is an account's first: the client saves
+the device's settings with `"pending"` and opens the tour; finishing or closing
+it saves `"done"`. A row without the key was saved before the tour existed and
+counts as done, so existing users aren't sent through it. Deleting the account
+cascades the row away, so signing up again shows the tour again. The rules are
+in `src/lib/settings/onboarding.ts`.
+
+Until a signed-in visit has read the account's row, changes are kept on the
+device only. When the row arrives, just the fields changed in the meantime are
+laid over it and saved, so a slow or failed read can't replace an account's
+preferences with this device's. The tour state is never taken from the device.
+Those changes are tagged with the user they were made under and kept in
+`soothe-settings-pending`, so a failed read is retried (next change, window
+focus, reconnect, or next visit) without losing them, and they are never laid
+over a different account. The rules are in `src/lib/settings/sync.ts`.
+
 ### "Your spots" and "Your rotation" (added 2026-10-15)
 
 [ADR 0011](../decisions/0011-own-check-in-history.md) amends ADR 0007 so a signed-in

@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { CheckInHost } from "@/features/check-in/check-in-host";
 import { LocationPrompt } from "@/features/check-in/location-prompt";
+import { FindSpotRequestBridge } from "@/features/find-spot/request-bridge";
 import { panelRegistry } from "@/features/side-view/registry";
 import { useMediaQuery } from "@/lib/use-media-query";
 import { CampusMap } from "./lazy-campus-map";
@@ -26,6 +27,7 @@ export function MapLayout() {
   return (
     <MapStateProvider>
       <CheckInHost>
+        <FindSpotRequestBridge />
         <div className="flex h-full min-h-0 flex-1">
           <MapDock />
           <MapColumn>

@@ -11,6 +11,7 @@ import { useLocation } from "@/lib/location/use-location";
 import { useStudyPreferences } from "@/lib/settings/settings-provider";
 import { findSpotNow } from "./find";
 import { loadAvailability, loadBusynessNow, loadRoomRows, waitForFix } from "./live-data";
+import { whenFindSpotRequested } from "./request";
 import { startFindSession } from "./session";
 
 type State =
@@ -122,6 +123,9 @@ export function FindSpot({ catalog }: { catalog: HomeCatalog }) {
       if (id === run.current) setState({ kind: "error", message: "Couldn’t find a spot.", reload: false });
     }
   }, [filters, groupSize, select, study, waitForCatalog]);
+
+  // The welcome tour's "Find me a spot now" lands here after it opens the map.
+  useEffect(() => whenFindSpotRequested(() => void find()), [find]);
 
   const finding = state.kind === "finding";
 
