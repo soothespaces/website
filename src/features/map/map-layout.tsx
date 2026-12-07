@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { CheckInHost } from "@/features/check-in/check-in-host";
 import { LocationPrompt } from "@/features/check-in/location-prompt";
+import { panelRegistry } from "@/features/side-view/registry";
 import { useMediaQuery } from "@/lib/use-media-query";
 import { CampusMap } from "./lazy-campus-map";
 import { MapDock } from "./map-dock";
@@ -12,7 +13,7 @@ import { MapSearchBar } from "./map-search-bar";
 import { MapSearchScreen } from "./map-search-screen";
 import { MapSheet } from "./map-sheet";
 import "./map-layout.css";
-import { MapStateProvider } from "./map-state";
+import { MapStateProvider, useMapState } from "./map-state";
 
 // The map page, laid out like a maps app. Wide screens: a dock on the left
 // (search and a compact list) beside the map. Phones: a floating search bar
@@ -27,7 +28,7 @@ export function MapLayout() {
       <CheckInHost>
         <div className="flex h-full min-h-0 flex-1">
           <MapDock />
-          <div data-map-column="" className="relative min-w-0 flex-1">
+          <MapColumn>
             <CampusMap>
               <MapExplorer />
             </CampusMap>
@@ -36,11 +37,31 @@ export function MapLayout() {
                 inert along with the map (QA-008). */}
             <LocationPrompt />
             <MapSheet />
-          </div>
+          </MapColumn>
         </div>
         {/* Widening the window while searching leaves the dock to do the job. */}
         <MapSearchScreen open={searching && !wide} onOpenChange={setSearching} />
       </CheckInHost>
     </MapStateProvider>
+  );
+}
+
+// The map beside the dock, or under the phone sheet. It says how tall the
+// sheet's peek is and whether the phone search bar is up (--map-sheet-peek
+// and --map-overlay-top in map-layout.css), so the sheet, the legends and
+// the Layers list agree on the room between them.
+function MapColumn({ children }: { children: ReactNode }) {
+  const { route } = useMapState();
+  // <MapSearchBar> hides itself while Home is open.
+  const searchBar = !(route.kind === "home" && panelRegistry.home);
+  return (
+    <div
+      data-map-column=""
+      data-sheet-peek={route.kind === "rooms-map" ? "tall" : undefined}
+      data-search-bar={searchBar ? "" : undefined}
+      className="relative min-w-0 flex-1"
+    >
+      {children}
+    </div>
   );
 }
