@@ -200,7 +200,7 @@
    "aligned": "auto",
    "usable": false,
    "fitMedianMeters": 1.087,
-   "labeled": false,
+   "labeled": true,
    "geojson": null
   },
   {
@@ -619,30 +619,31 @@
    "sha256": "b9449d4d9b4c6336b9468ef7d570d630f0376fa6bfa1e453f5220abd10c21705",
    "corners": [
     [
-     -83.7127485,
-     42.2938096
+     -83.712739,
+     42.2938186
     ],
     [
-     -83.7111666,
-     42.293819
+     -83.7111568,
+     42.2938118
     ],
     [
-     -83.7111584,
-     42.293062
+     -83.7111628,
+     42.2930546
     ],
     [
-     -83.7127403,
-     42.2930526
+     -83.7127449,
+     42.2930614
     ]
    ],
    "width": 2974,
    "height": 1924,
    "footprint": "/floor-plans/footprints/fxb.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 0.535,
-   "labeled": false,
-   "geojson": null
+   "labeled": true,
+   "geojson": "/floor-plans/francois-xavier-bagnoud-building/0.geojson",
+   "rooms": 57
   },
   {
    "building": "francois-xavier-bagnoud-building",
@@ -1898,7 +1899,7 @@
    "aligned": "auto",
    "usable": false,
    "fitMedianMeters": 1.164,
-   "labeled": false,
+   "labeled": true,
    "geojson": null
   },
   {
@@ -1999,7 +2000,7 @@
    "aligned": "auto",
    "usable": false,
    "fitMedianMeters": 0.991,
-   "labeled": false,
+   "labeled": true,
    "geojson": null
   },
   {
@@ -2066,7 +2067,7 @@
    "aligned": "auto",
    "usable": false,
    "fitMedianMeters": 0.69,
-   "labeled": false,
+   "labeled": true,
    "geojson": null
   },
   {
@@ -2269,7 +2270,7 @@
    "aligned": "auto",
    "usable": false,
    "fitMedianMeters": 1.318,
-   "labeled": false,
+   "labeled": true,
    "geojson": null
   },
   {

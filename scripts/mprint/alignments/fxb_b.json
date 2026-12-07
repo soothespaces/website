@@ -23,24 +23,26 @@
   "medianMetersEastHalf": 0.242,
   "medianMetersWestHalf": 0.585
  },
- "usable": false,
+ "usable": true,
  "corners": [
   [
-   -83.7127485,
-   42.2938096
+   -83.712739,
+   42.2938186
   ],
   [
-   -83.7111666,
-   42.293819
+   -83.7111568,
+   42.2938118
   ],
   [
-   -83.7111584,
-   42.293062
+   -83.7111628,
+   42.2930546
   ],
   [
-   -83.7127403,
-   42.2930526
+   -83.7127449,
+   42.2930614
   ]
  ],
- "aligned": "auto"
+ "aligned": "manual",
+ "alignedBy": "Claude, copied from alignments/fxb_1.json: fxb_b is drawn on the same pixel grid as fxb_1 (their corridors, stairs and elevators overlay to within 2 px), and fxb_1's outline fits FO's footprint (0.34 m median, 0.97 overlap); the basement's own outline runs past the footprint on the north",
+ "alignedAt": "2026-12-06"
 }
