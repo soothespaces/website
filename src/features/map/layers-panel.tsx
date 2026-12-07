@@ -54,14 +54,12 @@ export function LayersPanel({
   const { route } = useMapState();
   // The floating search bar is gone while Home is open, so the button sits higher.
   const home = route.kind === "home" && Boolean(panelRegistry.home);
-  // Open, the list scrolls inside the map above the phone sheet (45% of the
-  // map at the peek, 60% on the rooms map) instead of running under it, which
-  // hid half the options on a phone held sideways.
+  // Open, the list scrolls inside the map above the phone sheet's peek
+  // instead of running under it, which hid half the options on a phone held
+  // sideways.
   const room = home
-    ? "max-h-[calc(55%-1.125rem)]"
-    : route.kind === "rooms-map"
-      ? "max-h-[calc(40%-4.75rem)]"
-      : "max-h-[calc(55%-4.75rem)]";
+    ? "max-h-[calc(100%-var(--map-sheet-peek)-1.125rem)]"
+    : "max-h-[calc(100%-var(--map-sheet-peek)-4.75rem)]";
 
   return (
     <Collapsible.Root

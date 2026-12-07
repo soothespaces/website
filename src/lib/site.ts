@@ -74,6 +74,11 @@ export const HELP_TOPICS: HelpTopic[] = [
         answer:
           "Open Preferences in the header on any page. After you sign in, you can also open Account preferences from your profile menu.",
       },
+      {
+        question: "How do I delete my account?",
+        answer:
+          "Sign in, open Account preferences, and choose Delete account at the bottom. It deletes your account, the preferences saved to it, and Your spots. Your check-ins stay in the anonymous totals without your account id. You can sign in again later and start fresh.",
+      },
     ],
   },
   {
