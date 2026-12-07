@@ -23,24 +23,26 @@
   "medianMetersEastHalf": 4.1,
   "medianMetersWestHalf": 4.432
  },
- "usable": false,
+ "usable": true,
  "corners": [
   [
-   -83.7157526,
-   42.2939307
+   -83.7156469,
+   42.2939578
   ],
   [
-   -83.7122509,
-   42.2939653
+   -83.7123095,
+   42.2939628
   ],
   [
-   -83.7122197,
-   42.2922382
+   -83.712305,
+   42.2923168
   ],
   [
-   -83.7157214,
-   42.2922036
+   -83.7156424,
+   42.2923118
   ]
  ],
- "aligned": "auto"
+ "aligned": "manual",
+ "alignedBy": "Claude, copied from ggbl_2: GG Brown's sheets share one 6299x4200 pixel frame: ggbl_3's automatic fit lands within 0.5 m of ggbl_2's hand alignment, and the floors' outlines share their edges within a meter",
+ "alignedAt": "2026-12-07"
 }

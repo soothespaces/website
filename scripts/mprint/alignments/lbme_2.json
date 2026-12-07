@@ -23,24 +23,26 @@
   "medianMetersEastHalf": 0.817,
   "medianMetersWestHalf": 1.039
  },
- "usable": false,
+ "usable": true,
  "corners": [
   [
-   -83.7130242,
-   42.2895369
+   -83.7130495,
+   42.289514
   ],
   [
-   -83.7130097,
-   42.2883043
+   -83.7130589,
+   42.2883549
   ],
   [
-   -83.7140877,
-   42.2882973
+   -83.7140726,
+   42.2883594
   ],
   [
-   -83.7141021,
-   42.28953
+   -83.7140632,
+   42.2895185
   ]
  ],
- "aligned": "auto"
+ "aligned": "manual",
+ "alignedBy": "Claude, copied from lbme_1: LBME's CAEN-style sheets share one 2974x1924 pixel frame (top and bottom edges of every floor's outline match to the pixel); lbme_1 was aligned by hand in /admin/floors",
+ "alignedAt": "2026-12-07"
 }

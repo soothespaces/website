@@ -212,30 +212,31 @@
    "sha256": "063b7017a50300fab0d75f06d854bd38aba4f65a49fae66116004114cac6ebe7",
    "corners": [
     [
-     -83.7130242,
-     42.2895369
+     -83.7130495,
+     42.289514
     ],
     [
-     -83.7130097,
-     42.2883043
+     -83.7130589,
+     42.2883549
     ],
     [
-     -83.7140877,
-     42.2882973
+     -83.7140726,
+     42.2883594
     ],
     [
-     -83.7141021,
-     42.28953
+     -83.7140632,
+     42.2895185
     ]
    ],
    "width": 2974,
    "height": 1924,
    "footprint": "/floor-plans/footprints/lurie-biomedical-engineering.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 1.004,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/ann-and-robert-h-lurie-biomedical-engineering-building/2.geojson",
+   "rooms": 130
   },
   {
    "building": "ann-and-robert-h-lurie-biomedical-engineering-building",
@@ -245,30 +246,31 @@
    "sha256": "325682345082e51f40e76b2ba47b5194f5c9a274f704af74bccbeadb8badf59b",
    "corners": [
     [
-     -83.7129942,
-     42.2894528
+     -83.7130495,
+     42.289514
     ],
     [
-     -83.7130992,
-     42.2883232
+     -83.7130589,
+     42.2883549
     ],
     [
-     -83.714087,
-     42.2883734
+     -83.7140726,
+     42.2883594
     ],
     [
-     -83.7139821,
-     42.289503
+     -83.7140632,
+     42.2895185
     ]
    ],
    "width": 2974,
    "height": 1924,
    "footprint": "/floor-plans/footprints/lurie-biomedical-engineering.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 1.223,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/ann-and-robert-h-lurie-biomedical-engineering-building/3.geojson",
+   "rooms": 36
   },
   {
    "building": "climate-and-space-research-building-csrb",
@@ -958,30 +960,31 @@
    "sha256": "c79e26f471850cceb5df928fb78c2a11ff46e67cb155dfa6baf2096a941c62c8",
    "corners": [
     [
-     -83.7160924,
-     42.2939603
+     -83.7156469,
+     42.2939578
     ],
     [
-     -83.7124921,
-     42.2940671
+     -83.7123095,
+     42.2939628
     ],
     [
-     -83.7123958,
-     42.2922914
+     -83.712305,
+     42.2923168
     ],
     [
-     -83.7159961,
-     42.2921845
+     -83.7156424,
+     42.2923118
     ]
    ],
    "width": 6299,
    "height": 4200,
    "footprint": "/floor-plans/footprints/gg-brown.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 4.987,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/george-g-gg-brown-laboratories/0.geojson",
+   "rooms": 18
   },
   {
    "building": "george-g-gg-brown-laboratories",
@@ -991,30 +994,31 @@
    "sha256": "6c6dd32f402f83b36c1502f1fc7d152470731c1d7050897d92229f523365ed75",
    "corners": [
     [
-     -83.7157526,
-     42.2939307
+     -83.7156469,
+     42.2939578
     ],
     [
-     -83.7122509,
-     42.2939653
+     -83.7123095,
+     42.2939628
     ],
     [
-     -83.7122197,
-     42.2922382
+     -83.712305,
+     42.2923168
     ],
     [
-     -83.7157214,
-     42.2922036
+     -83.7156424,
+     42.2923118
     ]
    ],
    "width": 6299,
    "height": 4200,
    "footprint": "/floor-plans/footprints/gg-brown.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 4.241,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/george-g-gg-brown-laboratories/1.geojson",
+   "rooms": 303
   },
   {
    "building": "george-g-gg-brown-laboratories",
@@ -1092,30 +1096,31 @@
    "sha256": "9d0b5565fbb0e4f6a378961796ed9375500892358b68abb70eb01ebefa85c3e3",
    "corners": [
     [
-     -83.7154891,
-     42.2939614
+     -83.7156469,
+     42.2939578
     ],
     [
-     -83.7121745,
-     42.2939452
+     -83.7123095,
+     42.2939628
     ],
     [
-     -83.712189,
-     42.2923104
+     -83.712305,
+     42.2923168
     ],
     [
-     -83.7155037,
-     42.2923266
+     -83.7156424,
+     42.2923118
     ]
    ],
    "width": 6299,
    "height": 4200,
    "footprint": "/floor-plans/footprints/gg-brown.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 1.703,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/george-g-gg-brown-laboratories/4.geojson",
+   "rooms": 90
   },
   {
    "building": "harlan-h-hatcher-graduate-library",
@@ -3496,30 +3501,31 @@
    "sha256": "a176839cc75539231c6fa862fcabb98eca4dd0bc1b5f502ee2bd01a5832a0425",
    "corners": [
     [
-     -83.7355981,
-     42.2802044
+     -83.7356597,
+     42.2801863
     ],
     [
-     -83.7340825,
-     42.2802052
+     -83.7340894,
+     42.2802177
     ],
     [
-     -83.7340818,
-     42.2794797
+     -83.734062,
+     42.2794661
     ],
     [
-     -83.7355974,
-     42.279479
+     -83.7356322,
+     42.2794347
     ]
    ],
    "width": 2974,
    "height": 1924,
    "footprint": "/floor-plans/footprints/usb.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 1.46,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/undergraduate-science-building/1.geojson",
+   "rooms": 107
   },
   {
    "building": "undergraduate-science-building",
