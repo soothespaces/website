@@ -72,7 +72,30 @@ export function minutesFrom(value: string, date: string): number | null {
 export function floorFromLabel(label: string | null): number | null {
   if (!label) return null;
   const match = label.match(/-?\d+/);
-  return match ? Number(match[0]) : null;
+  if (match) return Number(match[0]);
+  // MClassrooms marks ground and basement floors with a letter. Both are
+  // floor 0 on the floor plans (East Quad's lower level, Mason Hall's ground).
+  const letter = label.trim().toUpperCase();
+  return letter === "G" || letter === "B" ? 0 : null;
+}
+
+/**
+ * A classroom's floor from its room number, for rooms MClassrooms gives no
+ * floor (or doesn't list): "2163" and "506" are floors 2 and 5, "0420" and
+ * "G026" the ground or basement, "B423" a basement. Blau and Ross put a
+ * building letter before four digits ("B1560", "R0210"), which is that
+ * floor. Names such as "AUD A" or "STUDIO 1" have no floor.
+ */
+export function floorFromRoomNumber(roomNumber: string | null | undefined): number | null {
+  const number = roomNumber?.trim().toUpperCase() ?? "";
+  if (/^[GB]\d{2,3}[A-Z]?$/.test(number)) return 0;
+  const match = number.match(/^[A-Z]?(\d)\d{2,3}[A-Z]?$/);
+  return match ? Number(match[1]) : null;
+}
+
+/** Digits and letters only, so the Registrar's "1303" and MClassrooms' "1303 " are one room. */
+function roomKey(roomNumber: string | null | undefined): string {
+  return (roomNumber ?? "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
 
 function slotsFor(bookings: readonly SlotBooking[], start: number): SlotState[] {
@@ -375,7 +398,10 @@ export function useRoomSlots(buildingSlug: string | null, from: Date): RoomSlots
 
         const date = detroitParts(windowFrom).date;
         const weekday = detroitParts(windowFrom).weekday;
-        const details = new Map(classroomDetails.map((row) => [row.room_code, row]));
+        // classroom_meetings uses the Registrar's codes ("AH-2163") and
+        // classrooms uses MClassrooms' ("AH2163"), so join on the room number
+        // within the building instead of the code.
+        const details = new Map(classroomDetails.map((row) => [roomKey(row.room_number), row]));
         const meetingsByRoom = new Map<string, MeetingRecord[]>();
         for (const meeting of meetings) {
           if (date < meeting.first_day || date > meeting.last_day) continue;
@@ -390,12 +416,12 @@ export function useRoomSlots(buildingSlug: string | null, from: Date): RoomSlots
         for (const row of classroomRows.data ?? []) {
           if (row.building_slug !== buildingSlug || !row.room_number || seen.has(row.room_code)) continue;
           seen.add(row.room_code);
-          const detail = details.get(row.room_code);
+          const detail = details.get(roomKey(row.room_number));
           const roomMeetings = meetingsByRoom.get(row.room_code) ?? [];
           classrooms.push({
             roomCode: row.room_code,
             roomNumber: row.room_number,
-            floor: floorFromLabel(detail?.floor_label ?? null),
+            floor: floorFromLabel(detail?.floor_label ?? null) ?? floorFromRoomNumber(row.room_number),
             capacity: detail?.seats ?? null,
             meetings: roomMeetings.map((meeting) => ({
               starts: meeting.starts,

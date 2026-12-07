@@ -8,6 +8,7 @@ import { ROUTES } from "@/lib/site";
 import { LocationSettingsNote } from "@/features/check-in/location-prompt";
 import { ReplayTourSection } from "@/features/onboarding/replay-tour-section";
 import { StudyPreferencesSection } from "@/features/side-view/preferences/study-preferences-section";
+import { InstallAppSection } from "@/features/pwa/install-app-section";
 import { ChoiceGroup } from "./choice-group";
 import { DeleteAccountSection } from "./delete-account";
 import {
@@ -94,6 +95,7 @@ export function SettingsForm() {
       <LocationSettingsNote />
       <StudyPreferencesSection />
       <ReplayTourSection />
+      <InstallAppSection />
       {signedIn ? (
         <section aria-labelledby="account-heading" className="flex flex-col items-start gap-3">
           <h2 id="account-heading" className="text-xl">

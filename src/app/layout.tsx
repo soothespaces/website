@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { ThemeProvider } from "next-themes";
@@ -49,6 +49,18 @@ export const metadata: Metadata = {
   verification: {
     google: "IEv4Pp3p81YD0Q3URrLYhkrvKUzuTdw5Vh5INrkD530",
   },
+  // Installed app (src/app/manifest.ts links itself). iOS reads these
+  // instead of the manifest's icons and name.
+  icons: { apple: "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Soothe Spaces", statusBarStyle: "default" },
+};
+
+// The browser and installed-app title bar: --background in each mode.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -164,10 +164,12 @@ def point_in_ring(point: np.ndarray, ring: np.ndarray) -> bool:
     return bool(np.count_nonzero(xinter > x) % 2)
 
 
-def _interior_point(ring: np.ndarray) -> np.ndarray:
+def _interior_point(ring: np.ndarray, near_edge: bool = False) -> np.ndarray:
+    """A point inside `ring`: its centroid when that is inside, or, with
+    `near_edge`, always a point just inside one of its edges."""
     pts = ring[:-1]
     centroid = pts.mean(axis=0)
-    if point_in_ring(centroid, ring):
+    if not near_edge and point_in_ring(centroid, ring):
         return centroid
     area = signed_area(ring)
     for i in range(len(pts)):
@@ -187,7 +189,15 @@ def _interior_point(ring: np.ndarray) -> np.ndarray:
 
 
 def polygons_from_rings(rings: list[np.ndarray], min_area: float) -> list[tuple[np.ndarray, list[np.ndarray]]]:
-    """Pair hole rings with the smallest exterior that contains them."""
+    """
+    Pair hole rings with the smallest exterior that contains them.
+
+    The test point sits just inside the hole's own edge, not at its centroid:
+    a hole can hold smaller exteriors (a roof outline around a drawn
+    skylight), and its centroid can land inside one of them, which gave the
+    hole to the wrong ring and drew the outline solid. An exterior smaller
+    than the hole can't hold it either.
+    """
     exteriors = []
     holes = []
     for ring in rings:
@@ -200,13 +210,15 @@ def polygons_from_rings(rings: list[np.ndarray], min_area: float) -> list[tuple[
     lo = np.array([e.min(axis=0) for e in exteriors]).reshape(-1, 2)
     hi = np.array([e.max(axis=0) for e in exteriors]).reshape(-1, 2)
     grouped: list[list[np.ndarray]] = [[] for _ in exteriors]
+    areas = [signed_area(e) for e in exteriors]
     for hole in holes:
-        pt = _interior_point(hole)
+        pt = _interior_point(hole, near_edge=True)
+        size = -signed_area(hole)
         # Bounding boxes first; the ring test is only for the few that can hold it.
         candidates = np.nonzero(np.all((lo <= pt) & (pt <= hi), axis=1))[0]
         for i in candidates:
             exterior = exteriors[i]
-            if point_in_ring(pt, exterior):
+            if areas[i] > size and point_in_ring(pt, exterior):
                 grouped[i].append(hole)
                 break
     return list(zip(exteriors, grouped))

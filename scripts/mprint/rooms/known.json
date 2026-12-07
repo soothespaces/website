@@ -1,7 +1,18 @@
 {
  "_about": "Room facts people know that none of the scraped sources carry. Keyed by building slug, then printed room number. read_rooms.py context folds these in with LibCal and the Library CMS.",
  "harold-t-and-vivian-b-shapiro-library": {
+  "1024": "Bert's Café (Library CMS room title)",
+  "1L01": "Bert's Study Lounge (Library CMS room title)",
   "3045": "Clark Commons Collaborative Spaces (Tanner, 2026-10-09)",
   "3100": "Shapiro Reading Room (Library study-space page)"
+ },
+ "harlan-h-hatcher-graduate-library": {
+  "110": "International Studies Reading Room (Library CMS room title; the Library's study-space page names door 110)",
+  "200": "Hatcher Reference Reading Room (Library CMS room title)",
+  "203": "Serials and Microform Services (Library CMS room title)",
+  "421": "Asia Library Reading Room (Library CMS room title)"
+ },
+ "alfred-a-taubman-health-sciences-library": {
+  "4200": "Taubman Health Sciences Library (Library CMS: 4200, capacity 104, beside the 4340 information desk)"
  }
 }

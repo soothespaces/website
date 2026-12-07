@@ -42,6 +42,11 @@ export const HELP_TOPICS: HelpTopic[] = [
         answer:
           "Official features, such as natural light or whiteboards, come from the U-M Library. Noise, light and busyness come from students' check-ins. When nothing recent has been reported, a space says so instead of guessing.",
       },
+      {
+        question: "Can I install it as an app?",
+        answer:
+          "Yes. In Chrome or Edge, open Preferences and choose Install Soothe Spaces. On an iPhone or iPad, tap Share, then Add to Home Screen. The app opens straight to the map, and parts of the map you've already looked at still show when you're offline.",
+      },
     ],
   },
   {
