@@ -17,7 +17,7 @@ import { StudyLegend } from "./study-legend";
 import { StudyBuildingLayers } from "./layers/study-buildings";
 import { FLOOR_PRINTERS_LAYER } from "./layers/floor-printer-points";
 import { FLOOR_PLAN_MIN_ZOOM, FloorPlanLayers, hasOutline } from "./layers/floor-plans";
-import { useSettledFloor } from "./layers/floor-noise";
+import { useFloorColoring, useSettledFloor } from "./layers/floor-noise";
 import { ThreeDBuildings } from "./layers/three-d";
 import { MapFloorPicker } from "./map-floor-picker";
 import { boundsOf, stackFor } from "./three-d";
@@ -172,6 +172,7 @@ export function MapExplorer() {
 
   // A request that couldn't run yet, retried as the map and data load.
   const pendingCamera = useRef<CameraRequest | null>(null);
+  const pendingSince = useRef(0);
   useEffect(() => {
     if (!map || !camera) return;
     if (handledCamera.current === camera.key) return;
@@ -182,6 +183,7 @@ export function MapExplorer() {
       pendingCamera.current = null;
     } else {
       pendingCamera.current = camera;
+      pendingSince.current = Date.now();
     }
     // Only a new request moves the camera, not new data or a resize.
   }, [map, camera, showRequest]);
@@ -190,7 +192,7 @@ export function MapExplorer() {
     const retry = () => {
       const request = pendingCamera.current;
       if (!request || handledCamera.current === request.key) return;
-      if (request.key === 0 && userMovedAt.current) {
+      if (request.key === 0 ? userMovedAt.current : userMovedAt.current > pendingSince.current) {
         pendingCamera.current = null;
         return;
       }
@@ -342,12 +344,15 @@ export function MapExplorer() {
   const roomsMap = route.kind === "rooms-map";
   const plan = (roomsMap ? requested : settled.plan) ?? undefined;
   const planData = roomsMap ? null : settled.coloring.planData;
+  // The rooms map's own plan data (cached; FloorPlanLayers loads it), so
+  // its outline replaces FO's there too.
+  const roomsMapData = useFloorColoring(roomsMap ? requested : null).planData;
   // The plate covers the footprint under the plan: one wing's, when the plan
   // is one wing's level, so the other wing keeps its study color.
   const plate = plan ? (plan.wing ? (plan.wing.record ?? null) : (selectedBuilding?.recordNumber ?? null)) : null;
   // The footprints the plan covers: one wing's, or every footprint of the building.
   const planRecords = plan ? (plan.wing ? (plan.wing.record ? [plan.wing.record] : []) : selectedRecords) : [];
-  const outlined = hasOutline(planData);
+  const outlined = hasOutline(roomsMap ? roomsMapData : planData);
   // The rooms the open space (or the Book a room list) picked, when they are
   // on the floor on screen.
   const highlightKey =

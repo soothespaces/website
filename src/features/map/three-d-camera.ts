@@ -33,6 +33,8 @@ function viewStateOf(map: MapLibreMap): ViewState {
 /** Hand the map's drag and touch controls to deck.gl. Returns the undo. */
 export function attachDeckCamera(map: MapLibreMap): () => void {
   const element = map.getCanvasContainer();
+  const tabindexBefore = element.getAttribute("tabindex");
+  const outlineBefore = element.style.outline;
   const eventManager = new EventManager(element, {
     touchAction: "none",
     recognizers: [
@@ -40,6 +42,11 @@ export function attachDeckCamera(map: MapLibreMap): () => void {
       { recognizer: new Pan({ event: "pan", threshold: 1 }), recognizeWith: ["pinch"] },
     ],
   });
+  // mjolnir's key input makes the element focusable (tabIndex 0, no
+  // outline) even with keys off, and doesn't undo it: an invisible tab stop.
+  if (tabindexBefore == null) element.removeAttribute("tabindex");
+  else element.setAttribute("tabindex", tabindexBefore);
+  element.style.outline = outlineBefore;
   const timeline = new Timeline();
   let writing = false;
   const controller = new MapController({
@@ -48,12 +55,17 @@ export function attachDeckCamera(map: MapLibreMap): () => void {
     makeViewport: (props: ConstructorParameters<typeof WebMercatorViewport>[0]) => new WebMercatorViewport(props),
     onViewStateChange: ({ viewState }: { viewState: ViewState }) => {
       writing = true;
-      map.jumpTo({
-        center: [viewState.longitude, viewState.latitude],
-        zoom: viewState.zoom,
-        bearing: viewState.bearing,
-        pitch: viewState.pitch,
-      });
+      // eventData with an originalEvent: the map treats this as the user
+      // moving it (MapExplorer's userMovedAt), as a MapLibre drag would be.
+      map.jumpTo(
+        {
+          center: [viewState.longitude, viewState.latitude],
+          zoom: viewState.zoom,
+          bearing: viewState.bearing,
+          pitch: viewState.pitch,
+        },
+        { originalEvent: true },
+      );
       writing = false;
       sync();
     },
@@ -103,6 +115,8 @@ export function attachDeckCamera(map: MapLibreMap): () => void {
   map.dragRotate.disable();
   map.touchZoomRotate.disable();
   map.touchPitch.disable();
+  // MapLibre keeps the keys: shift and the arrows turn and tilt.
+  map.keyboard.enableRotation();
   map.setMaxPitch(THREE_D_MAX_PITCH);
   sync();
   map.on("move", onMove);
@@ -116,6 +130,7 @@ export function attachDeckCamera(map: MapLibreMap): () => void {
     controller.finalize();
     eventManager.destroy();
     map.dragPan.enable();
+    map.keyboard.disableRotation();
     map.touchZoomRotate.enable();
     map.touchZoomRotate.disableRotation();
   };
