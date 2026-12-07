@@ -2033,11 +2033,12 @@
    "width": 2000,
    "height": 2200,
    "footprint": "/floor-plans/footprints/weill-hall.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 0.395,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/joan-sanford-weill-hall/1.geojson",
+   "rooms": 130
   },
   {
    "building": "joan-sanford-weill-hall",
@@ -2066,11 +2067,12 @@
    "width": 1700,
    "height": 2200,
    "footprint": "/floor-plans/footprints/weill-hall.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 0.318,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/joan-sanford-weill-hall/2.geojson",
+   "rooms": 82
   },
   {
    "building": "joan-sanford-weill-hall",
@@ -2182,30 +2184,31 @@
    "sha256": "1c1afd6caf73b5964f2d3c5b756c439476970d49cf1314ea34e9279fb98d4676",
    "corners": [
     [
-     -83.7406416,
-     42.2727424
+     -83.7406427,
+     42.2727391
     ],
     [
-     -83.7398256,
-     42.2727555
+     -83.7398318,
+     42.2727572
     ],
     [
-     -83.7398028,
-     42.2719742
+     -83.7398001,
+     42.2719807
     ],
     [
-     -83.7406187,
-     42.2719611
+     -83.740611,
+     42.2719625
     ]
    ],
    "width": 1700,
    "height": 2200,
    "footprint": "/floor-plans/footprints/weill-hall.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 0.592,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/joan-sanford-weill-hall/6.geojson",
+   "rooms": 35
   },
   {
    "building": "mason-hall",
@@ -2555,30 +2558,31 @@
    "sha256": "d0c4b44b4777005f7963b7291cefe75af5bda6604ce8dbcf967e046d77fa291a",
    "corners": [
     [
-     -83.7421684,
-     42.2756129
+     -83.7420961,
+     42.2755427
     ],
     [
-     -83.741002,
-     42.2756103
+     -83.7410229,
+     42.2755683
     ],
     [
-     -83.7410073,
-     42.2743055
+     -83.7409707,
+     42.2743677
     ],
     [
-     -83.7421737,
-     42.2743081
+     -83.7420439,
+     42.2743422
     ]
    ],
    "width": 1600,
    "height": 2419,
    "footprint": "/floor-plans/footprints/michigan-union.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 2.068,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/michigan-union/2.geojson",
+   "rooms": 135
   },
   {
    "building": "michigan-union",
@@ -2588,30 +2592,31 @@
    "sha256": "14f1e1d405a4ef105b7209e7d20a0b94caaff3661a8e3e7de5510d62aa1c1647",
    "corners": [
     [
-     -83.7421044,
-     42.2756019
+     -83.7420705,
+     42.2755656
     ],
     [
-     -83.7409863,
-     42.2755933
+     -83.7409992,
+     42.2755742
     ],
     [
-     -83.7410044,
-     42.2743177
+     -83.7409814,
+     42.2743519
     ],
     [
-     -83.7421224,
-     42.2743264
+     -83.7420527,
+     42.2743434
     ]
    ],
    "width": 1600,
    "height": 2467,
    "footprint": "/floor-plans/footprints/michigan-union.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 1.789,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/michigan-union/3.geojson",
+   "rooms": 177
   },
   {
    "building": "michigan-union",
@@ -3232,30 +3237,31 @@
    "sha256": "864efd8e0e03ab6d5e1891a6b173b1a1499b315e8e91ab7c7665d72e3b304809",
    "corners": [
     [
+     -83.7369134,
+     42.2748646
+    ],
+    [
+     -83.7358572,
+     42.2748604
+    ],
+    [
+     -83.7358616,
+     42.274252
+    ],
+    [
      -83.7369178,
-     42.2748663
-    ],
-    [
-     -83.7358606,
-     42.2748696
-    ],
-    [
-     -83.7358571,
-     42.2742605
-    ],
-    [
-     -83.7369143,
-     42.2742572
+     42.2742562
     ]
    ],
    "width": 1680,
    "height": 1308,
    "footprint": "/floor-plans/footprints/school-of-social-work.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 0.731,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/school-of-social-work-building/1.geojson",
+   "rooms": 89
   },
   {
    "building": "school-of-social-work-building",
@@ -3300,29 +3306,30 @@
    "corners": [
     [
      -83.7369289,
-     42.274866
+     42.2748658
     ],
     [
-     -83.735885,
-     42.2748726
+     -83.7358853,
+     42.2748725
     ],
     [
-     -83.7358779,
-     42.2742673
+     -83.7358782,
+     42.2742674
     ],
     [
-     -83.7369219,
-     42.2742606
+     -83.7369218,
+     42.2742607
     ]
    ],
    "width": 1692,
    "height": 1326,
    "footprint": "/floor-plans/footprints/school-of-social-work.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 0.069,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/school-of-social-work-building/3.geojson",
+   "rooms": 132
   },
   {
    "building": "school-of-social-work-building",
@@ -3332,30 +3339,31 @@
    "sha256": "bf290a34a4861fc95b186f9b54fd6254a6cc3a2bbc38c06e6c7cf5889d68f2af",
    "corners": [
     [
-     -83.7369343,
-     42.2748592
+     -83.7369345,
+     42.274859
     ],
     [
-     -83.7358737,
-     42.2748661
+     -83.7358741,
+     42.2748658
     ],
     [
-     -83.7358665,
-     42.274269
+     -83.7358671,
+     42.2742688
     ],
     [
-     -83.7369272,
+     -83.7369275,
      42.274262
     ]
    ],
    "width": 1719,
    "height": 1308,
    "footprint": "/floor-plans/footprints/school-of-social-work.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 0.09,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/school-of-social-work-building/4.geojson",
+   "rooms": 81
   },
   {
    "building": "tappan-hall",
@@ -3773,30 +3781,31 @@
    "sha256": "818b3b66b440fced5543edcec63283af64a54e48b4e7389a563664e32b8cf713",
    "corners": [
     [
-     -83.7379799,
-     42.2784238
+     -83.7379792,
+     42.2784172
     ],
     [
-     -83.7360399,
-     42.2784437
+     -83.7360516,
+     42.2784158
     ],
     [
-     -83.7360252,
-     42.277658
+     -83.7360526,
+     42.2776351
     ],
     [
-     -83.7379652,
-     42.2776381
+     -83.7379802,
+     42.2776365
     ]
    ],
    "width": 3102,
    "height": 1698,
    "footprint": "/floor-plans/footprints/chemistry.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 1.729,
    "labeled": false,
-   "geojson": null
+   "geojson": "/floor-plans/willard-h-dow-chemistry-laboratory/0.geojson",
+   "rooms": 224
   },
   {
    "building": "willard-h-dow-chemistry-laboratory",

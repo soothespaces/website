@@ -23,7 +23,7 @@
   "medianMetersEastHalf": 0.43,
   "medianMetersWestHalf": 0.332
  },
- "usable": false,
+ "usable": true,
  "corners": [
   [
    -83.7407217,
@@ -42,5 +42,7 @@
    42.2720254
   ]
  ],
- "aligned": "auto"
+ "aligned": "manual",
+ "alignedBy": "Claude, fit_outline.py fit to FO's footprint: fits FO's footprint to 0.40 m median; the ground floor spans the courtyard upper floors leave open, so the overlap gate failed. Checked by eye",
+ "alignedAt": "2026-12-07"
 }

@@ -1,0 +1,26 @@
+{
+ "sheet": "ssw_1",
+ "sha256": "864efd8e0e03ab6d5e1891a6b173b1a1499b315e8e91ab7c7665d72e3b304809",
+ "width": 1680,
+ "height": 1308,
+ "corners": [
+  [
+   -83.7369134,
+   42.2748646
+  ],
+  [
+   -83.7358572,
+   42.2748604
+  ],
+  [
+   -83.7358616,
+   42.274252
+  ],
+  [
+   -83.7369178,
+   42.2742562
+  ]
+ ],
+ "alignedBy": "Claude, fit_outline.py fit to ssw_2's outline (outlines.geojson): fits floor 2's own outline (0.67 m median, 0.88 overlap); checked by eye against floor 2 and the footprint",
+ "alignedAt": "2026-12-07"
+}

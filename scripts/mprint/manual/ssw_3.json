@@ -1,0 +1,26 @@
+{
+ "sheet": "ssw_3",
+ "sha256": "fe8b0d5f8b42c51b10dcea0629d13259d54f9f78fd2c094d9806aeab62a30fca",
+ "width": 1692,
+ "height": 1326,
+ "corners": [
+  [
+   -83.7369289,
+   42.2748658
+  ],
+  [
+   -83.7358853,
+   42.2748725
+  ],
+  [
+   -83.7358782,
+   42.2742674
+  ],
+  [
+   -83.7369218,
+   42.2742607
+  ]
+ ],
+ "alignedBy": "Claude, fit_outline.py fit to ssw_2's outline (outlines.geojson): fits floor 2's own outline to 0.02 m median; it fit FO's footprint to 0.07 m but failed the overlap gate because the upper floor is smaller",
+ "alignedAt": "2026-12-07"
+}

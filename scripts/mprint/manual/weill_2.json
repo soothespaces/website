@@ -1,0 +1,26 @@
+{
+ "sheet": "weill_2",
+ "sha256": "c608db403e3ff08d39635cfcd76502d4208945c2c1c2952702c762e5a0afadc2",
+ "width": 1700,
+ "height": 2200,
+ "corners": [
+  [
+   -83.7406272,
+   42.272736
+  ],
+  [
+   -83.7398355,
+   42.2727435
+  ],
+  [
+   -83.7398224,
+   42.2719853
+  ],
+  [
+   -83.7406142,
+   42.2719778
+  ]
+ ],
+ "alignedBy": "Claude, fit_outline.py fit to FO's footprint: fits FO's footprint to 0.32 m median; the overlap gate failed because the floor doesn't cover the courtyard. Checked by eye",
+ "alignedAt": "2026-12-07"
+}

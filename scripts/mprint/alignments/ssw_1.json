@@ -23,24 +23,26 @@
   "medianMetersEastHalf": 0.892,
   "medianMetersWestHalf": 0.581
  },
- "usable": false,
+ "usable": true,
  "corners": [
   [
+   -83.7369134,
+   42.2748646
+  ],
+  [
+   -83.7358572,
+   42.2748604
+  ],
+  [
+   -83.7358616,
+   42.274252
+  ],
+  [
    -83.7369178,
-   42.2748663
-  ],
-  [
-   -83.7358606,
-   42.2748696
-  ],
-  [
-   -83.7358571,
-   42.2742605
-  ],
-  [
-   -83.7369143,
-   42.2742572
+   42.2742562
   ]
  ],
- "aligned": "auto"
+ "aligned": "manual",
+ "alignedBy": "Claude, fit_outline.py fit to ssw_2's outline (outlines.geojson): fits floor 2's own outline (0.67 m median, 0.88 overlap); checked by eye against floor 2 and the footprint",
+ "alignedAt": "2026-12-07"
 }

@@ -1,0 +1,26 @@
+{
+ "sheet": "weill_6",
+ "sha256": "1c1afd6caf73b5964f2d3c5b756c439476970d49cf1314ea34e9279fb98d4676",
+ "width": 1700,
+ "height": 2200,
+ "corners": [
+  [
+   -83.7406427,
+   42.2727391
+  ],
+  [
+   -83.7398318,
+   42.2727572
+  ],
+  [
+   -83.7398001,
+   42.2719807
+  ],
+  [
+   -83.740611,
+   42.2719625
+  ]
+ ],
+ "alignedBy": "Claude, fit_outline.py fit to weill_5's outline (outlines.geojson): fits floor 5's own outline (0.23 m median, 0.95 overlap)",
+ "alignedAt": "2026-12-07"
+}
