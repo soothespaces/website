@@ -157,7 +157,11 @@ function StorageNotice({
 
   return (
     <p role="alert" className="rounded-md border border-input px-4 py-3 text-sm">
-      Couldn&apos;t save to your account. These preferences are still saved on this device.
+      {/* The provider keeps unsaved changes (also across visits) and tries
+          again on the next change, when the window regains focus, or when
+          the connection returns (S1). */}
+      Couldn&apos;t reach your account. Your changes are saved on this device, and we&apos;ll save them to your
+      account when the connection is back.
     </p>
   );
 }

@@ -113,6 +113,9 @@ export function OnboardingTour() {
   // and writing one for an existing account would upload this device's
   // whole settings document over the account's.
   function close() {
+    // Counts as this visit's showing, so a row that arrives later (or a
+    // leftover "pending" on this device) can't open it again right away.
+    opened.current = true;
     closeTour();
     const onboarding = onboardingAfterClose(settings.onboarding);
     if (onboarding) update({ onboarding });

@@ -2,21 +2,28 @@
 // step). Home's FindSpot takes the request once it is on screen and runs the
 // same search as its own button. In memory only.
 //
-// A request is only good for a moment: if Home doesn't take it soon (the map
-// didn't open, or the person went elsewhere), it lapses instead of opening a
-// space out of nowhere later.
+// A request is only good for a while, so it can't open a space out of
+// nowhere much later. It waits up to a minute for the map to open (a cold
+// load on a slow phone), then the map arms it: from then on Home's button
+// has 15 seconds to take it, and if it can't, the map says so.
 
-/** How long a request waits for Home's button. */
-export const FIND_SPOT_REQUEST_TTL_MS = 10_000;
+/** How long a request waits for the map to open. */
+export const FIND_SPOT_REQUEST_TTL_MS = 60_000;
+/** Once the map is open, how long Home's button has to take it. */
+export const FIND_SPOT_ON_MAP_TTL_MS = 15_000;
 
-let requestedAt: number | null = null;
+type Request = { id: number; at: number; armed: boolean };
+
+let request: Request | null = null;
+let nextId = 1;
 const takers = new Set<() => void>();
 const watchers = new Set<() => void>();
 
 function pending(): boolean {
-  if (requestedAt == null) return false;
-  if (Date.now() - requestedAt > FIND_SPOT_REQUEST_TTL_MS) {
-    requestedAt = null;
+  if (!request) return false;
+  const ttl = request.armed ? FIND_SPOT_ON_MAP_TTL_MS : FIND_SPOT_REQUEST_TTL_MS;
+  if (Date.now() - request.at > ttl) {
+    request = null;
     return false;
   }
   return true;
@@ -26,14 +33,14 @@ function pending(): boolean {
 function deliver() {
   for (const take of takers) {
     if (!pending()) return;
-    requestedAt = null;
+    request = null;
     take();
     return;
   }
 }
 
 export function requestFindSpot() {
-  requestedAt = Date.now();
+  request = { id: nextId++, at: Date.now(), armed: false };
   // Watchers clear whatever hides Home's button (a typed search, another
   // panel, Browse all); the taker then runs once it's on screen.
   for (const watch of watchers) watch();
@@ -41,7 +48,24 @@ export function requestFindSpot() {
 }
 
 export function cancelFindSpotRequest() {
-  requestedAt = null;
+  request = null;
+}
+
+/**
+ * The map is open: start the shorter clock. If the request is still waiting
+ * when it runs out, it's dropped and `onExpire` runs, so the map can say
+ * what happened instead of doing nothing. Returns the cleanup.
+ */
+export function armFindSpotRequest(onExpire: () => void): () => void {
+  if (!pending() || !request) return () => {};
+  const id = request.id;
+  request = { ...request, at: Date.now(), armed: true };
+  const timer = setTimeout(() => {
+    if (request?.id !== id) return;
+    request = null;
+    onExpire();
+  }, FIND_SPOT_ON_MAP_TTL_MS + 1);
+  return () => clearTimeout(timer);
 }
 
 /**

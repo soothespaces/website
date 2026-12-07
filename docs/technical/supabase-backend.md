@@ -306,6 +306,10 @@ Until a signed-in visit has read the account's row, changes are kept on the
 device only. When the row arrives, just the fields changed in the meantime are
 laid over it and saved, so a slow or failed read can't replace an account's
 preferences with this device's. The tour state is never taken from the device.
+Those changes are tagged with the user they were made under and kept in
+`soothe-settings-pending`, so a failed read is retried (next change, window
+focus, reconnect, or next visit) without losing them, and they are never laid
+over a different account. The rules are in `src/lib/settings/sync.ts`.
 
 ### "Your spots" and "Your rotation" (added 2026-10-15)
 

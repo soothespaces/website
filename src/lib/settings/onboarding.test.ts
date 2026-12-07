@@ -70,7 +70,7 @@ test("a tour left halfway opens again, with the answers saved so far", () => {
 
 test("a change made before the account loaded wins, but the tour state stays the account's", () => {
   const local = device({ theme: "dark", onboarding: "pending" });
-  const changes = recordChanges(null, { theme: "dark" });
+  const changes = recordChanges(null, device().settings, { theme: "dark" });
   const finished = planAccountLoad({ theme: "light", onboarding: "done" }, local, changes);
   assert.equal(finished.settings.theme, "dark");
   assert.equal(finished.settings.onboarding, "done");
@@ -98,7 +98,7 @@ const OTHER_DEVICE = device({
 
 test("existing account, slow row: a tour state written on the device is not uploaded", () => {
   // The provider records the tour close as a change; recordChanges drops it.
-  const changes = recordChanges(null, { onboarding: "done" });
+  const changes = recordChanges(null, OTHER_DEVICE.settings, { onboarding: "done" });
   assert.deepEqual(changes, { settings: {}, study: {} });
   const plan = planAccountLoad(ACCOUNT, device({ ...OTHER_DEVICE.settings, onboarding: "done" }), changes);
   assert.equal(plan.saveToAccount, false);
@@ -110,8 +110,10 @@ test("existing account, slow row: a tour state written on the device is not uplo
 });
 
 test("existing account, slow row: only the fields changed are laid over the account", () => {
-  let changes = recordChanges(null, { contrast: "more" });
-  changes = recordChanges(changes, { study: { ...OTHER_DEVICE.settings.study, brightness: "dim" } }, { brightness: "dim" });
+  let changes = recordChanges(null, OTHER_DEVICE.settings, { contrast: "more" });
+  // The real editors hand over the whole study block.
+  changes = recordChanges(changes, OTHER_DEVICE.settings, { study: { ...OTHER_DEVICE.settings.study, brightness: "dim" } });
+  assert.deepEqual(changes.study, { brightness: "dim" });
   const plan = planAccountLoad(ACCOUNT, OTHER_DEVICE, changes);
   assert.equal(plan.saveToAccount, true);
   assert.equal(plan.settings.contrast, "more");
@@ -126,9 +128,9 @@ test("existing account, slow row: only the fields changed are laid over the acco
 
 test("a device's leftover tour state never decides an account's", () => {
   // Leftover "done" from another account: a new account still gets the tour.
-  assert.equal(planAccountLoad(null, device({ onboarding: "done" }), recordChanges(null, { onboarding: "done" })).showOnboarding, true);
+  assert.equal(planAccountLoad(null, device({ onboarding: "done" }), recordChanges(null, device().settings, { onboarding: "done" })).showOnboarding, true);
   // Leftover "pending": an existing account is not sent through it.
-  const existing = planAccountLoad(ACCOUNT, device({ onboarding: "pending" }), recordChanges(null, { theme: "light" }));
+  const existing = planAccountLoad(ACCOUNT, device({ onboarding: "pending" }), recordChanges(null, device().settings, { theme: "light" }));
   assert.equal(existing.showOnboarding, false);
   assert.equal(existing.settings.onboarding, null);
 });

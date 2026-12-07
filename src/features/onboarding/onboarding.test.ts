@@ -35,7 +35,9 @@ import {
   type TourState,
 } from "./tour.ts";
 import {
+  FIND_SPOT_ON_MAP_TTL_MS,
   FIND_SPOT_REQUEST_TTL_MS,
+  armFindSpotRequest,
   cancelFindSpotRequest,
   requestFindSpot,
   watchFindSpotRequests,
@@ -259,4 +261,41 @@ test("a Find me a spot request lapses instead of firing much later", async (t) =
   assert.equal(runs, 1);
   inTime();
   stopWatch();
+});
+
+test("on the map, a request gets its own clock and says so if it runs out", (t) => {
+  t.mock.timers.enable({ apis: ["Date", "setTimeout"] });
+  let expired = 0;
+  let runs = 0;
+  // A slow cold load: the map opens 45 s after the tap, still in time.
+  requestFindSpot();
+  t.mock.timers.tick(45_000);
+  const disarm = armFindSpotRequest(() => {
+    expired += 1;
+  });
+  // Home's button never gets on screen in time.
+  t.mock.timers.tick(FIND_SPOT_ON_MAP_TTL_MS + 2);
+  assert.equal(expired, 1);
+  const late = whenFindSpotRequested(() => {
+    runs += 1;
+  });
+  t.mock.timers.tick(1);
+  assert.equal(runs, 0);
+  late();
+  disarm();
+
+  // Taken in time: no note.
+  requestFindSpot();
+  const disarm2 = armFindSpotRequest(() => {
+    expired += 1;
+  });
+  const taker = whenFindSpotRequested(() => {
+    runs += 1;
+  });
+  t.mock.timers.tick(1);
+  assert.equal(runs, 1);
+  t.mock.timers.tick(FIND_SPOT_ON_MAP_TTL_MS + 2);
+  assert.equal(expired, 1);
+  taker();
+  disarm2();
 });
