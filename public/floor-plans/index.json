@@ -171,6 +171,73 @@
    "rooms": 89
   },
   {
+   "building": "ann-and-robert-h-lurie-biomedical-engineering-building",
+   "buildingName": "Lurie Biomedical Engineering",
+   "floor": 1,
+   "sheet": "lbme_1",
+   "sha256": "7ff73f410c4f783a8c0209a32f71afc7edef39ecfabb8536ca529f0dfe7720e6",
+   "corners": [
+    [
+     -83.7130357,
+     42.2895055
+    ],
+    [
+     -83.7130451,
+     42.2883382
+    ],
+    [
+     -83.7140659,
+     42.2883427
+    ],
+    [
+     -83.7140565,
+     42.28951
+    ]
+   ],
+   "width": 2974,
+   "height": 1924,
+   "footprint": "/floor-plans/footprints/lurie-biomedical-engineering.json",
+   "aligned": "auto",
+   "usable": false,
+   "fitMedianMeters": 1.087,
+   "labeled": true,
+   "geojson": null
+  },
+  {
+   "building": "climate-and-space-research-building-csrb",
+   "buildingName": "Climate and Space Research Building ",
+   "floor": 2,
+   "sheet": "srb_2",
+   "sha256": "f0d7ce4f68a33a5d96dfe7a97e72e5d1ad27abc71fe9c2ca6095e3d52c59d3ac",
+   "corners": [
+    [
+     -83.712136,
+     42.2947172
+    ],
+    [
+     -83.7106699,
+     42.2947158
+    ],
+    [
+     -83.710671,
+     42.2940905
+    ],
+    [
+     -83.712137,
+     42.2940919
+    ]
+   ],
+   "width": 2768,
+   "height": 1596,
+   "footprint": "/floor-plans/footprints/csrb.json",
+   "aligned": "auto",
+   "usable": true,
+   "fitMedianMeters": 0.05,
+   "labeled": true,
+   "geojson": "/floor-plans/climate-and-space-research-building-csrb/2.geojson",
+   "rooms": 143
+  },
+  {
    "building": "earl-v-moore-building",
    "buildingName": "Moore Building",
    "floor": 0,
@@ -509,6 +576,142 @@
    "labeled": false,
    "geojson": "/floor-plans/east-quadrangle/4.geojson",
    "rooms": 160
+  },
+  {
+   "building": "ford-robotics-building",
+   "buildingName": "Ford Motor Company Robotics Building ",
+   "floor": 3,
+   "sheet": "fmcrb_3",
+   "sha256": "12f6c6161454a62227984a302890beccccfafcfc607578b13389b79d4d97b6c2",
+   "corners": [
+    [
+     -83.7102297,
+     42.2948811
+    ],
+    [
+     -83.7087201,
+     42.2950658
+    ],
+    [
+     -83.7085586,
+     42.2943434
+    ],
+    [
+     -83.7100681,
+     42.2941587
+    ]
+   ],
+   "width": 2974,
+   "height": 1924,
+   "footprint": "/floor-plans/footprints/ford-robotics.json",
+   "aligned": "auto",
+   "usable": true,
+   "fitMedianMeters": 0.559,
+   "labeled": true,
+   "geojson": "/floor-plans/ford-robotics-building/3.geojson",
+   "rooms": 77
+  },
+  {
+   "building": "francois-xavier-bagnoud-building",
+   "buildingName": "Francois-Xavier Bagnoud (FXB)",
+   "floor": 0,
+   "sheet": "fxb_b",
+   "sha256": "b9449d4d9b4c6336b9468ef7d570d630f0376fa6bfa1e453f5220abd10c21705",
+   "corners": [
+    [
+     -83.712739,
+     42.2938186
+    ],
+    [
+     -83.7111568,
+     42.2938118
+    ],
+    [
+     -83.7111628,
+     42.2930546
+    ],
+    [
+     -83.7127449,
+     42.2930614
+    ]
+   ],
+   "width": 2974,
+   "height": 1924,
+   "footprint": "/floor-plans/footprints/fxb.json",
+   "aligned": "manual",
+   "usable": true,
+   "fitMedianMeters": 0.535,
+   "labeled": true,
+   "geojson": "/floor-plans/francois-xavier-bagnoud-building/0.geojson",
+   "rooms": 57
+  },
+  {
+   "building": "francois-xavier-bagnoud-building",
+   "buildingName": "Francois-Xavier Bagnoud (FXB)",
+   "floor": 1,
+   "sheet": "fxb_1",
+   "sha256": "28bed2416ce9ba7f7671f7240f11de1e48269702b81c85558498fb1f2e8a112d",
+   "corners": [
+    [
+     -83.712739,
+     42.2938186
+    ],
+    [
+     -83.7111568,
+     42.2938118
+    ],
+    [
+     -83.7111628,
+     42.2930546
+    ],
+    [
+     -83.7127449,
+     42.2930614
+    ]
+   ],
+   "width": 2974,
+   "height": 1924,
+   "footprint": "/floor-plans/footprints/fxb.json",
+   "aligned": "auto",
+   "usable": true,
+   "fitMedianMeters": 0.34,
+   "labeled": true,
+   "geojson": "/floor-plans/francois-xavier-bagnoud-building/1.geojson",
+   "rooms": 53
+  },
+  {
+   "building": "george-g-gg-brown-laboratories",
+   "buildingName": "G.G. Brown",
+   "floor": 2,
+   "sheet": "ggbl_2",
+   "sha256": "bf48e37d7430827bb60acbdc5d601a0997360adf142fa229db79f2ac450b4933",
+   "corners": [
+    [
+     -83.7156549,
+     42.2939597
+    ],
+    [
+     -83.7123074,
+     42.2939604
+    ],
+    [
+     -83.7123068,
+     42.2923094
+    ],
+    [
+     -83.7156542,
+     42.2923087
+    ]
+   ],
+   "width": 6299,
+   "height": 4200,
+   "footprint": "/floor-plans/footprints/gg-brown.json",
+   "aligned": "auto",
+   "usable": true,
+   "fitMedianMeters": 0.254,
+   "labeled": true,
+   "geojson": "/floor-plans/george-g-gg-brown-laboratories/2.geojson",
+   "rooms": 266
   },
   {
    "building": "harlan-h-hatcher-graduate-library",
@@ -1395,6 +1598,40 @@
    "rooms": 34
   },
   {
+   "building": "joan-sanford-weill-hall",
+   "buildingName": "Weill Hall",
+   "floor": 3,
+   "sheet": "weill_3",
+   "sha256": "9e592faa9ca33bcafa3517d291c92d5bf4210a1625070e7a7414a66f8b304952",
+   "corners": [
+    [
+     -83.7406527,
+     42.2727607
+    ],
+    [
+     -83.7398619,
+     42.2727647
+    ],
+    [
+     -83.7398548,
+     42.2720075
+    ],
+    [
+     -83.7406456,
+     42.2720034
+    ]
+   ],
+   "width": 1700,
+   "height": 2200,
+   "footprint": "/floor-plans/footprints/weill-hall.json",
+   "aligned": "auto",
+   "usable": true,
+   "fitMedianMeters": 0.141,
+   "labeled": true,
+   "geojson": "/floor-plans/joan-sanford-weill-hall/3.geojson",
+   "rooms": 59
+  },
+  {
    "building": "mason-hall",
    "buildingName": "Mason Hall",
    "floor": -1,
@@ -1633,6 +1870,207 @@
    "rooms": 10
   },
   {
+   "building": "michigan-union",
+   "buildingName": "Michigan Union",
+   "floor": -1,
+   "sheet": "unio_b",
+   "sha256": "f882d07b1418db19506c5055e8fd0466487ef0a9b3cdea71e064536bc0a4ac02",
+   "corners": [
+    [
+     -83.7420414,
+     42.2755578
+    ],
+    [
+     -83.7409961,
+     42.2755715
+    ],
+    [
+     -83.7409675,
+     42.2743819
+    ],
+    [
+     -83.7420128,
+     42.2743681
+    ]
+   ],
+   "width": 1600,
+   "height": 2461,
+   "footprint": "/floor-plans/footprints/michigan-union.json",
+   "aligned": "auto",
+   "usable": false,
+   "fitMedianMeters": 1.164,
+   "labeled": true,
+   "geojson": null
+  },
+  {
+   "building": "michigan-union",
+   "buildingName": "Michigan Union",
+   "floor": 0,
+   "sheet": "unio_g",
+   "sha256": "054eb639933f565d8120ef487f0ab271b04d44f537d16f39579bdca224e92615",
+   "corners": [
+    [
+     -83.742093,
+     42.2755683
+    ],
+    [
+     -83.7410162,
+     42.2755877
+    ],
+    [
+     -83.740976,
+     42.2743638
+    ],
+    [
+     -83.7420528,
+     42.2743444
+    ]
+   ],
+   "width": 1600,
+   "height": 2458,
+   "footprint": "/floor-plans/footprints/michigan-union.json",
+   "aligned": "auto",
+   "usable": true,
+   "fitMedianMeters": 0.361,
+   "labeled": true,
+   "geojson": "/floor-plans/michigan-union/0.geojson",
+   "rooms": 160
+  },
+  {
+   "building": "michigan-union",
+   "buildingName": "Michigan Union",
+   "floor": 1,
+   "sheet": "unio_1",
+   "sha256": "1c892146751ae1d42e26d70114ff8490b702cfb0b7b4b649a4323a437357c163",
+   "corners": [
+    [
+     -83.7420987,
+     42.2755641
+    ],
+    [
+     -83.7409972,
+     42.2755863
+    ],
+    [
+     -83.7409524,
+     42.2743679
+    ],
+    [
+     -83.7420539,
+     42.2743458
+    ]
+   ],
+   "width": 1600,
+   "height": 2392,
+   "footprint": "/floor-plans/footprints/michigan-union.json",
+   "aligned": "auto",
+   "usable": true,
+   "fitMedianMeters": 0.411,
+   "labeled": false,
+   "geojson": "/floor-plans/michigan-union/1.geojson",
+   "rooms": 134
+  },
+  {
+   "building": "palmer-commons",
+   "buildingName": "Palmer Commons",
+   "floor": 3,
+   "sheet": "palm_3",
+   "sha256": "089acdfec0de00dfed26230054e9a10af078cfe5bc15d27fb7c8b8db6cbd754a",
+   "corners": [
+    [
+     -83.7340917,
+     42.2810424
+    ],
+    [
+     -83.7336678,
+     42.2810734
+    ],
+    [
+     -83.7335709,
+     42.2803492
+    ],
+    [
+     -83.7339948,
+     42.2803182
+    ]
+   ],
+   "width": 680,
+   "height": 1570,
+   "footprint": "/floor-plans/footprints/palmer-commons.json",
+   "aligned": "auto",
+   "usable": false,
+   "fitMedianMeters": 0.991,
+   "labeled": true,
+   "geojson": null
+  },
+  {
+   "building": "samuel-trask-dana-building",
+   "buildingName": "Dana Building",
+   "floor": 3,
+   "sheet": "dana_3",
+   "sha256": "c9882fcbe88e8298232472d1b84396d93d3c9e7f8883528266c4198dea42de19",
+   "corners": [
+    [
+     -83.7369533,
+     42.2775275
+    ],
+    [
+     -83.736277,
+     42.2775358
+    ],
+    [
+     -83.7362675,
+     42.277111
+    ],
+    [
+     -83.7369438,
+     42.2771027
+    ]
+   ],
+   "width": 1092,
+   "height": 927,
+   "footprint": "/floor-plans/footprints/dana.json",
+   "aligned": "auto",
+   "usable": true,
+   "fitMedianMeters": 0.04,
+   "labeled": true,
+   "geojson": "/floor-plans/samuel-trask-dana-building/3.geojson",
+   "rooms": 69
+  },
+  {
+   "building": "school-of-social-work-building",
+   "buildingName": "School of Social Work",
+   "floor": 0,
+   "sheet": "ssw_b",
+   "sha256": "6cbd8c6fbb18de866c07a3a4bd3f8ed1547cc7cc0c274a4f3fe9a1f0017f7ed9",
+   "corners": [
+    [
+     -83.7370596,
+     42.2748674
+    ],
+    [
+     -83.735844,
+     42.2748714
+    ],
+    [
+     -83.7358404,
+     42.2742736
+    ],
+    [
+     -83.737056,
+     42.2742696
+    ]
+   ],
+   "width": 1959,
+   "height": 1302,
+   "footprint": "/floor-plans/footprints/school-of-social-work.json",
+   "aligned": "auto",
+   "usable": false,
+   "fitMedianMeters": 0.69,
+   "labeled": true,
+   "geojson": null
+  },
+  {
    "building": "tappan-hall",
    "buildingName": "Tappan Hall",
    "floor": 0,
@@ -1767,6 +2205,141 @@
    "labeled": false,
    "geojson": "/floor-plans/tappan-hall/3.geojson",
    "rooms": 6
+  },
+  {
+   "building": "undergraduate-science-building",
+   "buildingName": "Undergraduate Science Building (USB)",
+   "floor": 2,
+   "sheet": "usb_2",
+   "sha256": "c2f396c5645750dcf285bf8ba5a9d2ac54413c8fc9691ef049fbe8d1cac66842",
+   "corners": [
+    [
+     -83.7356597,
+     42.2801863
+    ],
+    [
+     -83.7340894,
+     42.2802177
+    ],
+    [
+     -83.734062,
+     42.2794661
+    ],
+    [
+     -83.7356322,
+     42.2794347
+    ]
+   ],
+   "width": 2974,
+   "height": 1924,
+   "footprint": "/floor-plans/footprints/usb.json",
+   "aligned": "auto",
+   "usable": true,
+   "fitMedianMeters": 0.032,
+   "labeled": true,
+   "geojson": "/floor-plans/undergraduate-science-building/2.geojson",
+   "rooms": 62
+  },
+  {
+   "building": "wilbur-k-pierpont-commons",
+   "buildingName": "Pierpont Commons",
+   "floor": 0,
+   "sheet": "pier_ll",
+   "sha256": "b90f2b1f4f2385eb401308a94b04fd2e580124a6fbe0e1dc67b5cbe47fbb50fd",
+   "corners": [
+    [
+     -83.7179798,
+     42.2916028
+    ],
+    [
+     -83.7168841,
+     42.2915992
+    ],
+    [
+     -83.7168897,
+     42.290653
+    ],
+    [
+     -83.7179855,
+     42.2906566
+    ]
+   ],
+   "width": 1500,
+   "height": 1751,
+   "footprint": "/floor-plans/footprints/pierpont-commons.json",
+   "aligned": "auto",
+   "usable": false,
+   "fitMedianMeters": 1.318,
+   "labeled": true,
+   "geojson": null
+  },
+  {
+   "building": "wilbur-k-pierpont-commons",
+   "buildingName": "Pierpont Commons",
+   "floor": 1,
+   "sheet": "pier_1",
+   "sha256": "612c354935519860c3173818f0bc8faf62e4df5d74ab48733b9827fbe25725d1",
+   "corners": [
+    [
+     -83.7179922,
+     42.2916104
+    ],
+    [
+     -83.7168944,
+     42.2916027
+    ],
+    [
+     -83.7169067,
+     42.2906537
+    ],
+    [
+     -83.7180044,
+     42.2906614
+    ]
+   ],
+   "width": 1500,
+   "height": 1753,
+   "footprint": "/floor-plans/footprints/pierpont-commons.json",
+   "aligned": "auto",
+   "usable": true,
+   "fitMedianMeters": 0.577,
+   "labeled": true,
+   "geojson": "/floor-plans/wilbur-k-pierpont-commons/1.geojson",
+   "rooms": 63
+  },
+  {
+   "building": "willard-h-dow-chemistry-laboratory",
+   "buildingName": "Chemistry & Dow Lab.",
+   "floor": 1,
+   "sheet": "chem_1",
+   "sha256": "ab27f89cafe7d63f07122dcdd71d6e388c9bdd85a0604cbdd8f8cad4c3567391",
+   "corners": [
+    [
+     -83.7379864,
+     42.2784726
+    ],
+    [
+     -83.7360555,
+     42.2784944
+    ],
+    [
+     -83.736037,
+     42.2775977
+    ],
+    [
+     -83.7379679,
+     42.2775759
+    ]
+   ],
+   "width": 3126,
+   "height": 1962,
+   "footprint": "/floor-plans/footprints/chemistry.json",
+   "aligned": "auto",
+   "usable": true,
+   "fitMedianMeters": 0.596,
+   "labeled": true,
+   "geojson": "/floor-plans/willard-h-dow-chemistry-laboratory/1.geojson",
+   "rooms": 148
   }
  ]
 }

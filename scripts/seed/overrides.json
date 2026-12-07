@@ -252,8 +252,35 @@
       "space": "ford-robotics-building-3000"
     }
   ],
-  "_spaceRooms": "Rooms a space is in, as printed on the floor plan, where no LibCal item gives one or LibCal's isn't drawn. A space listed here takes only these rooms. Each room is tied to a source: the Library CMS room titles (1L01 Bert's Study Lounge, 200 Hatcher Reference Reading Room, 203 Serials and Microform Services, 421 Asia Library Reading Room, 110 International Studies Reading Room, B002 Student Parent and Caregiver Study Room, 4200 the Taubman library's 104-seat hall, 3250 the Music Library's 51-seat room on floor 3), rooms/known.json (3045 Clark Commons Collaborative Spaces, 3100 Shapiro Reading Room), or a room the space's own page names or places that the sheet prints (Hatcher 206; 201 just outside the Reference Reading Room; the Hatcher North stacks, whose page lists seating by stack level: 423 is the whole floor 4 stack, and the page puts its carrel-style desks at the west end; 214, the floor 2 stack, stands in for level 2A (seating at the east end), which has no sheet of its own; Clark Library seating along the south windows opposite the exhibit cases, 260J; each Shapiro floor's open area B000, 1000, 2000 and 4000, and floor 1's glass-enclosed room on the east wall, 1050; the Music Library's floor 4 is one printed room, 4250, which holds its 20 carrels). Hatcher 212A is a glass room inside the open area the plan prints as 212. Duderstadt's interview rooms are the 11 LibCal rooms printed on the sheet: LibCal's DC 2374 is not printed (the run is 2360, 2364, 2368, 2372, 2376; scripts/mprint/readings/dc_2.json).",
+  "_spaceRooms": "Rooms a space is in, as printed on the floor plan, where no LibCal item gives one or LibCal's isn't drawn. A space listed here takes only these rooms. Each room is tied to a source: the Library CMS room titles (1L01 Bert's Study Lounge, 200 Hatcher Reference Reading Room, 203 Serials and Microform Services, 421 Asia Library Reading Room, 110 International Studies Reading Room, B002 Student Parent and Caregiver Study Room, 4200 the Taubman library's 104-seat hall, 3250 the Music Library's 51-seat room on floor 3), rooms/known.json (3045 Clark Commons Collaborative Spaces, 3100 Shapiro Reading Room), or a room the space's own page names or places that the sheet prints (Hatcher 206; 201 just outside the Reference Reading Room; the Hatcher North stacks, whose page lists seating by stack level: 423 is the whole floor 4 stack, and the page puts its carrel-style desks at the west end; 214, the floor 2 stack, stands in for level 2A (seating at the east end), which has no sheet of its own; Clark Library seating along the south windows opposite the exhibit cases, 260J; each Shapiro floor's open area B000, 1000, 2000 and 4000, and floor 1's glass-enclosed room on the east wall, 1050; the Music Library's floor 4 is one printed room, 4250, which holds its 20 carrels). Hatcher 212A is a glass room inside the open area the plan prints as 212. Duderstadt's interview rooms are the 11 LibCal rooms printed on the sheet: LibCal's DC 2374 is not printed (the run is 2360, 2364, 2368, 2372, 2376; scripts/mprint/readings/dc_2.json). Official spaces outside the Library take the room their ITS Campus Computing Sites page gives, where the MPrint sheet prints it: the Fishbowl is G440 MASON HALL, on the ground floor (floor 0, sheet mh_g), the large room west of the G444 lobby. The others are printed as ITS gives them: the Michigan Union Tap Room G108 on the Union's ground floor (floor 0, sheet unio_g), Weill Hall 3117 (weill_3), Dana 3313 (dana_3; the smaller room east of 3315, as ITS names it), the Science Learning Center in Chemistry 1720 (chem_1) and its satellite, USB 2165 (usb_2; ITS's location line is 2165 UNDERGRADUATE SCIENCE BUILDING, and the plan draws 2165 and 2165A as one room, the partition between them stopping short of the north wall), the FXB CAEN Lab B085 (basement, floor 0, sheet fxb_b), the School of Social Work site B700 (basement, ssw_b) and Palmer Commons 3021 (palm_3); the last two wait until their sheets are aligned in /admin/floors. Not placed: the Pierpont Commons Piano Lounge 1221 and Computing Site BC08 and the Union's B620, whose printed rooms are open to a lobby or corridor with no wall the plan can split them on.",
   "spaceRooms": {
+    "angell-hall-fishbowl": [
+      { "floor": 0, "room": "G440" }
+    ],
+    "dana-building-public-computer-lab": [
+      { "floor": 3, "room": "3313" }
+    ],
+    "fxb-caen-lab": [
+      { "floor": 0, "room": "B085" }
+    ],
+    "michigan-union-tap-room": [
+      { "floor": 0, "room": "G108" }
+    ],
+    "palmer-commons-computing-site": [
+      { "floor": 3, "room": "3021" }
+    ],
+    "school-of-social-work-computing-site": [
+      { "floor": 0, "room": "B700" }
+    ],
+    "science-learning-center": [
+      { "floor": 1, "room": "1720" }
+    ],
+    "science-learning-center-satellite": [
+      { "floor": 2, "room": "2165" }
+    ],
+    "weill-hall-computing-site": [
+      { "floor": 3, "room": "3117" }
+    ],
     "asia-library-reading-room": [
       { "floor": 4, "room": "421" },
       { "floor": 4, "room": "421A" }
@@ -504,6 +531,8 @@
       "slug": "angell-hall-fishbowl",
       "building": "mason-hall",
       "name": "Angell Hall Courtyard (Fishbowl)",
+      "floor": 0,
+      "floor_label": "Ground floor",
       "its": 3224
     },
     {

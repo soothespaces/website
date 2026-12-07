@@ -74,11 +74,23 @@ polygon, including the bridge to Hatcher; the fit drops that spur because it
 is not drawn on the sheet. The other files in `footprints/` (Duderstadt, East
 Quad, Hatcher's two wings, Mason Hall, Moore, Tappan, Taubman Library) are the
 same layer for those buildings, copied from `public/campus-map/9-buildings.geojson`
-by `loc_ObjectNum`.
+by `loc_ObjectNum`, and so are the footprints added for the study spaces outside
+the libraries (Chemistry, CSRB, Dana, FXB, Ford Robotics, GG Brown, Lurie
+Biomedical Engineering, Palmer Commons, Pierpont Commons, School of Social Work,
+USB, Weill Hall). `footprints/michigan-union.json` is the exception: the Union's
+sheets also draw the east wing of West Quad, which FO keeps in West Quad's
+polygon, so the file is the Union's polygon joined with that wing (West Quad
+clipped to a box around it; the box is in the file's `parts`). Fitted to the
+Union alone, the wing pulled every sheet a few meters off.
+
+Some sheets share one drawing frame: MPrint's CAEN-style renders of a building
+(2974×1924, `fxb_*`, `lbme_*`) put every floor on the same pixel grid, so a
+floor whose outline doesn't fit can take the corners of one that does
+(`manual/fxb_b.json` repeats `fxb_1`'s, with `alignedBy` saying so).
 
 Basements are floor 0, as in the seed data's printers (`dc_b`, `ulib_b`,
-Hatcher's `_b` sheets, East Quad's lower level `eq_ll`). Mason Hall has both a
-ground floor and a basement, so `mh_g` is 0 and `mh_b` is -1. GeoJSON and preview PNGs are generated, same as the masks.
+Hatcher's `_b` sheets, East Quad's lower level `eq_ll`, Pierpont's `pier_ll`). Mason Hall and the
+Michigan Union have both a ground floor and a basement, so `mh_g` and `unio_g` are 0 and `mh_b` and `unio_b` are -1. GeoJSON and preview PNGs are generated, same as the masks.
 
 ### Room numbers from printed labels
 

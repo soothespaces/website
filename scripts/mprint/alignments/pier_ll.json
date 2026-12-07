@@ -1,0 +1,46 @@
+{
+ "image": "pier_ll.png",
+ "sha256": "b90f2b1f4f2385eb401308a94b04fd2e580124a6fbe0e1dc67b5cbe47fbb50fd",
+ "width": 1500,
+ "height": 1751,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/pierpont-commons.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.060155,
+ "cmPerPixel": 6.016,
+ "imageUpDegreesFromNorth": 0.255,
+ "fit": {
+  "medianMeters": 1.318,
+  "p90Meters": 4.339,
+  "fractionWithin1m": 0.333,
+  "fractionWithin0_5m": 0.176,
+  "iou": 0.888,
+  "planCoveredByFootprint": 0.934,
+  "footprintCoveredByPlan": 0.948,
+  "medianMetersEastHalf": 1.521,
+  "medianMetersWestHalf": 1.307
+ },
+ "usable": false,
+ "corners": [
+  [
+   -83.7179798,
+   42.2916028
+  ],
+  [
+   -83.7168841,
+   42.2915992
+  ],
+  [
+   -83.7168897,
+   42.290653
+  ],
+  [
+   -83.7179855,
+   42.2906566
+  ]
+ ],
+ "aligned": "auto"
+}

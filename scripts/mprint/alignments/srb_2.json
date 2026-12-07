@@ -1,0 +1,46 @@
+{
+ "image": "srb_2.png",
+ "sha256": "f0d7ce4f68a33a5d96dfe7a97e72e5d1ad27abc71fe9c2ca6095e3d52c59d3ac",
+ "width": 2768,
+ "height": 1596,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/csrb.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.043613,
+ "cmPerPixel": 4.361,
+ "imageUpDegreesFromNorth": 0.073,
+ "fit": {
+  "medianMeters": 0.05,
+  "p90Meters": 0.116,
+  "fractionWithin1m": 0.97,
+  "fractionWithin0_5m": 0.962,
+  "iou": 0.974,
+  "planCoveredByFootprint": 0.999,
+  "footprintCoveredByPlan": 0.975,
+  "medianMetersEastHalf": 0.038,
+  "medianMetersWestHalf": 0.063
+ },
+ "usable": true,
+ "corners": [
+  [
+   -83.712136,
+   42.2947172
+  ],
+  [
+   -83.7106699,
+   42.2947158
+  ],
+  [
+   -83.710671,
+   42.2940905
+  ],
+  [
+   -83.712137,
+   42.2940919
+  ]
+ ],
+ "aligned": "auto"
+}

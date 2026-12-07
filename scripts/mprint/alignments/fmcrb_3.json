@@ -1,0 +1,46 @@
+{
+ "image": "fmcrb_3.png",
+ "sha256": "12f6c6161454a62227984a302890beccccfafcfc607578b13389b79d4d97b6c2",
+ "width": 2974,
+ "height": 1924,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/ford-robotics.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.042364,
+ "cmPerPixel": 4.236,
+ "imageUpDegreesFromNorth": -9.391,
+ "fit": {
+  "medianMeters": 0.559,
+  "p90Meters": 1.538,
+  "fractionWithin1m": 0.654,
+  "fractionWithin0_5m": 0.485,
+  "iou": 0.918,
+  "planCoveredByFootprint": 0.99,
+  "footprintCoveredByPlan": 0.926,
+  "medianMetersEastHalf": 0.72,
+  "medianMetersWestHalf": 0.288
+ },
+ "usable": true,
+ "corners": [
+  [
+   -83.7102297,
+   42.2948811
+  ],
+  [
+   -83.7087201,
+   42.2950658
+  ],
+  [
+   -83.7085586,
+   42.2943434
+  ],
+  [
+   -83.7100681,
+   42.2941587
+  ]
+ ],
+ "aligned": "auto"
+}
