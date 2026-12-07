@@ -2,7 +2,7 @@
 
 import { EmptyState, SkeletonRows } from "@/components/ui/feedback";
 import { ErrorNote } from "@/components/ui/error-note";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Chip, ChipGroup } from "@/components/ui/chip-group";
 import { DetailScreen } from "@/components/ui/detail-screen";
@@ -99,7 +99,7 @@ export function RoomsDrawer({ route }: PanelScreenProps) {
   const [chosenStart, setChosenStart] = useState<string | null>(null);
   const times = detroitSlots(from);
   const mapRoute = route.kind === "rooms-map" ? route : null;
-  const plans = mapRoute ? (floorPlans.get(mapRoute.slug) ?? []) : NO_PLANS;
+  const plans = mapRoute ? (floorPlans.get(mapRoute.slug) ?? NO_PLANS) : NO_PLANS;
   // Hatcher's floors have a north and a south wing, each its own plan.
   const levelRooms = useFloorLevelRooms(plans, mapRoute?.floor ?? null);
   useEffect(() => {
@@ -118,6 +118,19 @@ export function RoomsDrawer({ route }: PanelScreenProps) {
     const chosen = pickLevel(list, { floor: route.floor, rooms: wanted }, levelRooms);
     if (chosen?.wing) setRoomsMap({ wing: chosen.wing.code });
   }, [route, floorPlans, levelRooms, loaded, rooms, setRoomsMap]);
+  // Sixteen Hatcher levels scroll off a phone: keep the chosen one in view.
+  const chipsRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
+  const chipKey = mapRoute ? `${mapRoute.slug}:${mapRoute.wing ?? ""}${mapRoute.floor}` : "";
+  useEffect(() => {
+    const chip = chipsRef.current?.querySelector<HTMLElement>("[role=radio][data-state=on]");
+    const row = chip?.parentElement;
+    if (!chip || !row || row.scrollWidth <= row.clientWidth) return;
+    const chipBox = chip.getBoundingClientRect();
+    const rowBox = row.getBoundingClientRect();
+    const left = row.scrollLeft + chipBox.left - rowBox.left - (row.clientWidth - chipBox.width) / 2;
+    row.scrollTo({ left: Math.max(0, left), behavior: reducedMotion ? "auto" : "smooth" });
+  }, [chipKey, reducedMotion, plans]);
   if (route.kind !== "rooms-map") return null;
   const building = data.buildingsBySlug.get(route.slug);
   const place = building?.shortName || plans[0]?.buildingName || building?.name || "";
@@ -183,23 +196,25 @@ export function RoomsDrawer({ route }: PanelScreenProps) {
     >
       <div className="flex flex-col gap-3">
         {plans.length > 0 ? (
-          <ChipGroup
-            type="single"
-            label="Floor"
-            // One row that scrolls, so a last floor never wraps alone (DA-10).
-            groupClassName="flex-nowrap overflow-x-auto py-1"
-            value={current?.level ?? (plans.some((plan) => plan.wing) ? "" : String(route.floor))}
-            onValueChange={(value) => {
-              const picked = plans.find((plan) => plan.level === value);
-              if (picked) setRoomsMap({ floor: picked.floor, wing: picked.wing?.code ?? null });
-            }}
-          >
-            {plans.map((plan) => (
-              <Chip key={plan.level} value={plan.level}>
-                {levelLabel(plan)}
-              </Chip>
-            ))}
-          </ChipGroup>
+          <div ref={chipsRef}>
+            <ChipGroup
+              type="single"
+              label="Floor"
+              // One row that scrolls, so a last floor never wraps alone (DA-10).
+              groupClassName="flex-nowrap overflow-x-auto py-1"
+              value={current?.level ?? (plans.some((plan) => plan.wing) ? "" : String(route.floor))}
+              onValueChange={(value) => {
+                const picked = plans.find((plan) => plan.level === value);
+                if (picked) setRoomsMap({ floor: picked.floor, wing: picked.wing?.code ?? null });
+              }}
+            >
+              {plans.map((plan) => (
+                <Chip key={plan.level} value={plan.level}>
+                  {levelLabel(plan)}
+                </Chip>
+              ))}
+            </ChipGroup>
+          </div>
         ) : null}
         <section aria-labelledby="rooms-map-floor" className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between gap-2">

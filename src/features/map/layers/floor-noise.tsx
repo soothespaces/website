@@ -22,6 +22,7 @@ import type { MapColors } from "../use-map-colors";
 import {
   assignRoomNoise,
   bookableRoomNumbers,
+  drawnRoomsOnly,
   groupByNoise,
   labelRank,
   NOISE_BAR_IMAGES,
@@ -286,12 +287,17 @@ async function loadFloorColoring(plan: FloorPlan): Promise<FloorColoring> {
     floor: row.floor,
     spaceId: row.space_id,
   }));
-  const noiseByRoom = assignRoomNoise({
-    floor: plan.floor,
-    spaces,
-    bookable,
+  // Claims go by floor number, and Hatcher North 2 and South 2 share one:
+  // keep the rooms this level draws, so the legend lists only its colors.
+  const noiseByRoom = drawnRoomsOnly(
+    assignRoomNoise({
+      floor: plan.floor,
+      spaces,
+      bookable,
+      rooms,
+    }),
     rooms,
-  });
+  );
   const drawn = new Map(
     rooms.flatMap((room) => {
       const key = normalizeRoomNumber(room.roomNumber);

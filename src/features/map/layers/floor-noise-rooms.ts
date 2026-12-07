@@ -248,6 +248,15 @@ export function assignRoomNoise({
   return assigned;
 }
 
+/** Only the rooms the plan draws: a claim on a room of another wing (or not printed) colors nothing. */
+export function drawnRoomsOnly(
+  assigned: ReadonlyMap<string, NoiseLevel>,
+  rooms: readonly Pick<RoomPoint, "roomNumber">[],
+): Map<string, NoiseLevel> {
+  const drawn = new Set(rooms.map((room) => room.roomNumber));
+  return new Map([...assigned].filter(([room]) => drawn.has(room)));
+}
+
 export function groupByNoise(assigned: ReadonlyMap<string, NoiseLevel>): Record<NoiseLevel, string[]> {
   const grouped: Record<NoiseLevel, string[]> = { quiet: [], low_noise: [], conversational: [], loud: [] };
   for (const [room, noise] of assigned) grouped[noise].push(room);
