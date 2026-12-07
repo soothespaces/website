@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useMapState } from "@/features/map/map-state";
-import type { OpeningHourRow } from "@/lib/data/opening-hours";
+import type { OpeningHourRow, OpeningHours } from "@/lib/data/opening-hours";
 import { readAll } from "@/lib/data/read-all";
 import { createClient } from "@/lib/supabase/client";
 import { getSupabaseEnv } from "@/lib/supabase/env";
@@ -114,8 +114,16 @@ function usePlaceFacts(): PlaceFacts {
   return facts;
 }
 
+export type HomeCatalog = {
+  spaces: HomeSpace[];
+  /** Resolved hours by space slug. Null when none are stored. "Find me a spot" reads these. */
+  hoursBySlug: ReadonlyMap<string, OpeningHours | null>;
+  loaded: boolean;
+  error: string | null;
+};
+
 /** Listed spaces with hours, brightness and bookable items filled in. */
-export function useHomeCatalog(): { spaces: HomeSpace[]; loaded: boolean; error: string | null } {
+export function useHomeCatalog(): HomeCatalog {
   const { data } = useMapState();
   const facts = usePlaceFacts();
   const [now, setNow] = useState(() => new Date());
@@ -125,17 +133,16 @@ export function useHomeCatalog(): { spaces: HomeSpace[]; loaded: boolean; error:
     return () => window.clearInterval(timer);
   }, []);
 
-  const spaces = useMemo(() => {
-    if (!data.loaded || !facts.loaded) return [];
-    return data.spaces.map((space) =>
-      describeSpace(
-        space,
-        hoursForSpace(space, facts.hours, now),
-        spaceIsBookable(space, facts.spaceIds, facts.buildingSlugs),
-        now,
-      ),
-    );
+  const { spaces, hoursBySlug } = useMemo(() => {
+    const hoursBySlug = new Map<string, OpeningHours | null>();
+    if (!data.loaded || !facts.loaded) return { spaces: [], hoursBySlug };
+    const spaces = data.spaces.map((space) => {
+      const hours = hoursForSpace(space, facts.hours, now);
+      hoursBySlug.set(space.slug, hours);
+      return describeSpace(space, hours, spaceIsBookable(space, facts.spaceIds, facts.buildingSlugs), now);
+    });
+    return { spaces, hoursBySlug };
   }, [data.loaded, data.spaces, facts, now]);
 
-  return { spaces, loaded: data.loaded && facts.loaded, error: data.error ?? facts.error ?? null };
+  return { spaces, hoursBySlug, loaded: data.loaded && facts.loaded, error: data.error ?? facts.error ?? null };
 }
