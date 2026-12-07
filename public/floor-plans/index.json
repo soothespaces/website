@@ -688,26 +688,26 @@
    "sha256": "bc7abb8900bf0028f759ff13e0f9c6d9cfb0daf344f25f6205869c24756100e7",
    "corners": [
     [
-     -83.710246,
-     42.2948842
+     -83.7102518,
+     42.2948848
     ],
     [
-     -83.7087022,
-     42.2950889
+     -83.7087,
+     42.2950912
     ],
     [
-     -83.7085231,
-     42.2943502
+     -83.7085195,
+     42.2943486
     ],
     [
-     -83.7100669,
-     42.2941454
+     -83.7100713,
+     42.2941423
     ]
    ],
    "width": 2974,
    "height": 1924,
    "footprint": "/floor-plans/footprints/ford-robotics.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.283,
    "labeled": false,
@@ -722,26 +722,26 @@
    "sha256": "5fbacf2c442885057513efa862970e7b098d9012329779745ba885faed9c1a8b",
    "corners": [
     [
-     -83.7102331,
-     42.2948784
+     -83.7102518,
+     42.2948848
     ],
     [
-     -83.7087201,
-     42.295072
+     -83.7087,
+     42.2950912
     ],
     [
-     -83.7085508,
-     42.2943479
+     -83.7085195,
+     42.2943486
     ],
     [
-     -83.7100639,
-     42.2941544
+     -83.7100713,
+     42.2941423
     ]
    ],
    "width": 2974,
    "height": 1924,
    "footprint": "/floor-plans/footprints/ford-robotics.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.446,
    "labeled": false,
@@ -790,26 +790,26 @@
    "sha256": "d8d26f41fe3bcf3f8261b35674f01b91103b82ce3bd867d51209448923854e8e",
    "corners": [
     [
-     -83.7102373,
-     42.294879
+     -83.7102518,
+     42.2948848
     ],
     [
-     -83.7087196,
-     42.2950783
+     -83.7087,
+     42.2950912
     ],
     [
-     -83.7085452,
-     42.294352
+     -83.7085195,
+     42.2943486
     ],
     [
-     -83.710063,
-     42.2941527
+     -83.7100713,
+     42.2941423
     ]
    ],
    "width": 2974,
    "height": 1924,
    "footprint": "/floor-plans/footprints/ford-robotics.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.391,
    "labeled": false,
