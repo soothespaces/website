@@ -298,8 +298,8 @@ export function nextClose(hours: OpeningHours | null, now: Date): string | null 
  * - open: `minutesLeft` until this continuous stretch ends, or null when it
  *   stays open past the days we can see (a 24-hour building).
  * - closed: `minutesUntilOpen` to the next opening we can see, and its time:
- *   "7 AM" within the next 20 hours, otherwise "Mon 8 AM". Null when no
- *   opening is listed in the coming week.
+ *   "7 AM" later today, "tomorrow at 7 AM", otherwise "Mon at 8 AM". Null
+ *   when no opening is listed in the coming week.
  * - unknown: no hours are stored for this place or date.
  */
 export type OpenWindow =
@@ -321,10 +321,11 @@ export function openWindow(hours: OpeningHours | null, now: Date): OpenWindow {
   const minutesUntilOpen = next.start - placed.absolute;
   const opens = describeClose(next.start, hours.byDate[0]!.date);
   const clock = formatClock(opens.minute);
+  const days = Math.floor(next.start / 1440) - hours.byDate.indexOf(placed.today);
   return {
     state: "closed",
     minutesUntilOpen,
-    opensAt: minutesUntilOpen < 20 * 60 ? clock : `${WEEKDAY_SHORT[opens.weekday]} ${clock}`,
+    opensAt: days <= 0 ? clock : days === 1 ? `tomorrow at ${clock}` : `${WEEKDAY_SHORT[opens.weekday]} at ${clock}`,
   };
 }
 

@@ -119,6 +119,8 @@ function Card({ session, pick }: { session: FindSession; pick: FoundSpot }) {
           {session.mode === "later" ? (
             <p className="text-sm text-muted-foreground">Nothing good is open right now.</p>
           ) : null}
+          {/* On a phone the space's own name is below the photo, off screen. */}
+          <p className="text-base font-semibold tracking-tight break-words">{pick.title}</p>
           <p className="text-sm break-words">{pick.reason}</p>
         </div>
       </div>

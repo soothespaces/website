@@ -12,6 +12,8 @@ import { buildCandidates, freeRoomsNow, roomsForSpace, type RoomRow } from "./ca
 export const PICKS = 4;
 /** At most this many buildings are asked about rooms, in parallel. */
 const ROOM_BUILDINGS = 3;
+/** Busyness, the room list and LibCal together never hold a pick up longer than this. */
+export const OPTIONAL_READS_BUDGET_MS = 4000;
 
 export type FindInput = {
   spaces: readonly HomeSpace[];
@@ -27,7 +29,10 @@ export type FindLoaders = {
   busyness: (now: Date) => Promise<ReadonlyMap<string, number> | null>;
   roomRows: () => Promise<RoomRow[] | null>;
   availability: (buildingSlug: string) => Promise<AvailabilityResult>;
-  /** Per optional read. Defaults to 3 seconds. */
+  /**
+   * Total wait for every optional read together. Defaults to
+   * {@link OPTIONAL_READS_BUDGET_MS}; reads still out by then are skipped.
+   */
   timeoutMs?: number;
   onError?: (error: unknown) => void;
 };
@@ -81,26 +86,29 @@ export function contextFor(input: Pick<FindInput, "study" | "groupSize" | "filte
 /**
  * One "Find me a spot" answer. Typical busyness is read for every building;
  * a group of 2+ also gets LibCal's free rooms for the top few buildings.
- * Every read is optional and bounded by `timeoutMs`.
+ * Every read is optional. Busyness and the room list start together, and
+ * all of them share one `timeoutMs` budget, so a pick never waits longer.
  */
 export async function findSpotNow(input: FindInput, loaders: FindLoaders): Promise<FindSpotResult<HomeSpace>> {
-  const timeout = loaders.timeoutMs ?? 3000;
+  const deadline = Date.now() + (loaders.timeoutMs ?? OPTIONAL_READS_BUDGET_MS);
+  const remaining = () => Math.max(0, deadline - Date.now());
   const pool = poolFor(input.spaces, input.filters);
   const context = contextFor(input);
   if (pool.length === 0) return { mode: "none", picks: [] };
 
-  const busyness = await settleWithin(loaders.busyness(input.now), timeout, null, loaders.onError);
+  const group = input.groupSize;
+  const wantsRooms = group === "2_3" || group === "4_plus";
+  const [busyness, rows] = await Promise.all([
+    settleWithin(loaders.busyness(input.now), remaining(), null, loaders.onError),
+    wantsRooms ? settleWithin(loaders.roomRows(), remaining(), null, loaders.onError) : Promise.resolve(null),
+  ]);
   const base = { hoursBySlug: input.hoursBySlug, busynessByBuilding: busyness, origin: input.origin, now: input.now };
   // Ranked in full: a group's room space can sit below open areas until LibCal is read.
   const first = findSpots(buildCandidates(pool, base), context, { limit: pool.length });
 
-  const group = input.groupSize;
-  if (first.mode !== "open" || (group !== "2_3" && group !== "4_plus")) {
+  if (first.mode !== "open" || !wantsRooms || !rows || rows.length === 0 || remaining() === 0) {
     return { mode: first.mode, picks: first.picks.slice(0, PICKS) };
   }
-
-  const rows = await settleWithin(loaders.roomRows(), timeout, null, loaders.onError);
-  if (!rows || rows.length === 0) return { mode: first.mode, picks: first.picks.slice(0, PICKS) };
 
   // Ask LibCal only about the best-placed buildings with rooms for these places.
   const buildings: string[] = [];
@@ -112,9 +120,11 @@ export async function findSpotNow(input: FindInput, loaders: FindLoaders): Promi
   }
   if (buildings.length === 0) return { mode: first.mode, picks: first.picks.slice(0, PICKS) };
 
+  const roomGroup: GroupSize = group === "4_plus" ? "4_plus" : "2_3";
+  const budget = remaining();
   const results = await Promise.all(
     buildings.map((slug) =>
-      settleWithin(loaders.availability(slug), timeout, null as AvailabilityResult | null, loaders.onError),
+      settleWithin(loaders.availability(slug), budget, null as AvailabilityResult | null, loaders.onError),
     ),
   );
   const availability = new Map(buildings.map((slug, index) => [slug, results[index] ?? null]));
@@ -123,7 +133,7 @@ export async function findSpotNow(input: FindInput, loaders: FindLoaders): Promi
     if (!slug || !availability.has(slug)) return null;
     const own = roomsForSpace(space, rows);
     if (own.length === 0) return null;
-    return freeRoomsNow(own, availability.get(slug), input.now, group);
+    return freeRoomsNow(own, availability.get(slug), input.now, roomGroup);
   };
   return findSpots(buildCandidates(pool, { ...base, freeRooms }), context, { limit: PICKS });
 }

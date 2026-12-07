@@ -72,6 +72,36 @@ describe("findSpots: open now", () => {
     assert.ok(20 <= CLOSING_SOON_MINUTES);
   });
 
+  it("never leads with a place closing within half an hour while another is open, whatever the fit", () => {
+    const result = findSpots(
+      [
+        candidate("perfect-but-closing", { kind: "open", minutesLeft: 25, label: "Open until 11 PM" }, {
+          walkMeters: 0,
+          busyness: 0,
+          space: { noise: "quiet", brightness: "dim", daylight: "bright_daylight", amenities: { outlets: true } },
+        }),
+        candidate("plain-far", OPEN_LATE, { walkMeters: 3000, busyness: 100, space: { noise: "loud" } }),
+        candidate("plain-near", OPEN_LATE, { walkMeters: 2000, space: { noise: "loud" } }),
+      ],
+      { preferences: { noise: ["quiet"], brightness: "dim", daylight: "bright_daylight", niceToHave: ["outlets"] } },
+    );
+    assert.equal(result.mode, "open");
+    assert.deepEqual(ids(result), ["plain-near", "plain-far", "perfect-but-closing"]);
+    assert.deepEqual(
+      result.picks.map((pick) => pick.closingSoon),
+      [false, false, true],
+    );
+  });
+
+  it("leads with a closing-soon place only when nothing else is open", () => {
+    const result = findSpots([
+      candidate("closing", { kind: "open", minutesLeft: 25, label: "Open until 11 PM" }),
+      candidate("shut", { kind: "closed", minutesUntilOpen: 600, opensAt: "8 AM" }),
+    ]);
+    assert.deepEqual(ids(result), ["closing"]);
+    assert.equal(result.picks[0]!.closingSoon, true);
+  });
+
   it("leaves out a place closing in minutes while others are open", () => {
     const result = findSpots([
       candidate("closing", { kind: "open", minutesLeft: 5, label: "Open until 11 PM" }),
@@ -145,14 +175,35 @@ describe("findSpots: nothing open (late night)", () => {
         candidate("nine-quiet", { kind: "closed", minutesUntilOpen: 480, opensAt: "9 AM" }, { space: { noise: "quiet" } }),
         candidate("seven-loud", { kind: "closed", minutesUntilOpen: 360, opensAt: "7 AM" }, { space: { noise: "loud" } }),
         candidate("seven-quiet", { kind: "closed", minutesUntilOpen: 360, opensAt: "7 AM" }, { space: { noise: "quiet" } }),
-        candidate("monday", { kind: "closed", minutesUntilOpen: 3000, opensAt: "Mon 8 AM" }, { space: { noise: "quiet" } }),
+        candidate("monday", { kind: "closed", minutesUntilOpen: 3000, opensAt: "Mon at 8 AM" }, { space: { noise: "quiet" } }),
       ],
       { preferences: { noise: ["quiet"] } },
     );
     assert.equal(result.mode, "later");
-    // Both 7 AM places come first, best fit first. 9 AM is two hours after the first opening, so it waits its turn.
+    // Earliest opening first; the two 7 AM places by fit.
     assert.deepEqual(ids(result), ["seven-quiet", "seven-loud", "nine-quiet", "monday"]);
     assert.equal(result.picks[0]!.reason, "Opens at 7 AM, quiet");
+  });
+
+  it("leads with the earliest opening even when a later one fits better", () => {
+    const result = findSpots(
+      [
+        candidate("eight-perfect", { kind: "closed", minutesUntilOpen: 400, opensAt: "8 AM" }, {
+          walkMeters: 0,
+          space: { noise: "quiet", brightness: "dim" },
+        }),
+        candidate("seven-plain", { kind: "closed", minutesUntilOpen: 340, opensAt: "7 AM" }, { space: { noise: "loud" } }),
+      ],
+      { preferences: { noise: ["quiet"], brightness: "dim" } },
+    );
+    assert.deepEqual(ids(result), ["seven-plain", "eight-perfect"]);
+  });
+
+  it("says tomorrow, or the day, for an opening after midnight", () => {
+    const tomorrow = findSpots([candidate("a", { kind: "closed", minutesUntilOpen: 540, opensAt: "tomorrow at 8 AM" })]);
+    assert.equal(tomorrow.picks[0]!.reason, "Opens tomorrow at 8 AM");
+    const monday = findSpots([candidate("a", { kind: "closed", minutesUntilOpen: 3000, opensAt: "Mon at 9 AM" })]);
+    assert.equal(monday.picks[0]!.reason, "Opens Mon at 9 AM");
   });
 
   it("never returns an empty answer while there are places", () => {

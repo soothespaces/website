@@ -83,8 +83,6 @@ export const FIND_WEIGHTS = {
 export const CLOSING_SOON_MINUTES = 30;
 /** Too late to walk there and sit down. Such a place is left out while others are open. */
 export const TOO_LATE_MINUTES = 15;
-/** In "later" mode, places opening within this long of the first one count as "soonest". */
-export const SOONEST_WINDOW_MINUTES = 90;
 /** About 3 mph, the same pace as Home's walk labels. */
 export const METERS_PER_WALK_MINUTE = 80;
 /** No more than this many picks from one building, while others are left. */
@@ -189,7 +187,9 @@ function openPhrase(open: SpotOpenState): string | null {
     return `open ${formatMinutes(open.minutesLeft)} more`;
   }
   if (open.kind === "closed") {
-    return open.opensAt ? `opens at ${open.opensAt}` : null;
+    if (!open.opensAt) return null;
+    // "7 AM" reads "opens at 7 AM"; "tomorrow at 7 AM" and "Mon at 8 AM" stand alone.
+    return /^\d/.test(open.opensAt) ? `opens at ${open.opensAt}` : `opens ${open.opensAt}`;
   }
   return "hours not listed";
 }
@@ -334,9 +334,9 @@ function spread<T extends CatalogSpace>(sorted: readonly Scored<T>[], limit: num
  * The best places right now, best first. Never empty while there are places:
  *
  * 1. open: places open now with at least {@link TOO_LATE_MINUTES} left.
- *    Closing within half an hour ranks lower and says so.
- * 2. later: nothing usable is open, so the places that open soonest (within
- *    {@link SOONEST_WINDOW_MINUTES} of the first), best fit first.
+ *    Closing within half an hour comes after every other open place and says so.
+ * 2. later: nothing usable is open, so the places that open soonest,
+ *    earliest first, best fit first among the same opening time.
  * 3. unlisted: no hours anywhere we could suggest, so the best fit, marked
  *    "hours not listed".
  */
@@ -364,7 +364,17 @@ export function findSpots<T extends CatalogSpace>(
   );
   if (usable.length > 0) {
     const sorted = usable.map((candidate) => scoreNow(candidate, { ...context, groupSize })).sort(byScore);
-    return finish("open", spread(sorted, limit));
+    // Closing within half an hour comes after every place with time left,
+    // whatever its fit. It only leads when nothing else is open.
+    const lasting = spread(
+      sorted.filter((entry) => !entry.closingSoon),
+      limit,
+    );
+    const closing = spread(
+      sorted.filter((entry) => entry.closingSoon),
+      limit - lasting.length,
+    );
+    return finish("open", [...lasting, ...closing]);
   }
 
   const later = candidates.filter(
@@ -375,18 +385,13 @@ export function findSpots<T extends CatalogSpace>(
       candidate.open.kind === "closed" && finite(candidate.open.minutesUntilOpen)
         ? candidate.open.minutesUntilOpen
         : Number.POSITIVE_INFINITY;
-    const first = Math.min(...later.map(minutes));
     // Busyness and rooms describe now, not when it opens, so only fit and walk count.
     const scored = later.map((candidate) =>
       scoreNow({ ...candidate, busyness: null, freeRooms: null }, { ...context, groupSize }),
     );
-    scored.sort((a, b) => {
-      const soonA = minutes(a.candidate) <= first + SOONEST_WINDOW_MINUTES ? 0 : 1;
-      const soonB = minutes(b.candidate) <= first + SOONEST_WINDOW_MINUTES ? 0 : 1;
-      if (soonA !== soonB) return soonA - soonB;
-      if (soonA === 1 && minutes(a.candidate) !== minutes(b.candidate)) return minutes(a.candidate) - minutes(b.candidate);
-      return byScore(a, b);
-    });
+    // "Opens soonest" means it: earliest opening first, best fit among
+    // places that open at the same time.
+    scored.sort((a, b) => minutes(a.candidate) - minutes(b.candidate) || byScore(a, b));
     return finish("later", spread(scored, limit));
   }
 

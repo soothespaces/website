@@ -4,7 +4,14 @@ import { resolveOpeningHours, type OpeningHourRow, type OpeningHours } from "@/l
 import { DEFAULT_STUDY } from "@/lib/settings/model";
 import { EMPTY_SPACE_FILTERS } from "@/features/map/space-filters";
 import type { HomeSpace } from "@/features/side-view/home/places";
-import { buildCandidates, freeRoomsNow, roomsForSpace, spotOpenState, type RoomRow } from "./candidates.ts";
+import {
+  buildCandidates,
+  freeRoomsNow,
+  mayBeStrippedNightBlock,
+  roomsForSpace,
+  spotOpenState,
+  type RoomRow,
+} from "./candidates.ts";
 import { findSpotNow, poolFor, settleWithin, type FindInput, type FindLoaders } from "./find.ts";
 
 // Tuesday 2026-10-20, 8 PM in Detroit.
@@ -104,7 +111,7 @@ function loaders(overrides: Partial<FindLoaders> = {}): FindLoaders & { asked: s
 describe("spotOpenState", () => {
   it("maps hours to open, closed with a time, or unknown", () => {
     assert.deepEqual(spotOpenState(LATE, EVENING), { kind: "open", minutesLeft: 360, label: "Open until 2 AM" });
-    assert.deepEqual(spotOpenState(DAY, EVENING), { kind: "closed", minutesUntilOpen: 780, opensAt: "9 AM" });
+    assert.deepEqual(spotOpenState(DAY, EVENING), { kind: "closed", minutesUntilOpen: 780, opensAt: "tomorrow at 9 AM" });
     assert.deepEqual(spotOpenState(null, EVENING), { kind: "unknown" });
   });
 });
@@ -157,6 +164,33 @@ describe("free rooms", () => {
     assert.equal(freeRoomsNow(rows, { items: [] }, EVENING, "2_3"), 0);
   });
 
+  it("doesn't claim free rooms when LibCal's night block may have been stripped", () => {
+    // Tuesday 11:25 PM: every room empty for the rest of the day.
+    const lateNight = new Date("2026-10-21T03:25:00Z");
+    const emptyNight = {
+      items: [
+        { libcalItemId: 1, booked: [{ start: "2026-10-20 18:00:00", end: "2026-10-20 19:00:00" }] },
+        { libcalItemId: 2, booked: [] },
+        { libcalItemId: 3, booked: [] },
+      ],
+    };
+    assert.equal(mayBeStrippedNightBlock(emptyNight, lateNight), true);
+    assert.equal(freeRoomsNow(rows, emptyNight, lateNight, "2_3"), null);
+    // The same empty grid at 8 PM is believed.
+    assert.equal(mayBeStrippedNightBlock(emptyNight, EVENING), false);
+    assert.equal(freeRoomsNow(rows, emptyNight, EVENING, "2_3"), 3);
+    // Late, but one room is still booked ahead: the block wasn't stripped.
+    const someBooked = {
+      items: [
+        ...emptyNight.items.slice(0, 2),
+        { libcalItemId: 3, booked: [{ start: "2026-10-20 23:00:00", end: "2026-10-20 23:59:00" }] },
+      ],
+    };
+    assert.equal(freeRoomsNow(rows, someBooked, new Date("2026-10-21T01:30:00Z"), "2_3"), 3);
+    // 11:45 PM: the half hour runs past LibCal's day.
+    assert.equal(freeRoomsNow(rows, someBooked, new Date("2026-10-21T03:45:00Z"), "2_3"), null);
+  });
+
   it("belongs to a linked space first, else to a bookable space in the building", () => {
     const linked: RoomRow[] = [...rows, { buildingSlug: "shapiro", spaceId: "rooms", libcalItemId: 9, capacity: 8 }];
     assert.deepEqual(
@@ -188,6 +222,35 @@ describe("findSpotNow", () => {
       }),
     );
     assert.equal(failed.picks.length, 3);
+  });
+
+  it("starts busyness and the room list together, and keeps to one overall budget", async () => {
+    const started: string[] = [];
+    let releaseBusyness: (value: null) => void = () => {};
+    const result = findSpotNow(
+      input({ groupSize: "2_3" }),
+      loaders({
+        timeoutMs: 120,
+        busyness: () => {
+          started.push("busyness");
+          return new Promise((resolve) => {
+            releaseBusyness = resolve;
+          });
+        },
+        roomRows: async () => {
+          started.push("rooms");
+          return [{ buildingSlug: "shapiro", spaceId: "rooms", libcalItemId: 7, capacity: 6 }];
+        },
+        availability: () => NEVER,
+      }),
+    );
+    // Both reads began before either finished.
+    assert.deepEqual(started, ["busyness", "rooms"]);
+    const t0 = Date.now();
+    await result;
+    releaseBusyness(null);
+    // Busyness and LibCal both hang; the whole pick still lands within the one budget.
+    assert.ok(Date.now() - t0 < 400, `took ${Date.now() - t0} ms`);
   });
 
   it("asks LibCal only for a group, and a free room lifts the rooms space", async () => {

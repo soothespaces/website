@@ -63,10 +63,36 @@ function seatsNeeded(groupSize: GroupSize): number {
   return 1;
 }
 
+/** From 9 PM a building whose rooms all read empty may be LibCal's own night block. */
+export const LATE_BLOCK_FROM_MINUTES = 21 * 60;
+/** Fewer rooms than this and the route never strips a block (`BLANKET_MIN_ITEMS` in libcal.ts). */
+const BLOCK_MIN_ROOMS = 3;
+
+/**
+ * True when every room in the building is empty from now to the end of the
+ * day, late in the evening. That is what the availability route returns after
+ * it strips LibCal's "can't book the rest of tonight" block (QA-076), so the
+ * rooms are not known to be free. A truly empty evening looks the same; then
+ * we just say nothing about rooms.
+ */
+export function mayBeStrippedNightBlock(availability: AvailabilityResult, now: Date): boolean {
+  if (isUnavailable(availability) || availability.items.length < BLOCK_MIN_ROOMS) return false;
+  const parts = detroitParts(now);
+  if (parts.minutes < LATE_BLOCK_FROM_MINUTES) return false;
+  return availability.items.every((item) =>
+    item.booked.every((interval) => {
+      const until = minutesFrom(interval.end, parts.date);
+      return until == null || until <= parts.minutes;
+    }),
+  );
+}
+
 /**
  * LibCal rooms in `rows` that fit the group and are free from now for at
- * least {@link FREE_FOR_MINUTES}. Null when availability couldn't be read.
- * A room with no capacity on file counts: we don't know it's too small.
+ * least {@link FREE_FOR_MINUTES}. A room with no capacity on file counts: we
+ * don't know it's too small. Null when it can't be known: availability
+ * couldn't be read, the half hour runs past midnight (LibCal's grid is today
+ * only), or the building may be in LibCal's night block.
  */
 export function freeRoomsNow(
   rows: readonly RoomRow[],
@@ -78,6 +104,7 @@ export function freeRoomsNow(
   const parts = detroitParts(now);
   const start = parts.minutes;
   const end = start + FREE_FOR_MINUTES;
+  if (end > 1440 || mayBeStrippedNightBlock(availability, now)) return null;
   const booked = new Map(availability.items.map((item) => [item.libcalItemId, item.booked]));
   const seats = seatsNeeded(groupSize);
   let free = 0;
