@@ -60,7 +60,7 @@ function Note({ children }: { children: string }) {
 export function SpaceScreen({ route }: { route: PanelRoute; density: SpaceListDensity }) {
   const slug = route.kind === "space" ? route.id : null;
   const titleId = useId();
-  const { data, stack, canGoBack, back, clear, push, reset, setFloor, floorPlans } = useMapState();
+  const { data, stack, canGoBack, back, clear, push, reset, setFloor, setHighlight, floorPlans } = useMapState();
   const detail = useSpaceDetail(slug);
   const listed = slug ? (data.spaces.find((space) => space.slug === slug) ?? null) : null;
   const record = detail.space;
@@ -113,6 +113,14 @@ export function SpaceScreen({ route }: { route: PanelRoute; density: SpaceListDe
     if (hasSpacePlan) setFloor(spaceFloor, { rooms: spaceRooms ? spaceRooms.split("|") : [], wing: namedWing });
     else if (wingFloor != null) setFloor(wingFloor, { wing: namedWing });
   }, [recordSlug, hasSpacePlan, spaceFloor, spaceRooms, namedWing, wingFloor, setFloor]);
+  // Its tagged rooms are picked out on that floor as soon as it opens; no
+  // need to press "Show on the floor plan" first.
+  const homeSlug = home?.slug ?? null;
+  useEffect(() => {
+    if (!recordSlug || !homeSlug || !hasSpacePlan || spaceFloor == null || !spaceRooms) return;
+    setHighlight({ building: homeSlug, floor: spaceFloor, rooms: spaceRooms.split("|") });
+    return () => setHighlight(null);
+  }, [recordSlug, homeSlug, hasSpacePlan, spaceFloor, spaceRooms, setHighlight]);
 
   if (route.kind !== "space") return null;
 

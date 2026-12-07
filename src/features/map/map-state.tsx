@@ -78,6 +78,9 @@ function planBounds(plans: FloorPlan[] | undefined, floor: number, wing?: string
   ];
 }
 
+/** Rooms on one floor of a building, by room number as the plan draws them. */
+export type RoomHighlight = { building: string; floor: number; rooms: string[]; wing?: string | null };
+
 // The floor someone picked for a building: a floor number, null for Off, and
 // what picks the wing where the floor has several.
 type FloorChoice = { building: string; floor: number | null; wing?: string | null; rooms?: string[] };
@@ -110,6 +113,11 @@ type MapState = {
   // of its floors (three-d.ts).
   threeD: boolean;
   setThreeD: (on: boolean) => void;
+  // Rooms to pick out on the plan: the open space's tagged rooms, or the
+  // room picked in the Book a room list. The map shows that floor and
+  // brings the rooms into view.
+  highlight: RoomHighlight | null;
+  setHighlight: (highlight: RoomHighlight | null) => void;
   floorPlans: Map<string, FloorPlan[]>;
   // The plan drawn for the selected building, or null for none.
   plan: FloorPlan | null;
@@ -322,6 +330,12 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
     spaces: true,
   });
   const [threeD, setThreeD] = useState(false);
+  const [highlight, setHighlightState] = useState<RoomHighlight | null>(null);
+  // Same rooms, same object: a screen that sets it on every render doesn't
+  // re-run the map's effects.
+  const setHighlight = useCallback((next: RoomHighlight | null) => {
+    setHighlightState((current) => (sameHighlight(current, next) ? current : next));
+  }, []);
   const [floorChoice, setFloorChoice] = useState<FloorChoice | null>(null);
   const [userMoved, setUserMoved] = useState(false);
   const [filters, setFilters] = useState<SpaceFilters>(EMPTY_SPACE_FILTERS);
@@ -561,6 +575,8 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
       setLayers,
       threeD,
       setThreeD,
+      highlight,
+      setHighlight,
       floorPlans,
       plan,
       level: plan?.level ?? null,
@@ -594,6 +610,8 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
       entrance,
       layers,
       threeD,
+      highlight,
+      setHighlight,
       floorPlans,
       plan,
       setLevel,
@@ -631,6 +649,18 @@ function GroupSizeFromUrl() {
     notifyGroupSizeUrl();
   }, [searchParams]);
   return null;
+}
+
+function sameHighlight(a: RoomHighlight | null, b: RoomHighlight | null) {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  return (
+    a.building === b.building &&
+    a.floor === b.floor &&
+    (a.wing ?? null) === (b.wing ?? null) &&
+    a.rooms.length === b.rooms.length &&
+    a.rooms.every((room, i) => room === b.rooms[i])
+  );
 }
 
 export function useMapState() {
