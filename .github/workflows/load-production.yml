@@ -100,6 +100,8 @@ jobs:
 
       - name: Demo data check
         if: ${{ startsWith(inputs.part, 'demo_data') }}
+        # bash -eo pipefail, so a psql error fails the step despite tee.
+        shell: bash
         env:
           DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/demo/check.sql | tee -a "$GITHUB_STEP_SUMMARY"
