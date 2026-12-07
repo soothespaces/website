@@ -1,0 +1,332 @@
+{
+ "image": "ssw_b.png",
+ "source": "https://mprint.umich.edu/assets/floorplans/ssw/ssw_b.png",
+ "width": 1959,
+ "height": 1302,
+ "dilation": 5,
+ "wall": 200,
+ "readBy": "Claude, from read_rooms.py candidates (enlarged, upright) checked against a tesseract draft, and zoomed crops of the sheet, 2026-12-06",
+ "skipped": "UP and DN notes; B684B (label with an arrow pointing into the small vestibule beside it); B692, a closet whose label fills it. B833A and B683A: narrow plumbing chases behind the toilets whose rotated labels fill them, so no region is left (their points snapped to a toilet stall and to the outer wall strip). Extra points: B831W twice more, for its toilet stalls; B833M twice more, for the pieces of that restroom its fixtures cut off (they had joined B700); BV68 on the lower half of the long strip along the diagonal outer wall, which a pinch point splits from the half where BV68 is printed; BE61 on the elevator enclosure around the drawn car, which had joined BM61.",
+ "readings": [
+  {
+   "text": "B710",
+   "x": 1099.5,
+   "y": 110.5
+  },
+  {
+   "text": "B780",
+   "x": 567.5,
+   "y": 173.5
+  },
+  {
+   "text": "B742",
+   "x": 1099.5,
+   "y": 199.5
+  },
+  {
+   "text": "B704",
+   "x": 1253.5,
+   "y": 173.5
+  },
+  {
+   "text": "B786",
+   "x": 419.5,
+   "y": 206.5
+  },
+  {
+   "text": "B770",
+   "x": 700.0,
+   "y": 206.5
+  },
+  {
+   "text": "B760",
+   "x": 917.5,
+   "y": 206.5
+  },
+  {
+   "text": "B696A",
+   "x": 1296.5,
+   "y": 307.0
+  },
+  {
+   "text": "B786A",
+   "x": 325.5,
+   "y": 351.5
+  },
+  {
+   "text": "B688A",
+   "x": 1160.5,
+   "y": 384.5
+  },
+  {
+   "text": "B788",
+   "x": 454.5,
+   "y": 410.0
+  },
+  {
+   "text": "B798",
+   "x": 454.5,
+   "y": 515.5
+  },
+  {
+   "text": "B700",
+   "x": 823.0,
+   "y": 515.5
+  },
+  {
+   "text": "BV67",
+   "x": 1524.0,
+   "y": 559.0
+  },
+  {
+   "text": "B684A",
+   "x": 1494.5,
+   "y": 566.5
+  },
+  {
+   "text": "B664",
+   "x": 1694.0,
+   "y": 572.5
+  },
+  {
+   "text": "B800",
+   "x": 454.5,
+   "y": 615.5
+  },
+  {
+   "text": "B761",
+   "x": 1031.5,
+   "y": 615.5
+  },
+  {
+   "text": "BL68",
+   "x": 1299.5,
+   "y": 642.5
+  },
+  {
+   "text": "B684",
+   "x": 1411.5,
+   "y": 641.5
+  },
+  {
+   "text": "B670",
+   "x": 1553.5,
+   "y": 633.5
+  },
+  {
+   "text": "B656",
+   "x": 1662.5,
+   "y": 644.5
+  },
+  {
+   "text": "B654",
+   "x": 1756.5,
+   "y": 643.0
+  },
+  {
+   "text": "B806",
+   "x": 454.5,
+   "y": 679.5
+  },
+  {
+   "text": "BS83",
+   "x": 447.5,
+   "y": 723.5
+  },
+  {
+   "text": "B672",
+   "x": 1555.5,
+   "y": 704.0
+  },
+  {
+   "text": "B652",
+   "x": 1766.5,
+   "y": 708.5
+  },
+  {
+   "text": "B831W",
+   "x": 634.5,
+   "y": 761.5
+  },
+  {
+   "text": "B650",
+   "x": 1765.5,
+   "y": 765.5
+  },
+  {
+   "text": "B836P",
+   "x": 223.0,
+   "y": 838.5
+  },
+  {
+   "text": "B832P",
+   "x": 388.0,
+   "y": 844.5
+  },
+  {
+   "text": "B833M",
+   "x": 544.0,
+   "y": 820.0
+  },
+  {
+   "text": "B683M",
+   "x": 1360.0,
+   "y": 880.5
+  },
+  {
+   "text": "B828M",
+   "x": 498.0,
+   "y": 947.5
+  },
+  {
+   "text": "B631",
+   "x": 1381.5,
+   "y": 1008.0
+  },
+  {
+   "text": "BV82",
+   "x": 312.0,
+   "y": 1074.5
+  },
+  {
+   "text": "BC61",
+   "x": 1480.5,
+   "y": 1051.0
+  },
+  {
+   "text": "B631A",
+   "x": 1352.5,
+   "y": 1129.5
+  },
+  {
+   "text": "BM61",
+   "x": 1410.5,
+   "y": 1130.5
+  },
+  {
+   "text": "B616P",
+   "x": 1547.5,
+   "y": 1137.5
+  },
+  {
+   "text": "BS87",
+   "x": 525.5,
+   "y": 1182.0
+  },
+  {
+   "text": "BE61",
+   "x": 1426.5,
+   "y": 1203.0
+  },
+  {
+   "text": "B760A",
+   "x": 1026.0,
+   "y": 138.0
+  },
+  {
+   "text": "B696",
+   "x": 1207.2,
+   "y": 307.2
+  },
+  {
+   "text": "B688",
+   "x": 1254.0,
+   "y": 420.0
+  },
+  {
+   "text": "B686E",
+   "x": 1301.2,
+   "y": 512.0
+  },
+  {
+   "text": "BS68",
+   "x": 1225.2,
+   "y": 644.0
+  },
+  {
+   "text": "B687W",
+   "x": 1146.0,
+   "y": 650.8
+  },
+  {
+   "text": "BV68",
+   "x": 1114.0,
+   "y": 684.8
+  },
+  {
+   "text": "BM67",
+   "x": 1192.0,
+   "y": 736.0
+  },
+  {
+   "text": "BE67",
+   "x": 1237.2,
+   "y": 788.8
+  },
+  {
+   "text": "B685J",
+   "x": 1268.8,
+   "y": 814.8
+  },
+  {
+   "text": "BC62",
+   "x": 519.3,
+   "y": 778.3
+  },
+  {
+   "text": "BV83",
+   "x": 616.7,
+   "y": 718.3
+  },
+  {
+   "text": "BS66",
+   "x": 1504.0,
+   "y": 627.2
+  },
+  {
+   "text": "B660",
+   "x": 1572.0,
+   "y": 799.2
+  },
+  {
+   "text": "B648",
+   "x": 1765.2,
+   "y": 822.4
+  },
+  {
+   "text": "BS61",
+   "x": 1586.0,
+   "y": 1214.4
+  },
+  {
+   "text": "B833M",
+   "x": 555.0,
+   "y": 801.0
+  },
+  {
+   "text": "B833M",
+   "x": 582.0,
+   "y": 827.0
+  },
+  {
+   "text": "BV68",
+   "x": 1268.0,
+   "y": 854.0
+  },
+  {
+   "text": "BE61",
+   "x": 1395.0,
+   "y": 1175.0
+  },
+  {
+   "text": "B831W",
+   "x": 634.0,
+   "y": 789.0
+  },
+  {
+   "text": "B831W",
+   "x": 655.0,
+   "y": 808.0
+  }
+ ]
+}

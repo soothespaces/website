@@ -3,7 +3,7 @@
 -- hand: change overrides.json or re-fetch, then rebuild.
 --
 -- 466 buildings (446 with footprints), 88 spaces (77 listed),
--- 224 LibCal bookable items (203 listed, 193 linked to a space), 170 space locations,
+-- 224 LibCal bookable items (203 listed, 193 linked to a space), 173 space locations,
 -- 963 Library opening-hours rows, 133 from ITS and University Unions pages,
 -- 2653 building entrances (1281 linked to a building).
 -- 27 Google places (scripts/serpapi/raw/places/), 128 Google opening-hours rows, 522 popular-times rows.
@@ -2663,6 +2663,7 @@ from (values
   ('duderstadt-center-interview-rooms', 2::smallint, '2382'),
   ('duderstadt-center-interview-rooms', 2::smallint, '2384'),
   ('ford-robotics-building-3000', 3::smallint, '3000'),
+  ('fxb-caen-lab', 0::smallint, 'B085'),
   ('fxb-student-conference-spaces', 1::smallint, '1133B'),
   ('fxb-student-conference-spaces', 1::smallint, '1133C'),
   ('gg-brown-2502-collaboration-computers', 2::smallint, '2502'),
@@ -2787,6 +2788,8 @@ from (values
   ('music-library-floors-3-and-4', 3::smallint, '3250'),
   ('music-library-floors-3-and-4', 4::smallint, '4250'),
   ('ncrc-student-space', 0::smallint, 'G129'),
+  ('palmer-commons-computing-site', 3::smallint, '3021'),
+  ('school-of-social-work-computing-site', 0::smallint, 'B700'),
   ('science-learning-center', 1::smallint, '1720'),
   ('science-learning-center-satellite', 2::smallint, '2165'),
   ('shapiro-basement', 0::smallint, 'B000'),

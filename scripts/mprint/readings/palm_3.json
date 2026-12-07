@@ -1,0 +1,207 @@
+{
+ "image": "palm_3.png",
+ "source": "https://mprint.umich.edu/assets/floorplans/palm/palm_3.png",
+ "width": 680,
+ "height": 1570,
+ "dilation": 5,
+ "wall": 200,
+ "readBy": "Claude, from read_rooms.py candidates (enlarged, upright) checked against a tesseract draft, and zoomed crops of the sheet, 2026-12-06",
+ "skipped": "UP/DN stair notes; shafts 3V01, 3V02, 3V03, 3V06 (too thin or small to grow at this resolution: they landed in no region or merged into 3000C). Labels the finder missed (3V04, 3050, 3060B, 3060C, 3V05, 3E04, 3C04) placed by hand from zoomed crops. 3001A and 3001B are open alcoves of 3001 (no wall or door between them) and come out as one region with 3001; 3050 is drawn with gaps in its walls and joins 3025; corridor 3C01 joins 3C02, which it continues.",
+ "readings": [
+  {
+   "text": "3S01",
+   "x": 189.5,
+   "y": 39.5
+  },
+  {
+   "text": "3001A",
+   "x": 313.5,
+   "y": 155.5
+  },
+  {
+   "text": "3000C",
+   "x": 185.5,
+   "y": 193.0
+  },
+  {
+   "text": "3002J",
+   "x": 235.5,
+   "y": 230.5
+  },
+  {
+   "text": "3001B",
+   "x": 391.5,
+   "y": 227.0
+  },
+  {
+   "text": "3004E",
+   "x": 185.0,
+   "y": 258.5
+  },
+  {
+   "text": "3001",
+   "x": 319.5,
+   "y": 249.5
+  },
+  {
+   "text": "3006T",
+   "x": 188.5,
+   "y": 347.5
+  },
+  {
+   "text": "3011",
+   "x": 328.0,
+   "y": 337.5
+  },
+  {
+   "text": "3C01",
+   "x": 276.5,
+   "y": 378.5
+  },
+  {
+   "text": "3021",
+   "x": 422.5,
+   "y": 371.5
+  },
+  {
+   "text": "3016T",
+   "x": 187.5,
+   "y": 437.5
+  },
+  {
+   "text": "3013",
+   "x": 328.5,
+   "y": 418.5
+  },
+  {
+   "text": "3017",
+   "x": 328.5,
+   "y": 470.5
+  },
+  {
+   "text": "3E01",
+   "x": 219.5,
+   "y": 523.5
+  },
+  {
+   "text": "3C02",
+   "x": 333.0,
+   "y": 555.5
+  },
+  {
+   "text": "3C05",
+   "x": 492.0,
+   "y": 555.5
+  },
+  {
+   "text": "3E02",
+   "x": 220.5,
+   "y": 580.0
+  },
+  {
+   "text": "3024",
+   "x": 190.0,
+   "y": 666.5
+  },
+  {
+   "text": "3S02",
+   "x": 232.5,
+   "y": 679.5
+  },
+  {
+   "text": "3S03",
+   "x": 307.0,
+   "y": 734.5
+  },
+  {
+   "text": "3040A",
+   "x": 207.5,
+   "y": 784.0
+  },
+  {
+   "text": "3034T",
+   "x": 286.0,
+   "y": 784.5
+  },
+  {
+   "text": "3032T",
+   "x": 325.0,
+   "y": 784.5
+  },
+  {
+   "text": "3040",
+   "x": 228.5,
+   "y": 899.5
+  },
+  {
+   "text": "3025",
+   "x": 414.5,
+   "y": 1044.0
+  },
+  {
+   "text": "3060",
+   "x": 224.5,
+   "y": 1070.5
+  },
+  {
+   "text": "3060A",
+   "x": 188.5,
+   "y": 1232.0
+  },
+  {
+   "text": "3050A",
+   "x": 361.5,
+   "y": 1290.5
+  },
+  {
+   "text": "3E03",
+   "x": 314.5,
+   "y": 1401.5
+  },
+  {
+   "text": "3S04",
+   "x": 188.5,
+   "y": 1456.5
+  },
+  {
+   "text": "3C03",
+   "x": 435.5,
+   "y": 1475.5
+  },
+  {
+   "text": "3V04",
+   "x": 185,
+   "y": 717
+  },
+  {
+   "text": "3050",
+   "x": 368,
+   "y": 1154
+  },
+  {
+   "text": "3060B",
+   "x": 197,
+   "y": 1298
+  },
+  {
+   "text": "3060C",
+   "x": 237,
+   "y": 1346
+  },
+  {
+   "text": "3V05",
+   "x": 314,
+   "y": 1352
+  },
+  {
+   "text": "3E04",
+   "x": 258,
+   "y": 1396
+  },
+  {
+   "text": "3C04",
+   "x": 277,
+   "y": 1478
+  }
+ ]
+}
