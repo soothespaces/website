@@ -15,7 +15,7 @@ import {
 import { useSession } from "@/lib/auth/use-session";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { loadAccountSettings, saveAccountSettings } from "./account";
-import { planAccountLoad } from "./onboarding";
+import { planAccountLoad, recordChanges, type VisitChanges } from "./onboarding";
 import {
   applyDisplayAttributes,
   DEFAULT_SETTINGS,
@@ -82,7 +82,11 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   const settingsRef = useRef(settings);
   const extrasRef = useRef<Record<string, unknown>>({});
-  const userChanged = useRef(false);
+  // Changes made before the account's row was read, laid over it once it is.
+  const visitChanges = useRef<VisitChanges | null>(null);
+  // The account whose row has been read and merged on this visit. Until then
+  // changes stay on this device, so they can't overwrite the account.
+  const accountLoadedFor = useRef<string | null>(null);
   const saveSeq = useRef(0);
   const hydrated = useRef(false);
 
@@ -140,25 +144,26 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       try {
         const remote = await loadAccountSettings(userId);
         if (cancelled) return;
-        // A non-empty account row wins, unless the user already changed
-        // something in this visit. An empty row takes the device copy, which
+        // A non-empty account row wins, except for fields changed in this
+        // visit before it arrived. An empty row takes the device copy, which
         // is what the sign-in prompt promises, and opens the welcome tour.
         const plan = planAccountLoad(
           remote,
           { settings: settingsRef.current, extras: extrasRef.current },
-          userChanged.current,
+          visitChanges.current,
         );
+        visitChanges.current = null;
+        accountLoadedFor.current = userId;
         extrasRef.current = plan.extras;
         settingsRef.current = plan.settings;
         setSettings(plan.settings);
         if (plan.showOnboarding) setOnboardingFor(userId);
         savedLocal = writeStoredSettings(plan.settings, plan.extras);
+        applyDisplayAttributes(plan.settings, plan.extras);
+        applyTheme(plan.settings.theme);
         if (plan.saveToAccount) {
           if (!savedLocal) throw new Error("Could not write local settings");
           await saveAccountSettings(userId, plan.settings, plan.extras);
-        } else {
-          applyDisplayAttributes(plan.settings, plan.extras);
-          applyTheme(plan.settings.theme);
         }
         if (!cancelled) setAccountSync({ userId, status: "account" });
       } catch {
@@ -176,10 +181,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     };
   }, [ready, sessionLoading, userId]);
 
-  function update(patch: Partial<Settings>) {
+  function apply(patch: Partial<Settings>, studyPatch?: Partial<StudyPreferences>) {
     const next = { ...settingsRef.current, ...patch };
     settingsRef.current = next;
-    userChanged.current = true;
+    visitChanges.current = recordChanges(visitChanges.current, patch, studyPatch);
     const saved = writeStoredSettings(next, extrasRef.current);
     applyDisplayAttributes(next, extrasRef.current);
     if (patch.theme !== undefined) setTheme(next.theme);
@@ -190,6 +195,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setDeviceWriteFailed(!saved);
       return;
     }
+    // The account's row hasn't been read yet (or couldn't be): keep this on
+    // the device. The load lays these changes over the account's copy and
+    // saves that, instead of this device's whole document replacing it.
+    if (accountLoadedFor.current !== id) return;
 
     const request = ++saveSeq.current;
     void saveAccountSettings(id, next, extrasRef.current)
@@ -202,9 +211,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       });
   }
 
+  function update(patch: Partial<Settings>) {
+    apply(patch);
+  }
+
   // Merges against the ref so two changes in one turn both stick.
   function updateStudy(patch: Partial<StudyPreferences>) {
-    update({ study: { ...settingsRef.current.study, ...patch } });
+    apply({ study: { ...settingsRef.current.study, ...patch } }, patch);
   }
 
   return (

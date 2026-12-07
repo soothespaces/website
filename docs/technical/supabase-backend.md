@@ -302,6 +302,11 @@ counts as done, so existing users aren't sent through it. Deleting the account
 cascades the row away, so signing up again shows the tour again. The rules are
 in `src/lib/settings/onboarding.ts`.
 
+Until a signed-in visit has read the account's row, changes are kept on the
+device only. When the row arrives, just the fields changed in the meantime are
+laid over it and saved, so a slow or failed read can't replace an account's
+preferences with this device's. The tour state is never taken from the device.
+
 ### "Your spots" and "Your rotation" (added 2026-10-15)
 
 [ADR 0011](../decisions/0011-own-check-in-history.md) amends ADR 0007 so a signed-in
