@@ -68,6 +68,8 @@ export type SpaceDetail = {
   imageUrl: string | null;
   imageAlt: string | null;
   source: SpaceSource;
+  /** The page the listing came from, `spaces.source_url`. */
+  spaceSourceUrl: string | null;
   editedFields: string[];
   lat: number | null;
   lng: number | null;
@@ -106,6 +108,7 @@ export type SpaceDetailRow = {
   image_url?: string | null;
   image_alt?: string | null;
   source?: string | null;
+  source_url?: string | null;
   edited_fields?: readonly string[] | null;
   lat?: number | null;
   lng?: number | null;
@@ -194,6 +197,7 @@ export function toSpaceDetail(row: SpaceDetailRow, photos: SpacePhotos): SpaceDe
     imageUrl: row.image_url?.trim() || null,
     imageAlt: row.image_alt?.trim() || null,
     source,
+    spaceSourceUrl: row.source_url?.trim() || null,
     editedFields: [...(row.edited_fields ?? [])],
     lat: asNumber(row.lat),
     lng: asNumber(row.lng),

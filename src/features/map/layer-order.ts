@@ -1,3 +1,34 @@
+// Named positions in the layer stack. Each slot is an invisible layer;
+// features add their layers with beforeId={SLOTS.x}, which puts them just
+// under that slot's marker, so bands stay in this order (bottom to top) no
+// matter which component mounts first:
+//
+//   basemap land, roads, buildings
+//   campusDetail   FO's campus basemap (lawns, sidewalks, buildings, trees)
+//   buildingColors footprints colored by study-space count, and the cross
+//   floorPlate     the open building's footprint, painted card color under its plan
+//   floorPlans     floor-plan images and room zones, above building footprints
+//   basemap labels
+//   overlays       entrances, curb ramps, the selected building's outline
+//
+// Study-space pins are DOM markers, so they sit above every layer.
+export const SLOTS = {
+  campusDetail: "slot-campus-detail",
+  // Its own band, so a study color that loads after the floor plan still
+  // goes under it.
+  buildingColors: "slot-building-colors",
+  // Its own band too: the plate has to sit under the plan's structure, and
+  // anchoring it to that layer failed whenever the plate was added first
+  // ("Cannot add layer floor-plan-plate before non-existing layer").
+  floorPlate: "slot-floor-plate",
+  floorPlans: "slot-floor-plans",
+  overlays: "slot-overlays",
+} as const;
+
+// The slots between the basemap's fills and its labels, bottom to top.
+// LayerSlots adds each under the same anchor, in this order.
+export const FLOOR_BAND_SLOTS = [SLOTS.buildingColors, SLOTS.floorPlate, SLOTS.floorPlans] as const;
+
 const COVERED = new Set(["background", "fill", "fill-extrusion", "line", "heatmap", "hillshade", "raster"]);
 
 // Our own layers read GeoJSON or image sources, and the slots are ours too.
