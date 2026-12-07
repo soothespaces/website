@@ -11,7 +11,9 @@
 //   address, website, acronym, ramp and elevator access.
 // - Spaces: the U-M Library's 34 "Find a Study Space" records, then mguide.app's
 //   24 curated spaces. mguide spaces in buildings the Library covers are kept
-//   but unlisted (overrides.json).
+//   but unlisted (overrides.json). Then overrides.json "officialSpaces": spaces
+//   from ITS Campus Computing Sites, University Unions, and LibCal groupings
+//   (raw/spaces/, fetched by fetch-spaces.mjs).
 // - Bookable items: every LibCal room and seat from the three instances'
 //   location pages, with room number and floor parsed from the title.
 // - Building entrances: every exterior door on the U-M Facilities campus map
@@ -97,6 +99,22 @@ const parseFloor = (label) => {
   const match = label.match(/(?:floors?\s*)?(\d+)(?:st|nd|rd|th)?(?:\s*floor)?/i);
   return match ? Number(match[1]) : null;
 };
+
+// HHMM integer or "10am" / "10:30 pm" to "HH:MM".
+const hhmm = (n) => `${String(Math.floor(n / 100)).padStart(2, "0")}:${String(n % 100).padStart(2, "0")}`;
+const clock = (text, fallbackMeridiem) => {
+  const m = text.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i) ?? fail(`Unreadable time "${text}"`);
+  let hour = Number(m[1]) % 12;
+  const meridiem = (m[3] ?? fallbackMeridiem)?.toLowerCase() ?? fail(`No am/pm in "${text}"`);
+  if (meridiem === "pm") hour += 12;
+  return `${String(hour).padStart(2, "0")}:${m[2] ?? "00"}`;
+};
+
+// Google and the other regular-week sources give no end date; their hours
+// count for GOOGLE_HOURS_DAYS from the fetch.
+const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+const GOOGLE_HOURS_DAYS = 120;
+const addDays = (date, days) => new Date(Date.parse(date) + days * 86400000).toISOString().slice(0, 10);
 
 // ---------------------------------------------------------------- buildings
 
@@ -191,6 +209,14 @@ for (const [slug, id] of Object.entries(overrides.officialIds)) {
     fail(`officialIds gives ${id} to ${slug}, but another building has it`);
   }
   b.official_id = id;
+}
+
+for (const fix of overrides.buildingTextFixes) {
+  const b = buildings.find((x) => x.slug === fix.building) ?? fail(`buildingTextFixes: unknown building ${fix.building}`);
+  if (!b[fix.field]?.startsWith(fix.find)) {
+    fail(`buildingTextFixes: ${fix.building} ${fix.field} no longer starts with "${fix.find}"; drop the fix if the source is corrected`);
+  }
+  b[fix.field] = fix.replace + b[fix.field].slice(fix.find.length);
 }
 
 const buildingSlugs = new Set(buildings.map((b) => b.slug));
@@ -293,7 +319,209 @@ const mguideRows = mguideSpaces.map((s) => ({
   is_listed: !unlisted.has(s.slug),
 }));
 
-const spaces = [...librarySpaces, ...mguideRows].map((s) => ({
+// The Library CMS's room records carry a seat count for some Find a Study
+// Space entries (matched by page path), and describe a few bookable rooms
+// that aren't Find a Study Space entries.
+for (const s of librarySpaces) {
+  const room = libraryCms.rooms.find((r) => r.path && new URL(r.path, LIBRARY_ORIGIN).href === s.source_url);
+  if (room && number(room.field_capacity) > 0) s.capacity = number(room.field_capacity);
+}
+
+// ---------------------------------------------------------------- official spaces outside the Library
+
+// overrides.officialSpaces picks study spaces from the snapshots in
+// raw/spaces/ (fetch-spaces.mjs): ITS Campus Computing Sites, University
+// Unions' Spaces & Places page, LibCal groupings (linked through
+// libcalSpaces). Every value comes from one of those;
+// a noise level or feature taken from prose names the quote it rests on, and
+// the build checks the quote is in the source text. Rows use source 'manual'
+// (the schema has no value per provider) with source_url naming the page.
+const itsSites = await readJson("raw/spaces/its-computing-sites.json");
+const unions = await readJson("raw/spaces/uunions.json");
+const officialFetchedOn = (date) => date.slice(0, 10);
+const ITS_NOISE = { Low: "low_noise", Medium: "conversational", High: "loud" };
+const ITS_FEATURES = {
+  "B&W Printing": "printing",
+  "Color Printing": "printing",
+  "Tabloid Printing": "printing",
+  "Poster Printing": "printing",
+  Scanning: "scanners",
+};
+// "Sunday: 10 a.m. – 11:59 p.m." and similar, from ITS's office-hours field.
+const itsClock = (value, end) => {
+  const t = value.replace(/\b([ap])\.m\./g, "$1m").trim();
+  if (end && /^11:59\s*pm$/.test(t)) return "24:00";
+  return clock(t);
+};
+const itsWeek = (site) => {
+  const week = new Map();
+  for (const { days, slots } of site.hours) {
+    const [from, to = from] = days.toLowerCase().split(/\s+-\s+/).map((d) => WEEKDAYS.indexOf(d.trim()));
+    if (from < 0 || to < 0) fail(`Unknown ITS days "${days}" on ${site.url}`);
+    let intervals;
+    if (/^closed$/i.test(slots)) intervals = [];
+    else if (/^open all day$/i.test(slots)) intervals = [{ opens: "00:00", closes: "24:00" }];
+    else {
+      intervals = slots.split(",").map((range) => {
+        const [o, c] = range.split(/\s+[–-]\s+/);
+        if (!c) fail(`Unreadable ITS hours "${slots}" on ${site.url}`);
+        return { opens: itsClock(o, false), closes: itsClock(c, true) };
+      });
+    }
+    for (let d = from; ; d = (d + 1) % 7) {
+      week.set(d, intervals);
+      if (d === to) break;
+    }
+  }
+  return week;
+};
+
+// The text under a heading on a University Unions page, up to the next heading.
+const unionsSection = (page, heading) => {
+  const blocks = unions.pages[page]?.blocks ?? fail(`No University Unions page ${page}`);
+  const at = blocks.findIndex((b) => /^h\d$/.test(b.tag) && b.text === heading);
+  if (at < 0) fail(`No "${heading}" on University Unions ${page}`);
+  const paragraphs = [];
+  for (const b of blocks.slice(at + 1)) {
+    if (/^h\d$/.test(b.tag)) break;
+    paragraphs.push(b.text);
+  }
+  return paragraphs;
+};
+const firstSentence = (text) => text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
+
+const officialHours = [];
+const officialSpaces = overrides.officialSpaces.map((o) => {
+  const row = {
+    slug: o.slug,
+    building_slug: o.building,
+    name: o.name,
+    summary: null,
+    description: null,
+    floor: o.floor ?? null,
+    floor_label: o.floor_label ?? null,
+    noise_level: null,
+    features: [],
+    capacity: null,
+    image_url: null,
+    image_alt: null,
+    source: "manual",
+    source_url: null,
+    waitz_id: null,
+    is_listed: true,
+  };
+  const text = [];
+  if (o.unions) {
+    const [page, heading] = o.unions;
+    const paragraphs = unionsSection(page, heading);
+    text.push(...paragraphs);
+    row.summary = firstSentence(paragraphs[0] ?? "") || null;
+    row.description = paragraphs.join("\n\n") || null;
+    row.source_url = unions.pages[page].url;
+  }
+  if (o.its) {
+    const site = itsSites.sites.find((s) => s.node === o.its) ?? fail(`No ITS site ${o.its} for ${o.slug}`);
+    if (!site.url) fail(`ITS site ${o.its} is print-only`);
+    const fetchedOn = officialFetchedOn(itsSites.fetched_at);
+    // Only sites anyone (or any U-M ID holder) can walk into become spaces.
+    // ITS leaves access blank on a few pages; those count as public only when
+    // the site calls itself public ("SEAS Public Computer Lab").
+    const access =
+      site.access === "Public" || (!site.access && /\bPublic\b/.test(site.title ?? ""))
+        ? "public"
+        : /^All valid Mcard$/i.test(site.access ?? "")
+          ? "mcard"
+          : fail(`${o.slug}: ITS lists access "${site.access}"; only public and MCard sites become spaces`);
+    row.source_url ??= site.url;
+    // U-M room numbers lead with the floor: 3021 is on floor 3. B and G rooms
+    // (basement, ground) are left without one.
+    const room = site.room?.split(" ")[0];
+    row.floor ??= room?.match(/^(\d)\d{2,3}[A-Z]?$/) ? Number(room[0]) : null;
+    row.noise_level = ITS_NOISE[site.noise_level] ?? null;
+    // A note can say the site's printers were retired while the list still names them.
+    const printersRetired = site.notes.some((n) => /printers[^.]*retired/i.test(n));
+    row.features.push(
+      ...site.features
+        .map((f) => ITS_FEATURES[f])
+        .filter((f) => f && !(f === "printing" && printersRetired)),
+    );
+    if (site.computers.some((c) => /^\d+ .*Workstations$/.test(c) && !/^0 /.test(c))) row.features.push("computers");
+    // Location and access notes stay; dated holiday notes ("12/20 - …") don't
+    // age well. "24/7" isn't a date.
+    const notes = site.notes.filter((n) => !/holiday|closure|closed|reopen|\b(?:1[0-2]|0?[1-9])\/(?:[12]\d|3[01]|0?[1-9])\b/i.test(n));
+    const facts = [
+      ...notes,
+      site.room ? `ITS computing site, room ${site.room}.` : null,
+      site.access ? `Access: ${site.access}.` : null,
+      site.computers.length ? `Computers: ${site.computers.join(", ")}.` : null,
+      site.features.length ? `Services: ${site.features.join(", ")}.` : null,
+    ].filter(Boolean);
+    // The summary is what the space page shows, so a restricted site leads
+    // with who can get in.
+    const restriction = site.access && site.access !== "Public" ? `Access: ${site.access}.` : null;
+    const summaryNotes = notes.filter((n) => !/printers/i.test(n)).map((n) => n.replace(/\s*\n\s*/g, " "));
+    if (!o.unions) row.summary = [restriction, ...summaryNotes].filter(Boolean).join(" ") || null;
+    else if (restriction) row.summary = `${restriction} ${row.summary ?? ""}`.trim();
+    row.description = [row.description, facts.join("\n")].filter(Boolean).join("\n\n");
+    for (const [weekday, intervals] of itsWeek(site)) {
+      const base = {
+        space_slug: o.slug,
+        building_slug: null,
+        label: "Regular hours (ITS Campus Computing Sites)",
+        valid_from: fetchedOn,
+        valid_until: addDays(fetchedOn, GOOGLE_HOURS_DAYS),
+        weekday,
+        // "All valid Mcard": only U-M ID holders get in.
+        access,
+        source: "manual",
+        source_url: site.url,
+      };
+      if (!intervals.length) officialHours.push({ ...base, opens: null, closes: null });
+      for (const interval of intervals) officialHours.push({ ...base, ...interval });
+    }
+  }
+  if (o.libcal) row.source_url ??= o.libcal;
+  // Prose-backed values: the quote must be in the source text.
+  for (const { value, quote } of [o.noise, ...(o.features ?? [])].filter(Boolean)) {
+    if (!text.some((t) => t.includes(quote))) fail(`${o.slug}: quote "${quote}" isn't in its source text`);
+    if (NOISE.has(value)) row.noise_level = value;
+    else if (FEATURES.has(value)) row.features.push(value);
+    else fail(`${o.slug}: unknown noise level or feature ${value}`);
+  }
+  if (!row.source_url) fail(`${o.slug}: no source`);
+  row.features = [...new Set(row.features)];
+  return row;
+});
+
+// Building hours University Unions lists on each building's page: the same
+// regular week every page shows, valid for GOOGLE_HOURS_DAYS from the fetch
+// like Google's (no end date is given). They beat Google's for these buildings
+// because they're newer (see winningRows in src/lib/data/opening-hours.ts).
+for (const [page, buildingSlug] of Object.entries(overrides.unionsHoursBuildings)) {
+  const p = unions.pages[page] ?? fail(`No University Unions page ${page}`);
+  if (p.hours.length !== 7) fail(`University Unions ${page} lists ${p.hours.length} days of hours`);
+  const fetchedOn = officialFetchedOn(unions.fetched_at);
+  for (const { day, opens, closes } of p.hours) {
+    const weekday = WEEKDAYS.indexOf(day.toLowerCase());
+    if (weekday < 0) fail(`Unknown weekday ${day} on University Unions ${page}`);
+    const close = clock(closes.replace(/\s+/g, ""));
+    officialHours.push({
+      space_slug: null,
+      building_slug: buildingSlug,
+      label: "Regular hours (University Unions)",
+      valid_from: fetchedOn,
+      valid_until: addDays(fetchedOn, GOOGLE_HOURS_DAYS),
+      weekday,
+      opens: clock(opens.replace(/\s+/g, "")),
+      closes: close,
+      access: "public",
+      source: "manual",
+      source_url: p.url,
+    });
+  }
+}
+
+const spaces = [...librarySpaces, ...mguideRows, ...officialSpaces].map((s) => ({
   ...s,
   short_name: overrides.spaceShortNames[s.slug] ?? null,
 }));
@@ -427,6 +655,25 @@ for (const item of bookableItems) {
   }
 }
 
+// An official space built on LibCal groupings is bookable; its seats are its
+// rooms' capacities (a seat item is one seat), and its floor is theirs when
+// they share one.
+const officialSlugs = new Set(officialSpaces.map((o) => o.slug));
+for (const row of spaces.filter((s) => officialSlugs.has(s.slug))) {
+  const items = bookableItems.filter((item) => item.space_slug === row.slug);
+  if (!items.length) {
+    if (overrides.officialSpaces.find((o) => o.slug === row.slug).libcal) fail(`${row.slug}: no LibCal item links to it`);
+    continue;
+  }
+  // "Collaboration Computers - 2502": LibCal names the seats as computers.
+  const computers = items.some((item) => /Computers/.test(item.grouping ?? ""));
+  row.features = [...new Set([...row.features, "bookable", ...(computers ? ["computers"] : [])])];
+  const seats = items.reduce((n, item) => n + (item.capacity ?? (item.kind === "seat" ? 1 : 0)), 0);
+  if (row.capacity === null && seats > 0) row.capacity = seats;
+  const floors = new Set(items.map((item) => item.floor));
+  if (row.floor === null && floors.size === 1 && [...floors][0] !== null) row.floor = [...floors][0];
+}
+
 // ---------------------------------------------------------------- space locations
 
 // The rooms each space is in: its LibCal items' rooms, or its spaceRooms when it
@@ -459,14 +706,6 @@ const spaceLocations = [
 // weekday: start/end as HHMM integers, or a comment such as "24 hours",
 // "Opens at 10am", "Closes at 6pm" or "Closed". "Opens at" and "Closes at" are
 // the edges of a stretch of 24-hour days, so they run to or from midnight.
-const hhmm = (n) => `${String(Math.floor(n / 100)).padStart(2, "0")}:${String(n % 100).padStart(2, "0")}`;
-const clock = (text, fallbackMeridiem) => {
-  const m = text.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i) ?? fail(`Unreadable time "${text}"`);
-  let hour = Number(m[1]) % 12;
-  const meridiem = (m[3] ?? fallbackMeridiem)?.toLowerCase() ?? fail(`No am/pm in "${text}"`);
-  if (meridiem === "pm") hour += 12;
-  return `${String(hour).padStart(2, "0")}:${m[2] ?? "00"}`;
-};
 
 const libraryDay = (entry) => {
   const comment = (entry.comment ?? "").trim().toLowerCase();
@@ -496,7 +735,20 @@ const libraryDay = (entry) => {
 const cmsHours = new Map(
   [...libraryCms.buildings.hours, ...libraryCms.locations.hours].map((p) => [p.id, p]),
 );
-const cmsBuildingByTitle = new Map(libraryCms.buildings.places.map((b) => [b.title, b]));
+// Hours live on a CMS building or a CMS location. Hatcher's are on the
+// "Hatcher Library" location: its North and South building records only hold
+// 2019 periods, which is why Hatcher had no hours before.
+const cmsBuildingByTitle = new Map(
+  [...libraryCms.locations.places, ...libraryCms.buildings.places].map((b) => [b.title, b]),
+);
+for (const [from, to] of Object.entries(overrides.libraryHoursPlaces)) {
+  if (!library.some((s) => s.building === from)) fail(`libraryHoursPlaces: no Library space in "${from}"`);
+  if (!cmsBuildingByTitle.has(to)) fail(`libraryHoursPlaces: no Library CMS place "${to}"`);
+}
+for (const [slug, to] of Object.entries(overrides.spaceHoursPlaces)) {
+  if (!library.some((s) => s.slug.split("/").filter(Boolean).pop() === slug)) fail(`spaceHoursPlaces: unknown Library space ${slug}`);
+  if (!cmsBuildingByTitle.has(to)) fail(`spaceHoursPlaces: no Library CMS place "${to}"`);
+}
 const PERIOD_LABEL = (type) =>
   type
     .replace(/^paragraph--/, "")
@@ -530,13 +782,22 @@ const libraryHoursRows = (title, subject) => {
 };
 
 const openingHours = [
-  ...library.map((s) =>
-    libraryHoursRows(s.building, { building_slug: null, space_slug: s.slug.split("/").filter(Boolean).pop() }),
-  ),
+  ...library.map((s) => {
+    const slug = s.slug.split("/").filter(Boolean).pop();
+    const place = overrides.spaceHoursPlaces[slug] ?? overrides.libraryHoursPlaces[s.building] ?? s.building;
+    return libraryHoursRows(place, { building_slug: null, space_slug: slug });
+  }),
   ...Object.entries(overrides.libraryHoursBuildings).map(([title, slug]) =>
     libraryHoursRows(title, { building_slug: slug, space_slug: null }),
   ),
 ].flat();
+// Every Library space should have hours covering the snapshot date; one
+// without them means its CMS place only holds old periods, as Hatcher's did.
+for (const s of librarySpaces) {
+  if (!openingHours.some((r) => r.space_slug === s.slug && r.valid_from <= snapshotDate && snapshotDate <= r.valid_until)) {
+    fail(`Library space ${s.slug} has no hours on ${snapshotDate}: map its building in libraryHoursPlaces`);
+  }
+}
 for (const row of openingHours) {
   if (row.building_slug && !buildingSlugs.has(row.building_slug)) fail(`Hours for unknown building ${row.building_slug}`);
   if (row.opens !== null && row.opens === row.closes) fail(`Empty interval ${JSON.stringify(row)}`);
@@ -598,9 +859,6 @@ const linkedEntrances = entrances.filter((e) => e.building_slug).length;
 // Place results list attributes as one-key objects per category
 // ([{ "accessibility": [...] }, ...]); the table keeps one object.
 const byCategory = (list) => Object.assign({}, ...(list ?? []));
-const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
-const GOOGLE_HOURS_DAYS = 120;
-const addDays = (date, days) => new Date(Date.parse(date) + days * 86400000).toISOString().slice(0, 10);
 
 // Google writes a day as "Open 24 hours", "Closed" or comma-separated
 // intervals with an en dash, giving AM/PM on the end time only when both ends
@@ -934,13 +1192,23 @@ const HOURS_COLUMNS = [
 ];
 const hoursValues = (row) => HOURS_COLUMNS.map((c) => sql(row[c])).join(", ");
 
-// opening_hours rows have no natural key, so the Library's rows are replaced
-// wholesale; rows from other sources are left alone.
+// opening_hours rows have no natural key, so the Library's rows, and the
+// 'manual' rows taken from the ITS and University Unions pages (matched by
+// source_url), are replaced wholesale; rows from other sources, and any other
+// manual rows, are left alone.
+const OFFICIAL_HOURS_ORIGINS = ["https://its.umich.edu/", "https://uunions.umich.edu/"];
+for (const row of officialHours) {
+  if (!OFFICIAL_HOURS_ORIGINS.some((origin) => row.source_url.startsWith(origin))) {
+    fail(`Official hours from ${row.source_url} wouldn't be replaced on the next load`);
+  }
+  if (row.opens !== null && row.opens === row.closes) fail(`Empty interval ${JSON.stringify(row)}`);
+}
 const hoursSql = [
   "delete from public.opening_hours where source = 'um_library';",
+  `delete from public.opening_hours where source = 'manual' and (${OFFICIAL_HOURS_ORIGINS.map((o) => `source_url like ${sql(`${o}%`)}`).join(" or ")});`,
   "insert into public.opening_hours (building_slug, space_id, label, valid_from, valid_until, weekday, opens, closes, access, source, source_url)",
   "select v.building_slug, s.id, v.label, v.valid_from::date, v.valid_until::date, v.weekday::smallint, v.opens::time, v.closes::time, v.access, v.source, v.source_url",
-  `from (values\n${openingHours.map((r) => `  (${hoursValues(r)})`).join(",\n")}\n) as v (${HOURS_COLUMNS.join(", ")})`,
+  `from (values\n${[...openingHours, ...officialHours].map((r) => `  (${hoursValues(r)})`).join(",\n")}\n) as v (${HOURS_COLUMNS.join(", ")})`,
   "left join public.spaces s on s.slug = v.space_slug;",
 ].join("\n");
 
@@ -1102,6 +1370,17 @@ const upsert = (table, columns, rows, values, key, { keepEdited = false } = {}) 
       .join(",\n") + ";",
   ].join("\n");
 
+// official_id is unique and checked row by row, so moving an id from one
+// building to another (officialIds gave Angell Hall the record number Tisch
+// Hall had) fails the upsert. Clear every id that's about to change first.
+const buildingIdsSql = [
+  "update public.buildings b set official_id = null",
+  "from (values",
+  buildings.map((b) => `  (${sql(b.slug)}, ${sql(b.official_id)})`).join(",\n"),
+  ") as v (slug, official_id)",
+  "where b.slug = v.slug and b.official_id is distinct from v.official_id::text;",
+].join("\n");
+
 const listedCount = spaces.filter((s) => s.is_listed).length;
 const listedBookable = bookableItems.filter((item) => item.is_listed).length;
 const header = `-- Generated by scripts/seed/build.mjs from scripts/seed/raw/ and scripts/serpapi/raw/ (see
@@ -1110,7 +1389,7 @@ const header = `-- Generated by scripts/seed/build.mjs from scripts/seed/raw/ an
 --
 -- ${buildings.length} buildings (${buildings.filter((b) => b.footprint).length} with footprints), ${spaces.length} spaces (${listedCount} listed),
 -- ${bookableItems.length} LibCal bookable items (${listedBookable} listed, ${bookableItems.filter((item) => item.space_slug).length} linked to a space), ${spaceLocations.length} space locations,
--- ${openingHours.length} Library opening-hours rows,
+-- ${openingHours.length} Library opening-hours rows, ${officialHours.length} from ITS and University Unions pages,
 -- ${entrances.length} building entrances (${linkedEntrances} linked to a building).
 -- ${googleRows.length} Google places (scripts/serpapi/raw/places/), ${googleHours.length} Google opening-hours rows, ${popularTimes.length} popular-times rows.
 -- ${classroomMeetings.length} class meetings in ${classroomRooms} classrooms (${linkedClassroomRooms} linked to a building, ${skippedMeetings} zero-length meetings skipped).
@@ -1122,7 +1401,7 @@ const header = `-- Generated by scripts/seed/build.mjs from scripts/seed/raw/ an
 // Each part starts with a "-- @section name" line so scripts/seed/section.mjs
 // can load one part on its own (the "Load production data" workflow does).
 const sections = [
-  ["buildings", upsert("buildings", BUILDING_COLUMNS, buildings, buildingValues, "slug")],
+  ["buildings", `${buildingIdsSql}\n${upsert("buildings", BUILDING_COLUMNS, buildings, buildingValues, "slug")}`],
   ["spaces", upsert("spaces", SPACE_COLUMNS, spaces, spaceValues, "slug", { keepEdited: true })],
   ["opening_hours", hoursSql],
   [
@@ -1151,7 +1430,7 @@ await writeFile(
 
 console.log(
   `Wrote ${OUT}: ${buildings.length} buildings, ${spaces.length} spaces (${listedCount} listed), ` +
-    `${bookableItems.length} bookable items (${listedBookable} listed), ${openingHours.length} opening-hours rows, ` +
+    `${bookableItems.length} bookable items (${listedBookable} listed), ${openingHours.length} Library + ${officialHours.length} official opening-hours rows, ` +
     `${entrances.length} entrances (${linkedEntrances} linked), ${googleRows.length} Google places ` +
     `(${googleHours.length} hours rows, ${popularTimes.length} popular-times rows), ` +
     `${classroomMeetings.length} class meetings in ${classroomRooms} classrooms (${linkedClassroomRooms} linked), ` +

@@ -89,6 +89,7 @@ export function MapSheet() {
     <section
       ref={sheetRef}
       data-map-sheet=""
+      data-sheet-state={expanded ? "expanded" : "peek"}
       aria-label={home ? "Study spaces" : "Selected place"}
       onKeyDown={onKeyDown}
       {...handlers}

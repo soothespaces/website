@@ -117,7 +117,13 @@ export async function saveSpace(input: {
 export async function deleteSpace(id: string): Promise<{ ok: true } | { ok: false; error: string }> {
   if (!(await isAdmin())) return NOT_ADMIN;
   const supabase = await createClient();
-  const { data, error } = await supabase.from("spaces").delete().eq("id", id).eq("source", "manual").select("id");
+  const { data, error } = await supabase
+    .from("spaces")
+    .delete()
+    .eq("id", id)
+    .eq("source", "manual")
+    .like("slug", "manual-%")
+    .select("id");
   if (error) return { ok: false, error: `Deleting failed: ${error.message}` };
   if (!data.length) return { ok: false, error: "Only spaces added here can be deleted. Hide the others instead." };
   revalidatePath("/admin/spaces");
