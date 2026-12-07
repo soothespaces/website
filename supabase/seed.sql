@@ -3,7 +3,7 @@
 -- hand: change overrides.json or re-fetch, then rebuild.
 --
 -- 466 buildings (446 with footprints), 88 spaces (77 listed),
--- 224 LibCal bookable items (203 listed, 193 linked to a space), 164 space locations,
+-- 224 LibCal bookable items (203 listed, 193 linked to a space), 170 space locations,
 -- 963 Library opening-hours rows, 133 from ITS and University Unions pages,
 -- 2653 building entrances (1281 linked to a building).
 -- 27 Google places (scripts/serpapi/raw/places/), 128 Google opening-hours rows, 522 popular-times rows.
@@ -1227,7 +1227,7 @@ Services: B&W Printing.', null, null, 'conversational'::public.noise_level, '{pr
 ITS computing site, room G440.
 Access: Public.
 Computers: 85 Windows Workstations, 45 Mac Workstations.
-Services: B&W Printing, Color Printing, Tabloid Printing, Poster Printing, Consulting, Scanning, Color Photocopying.', null, null, 'loud'::public.noise_level, '{computers,printing,scanners}'::public.space_feature[], null, null, null, 'manual'::public.space_source, 'https://its.umich.edu/sites/node/3224', null, true),
+Services: B&W Printing, Color Printing, Tabloid Printing, Poster Printing, Consulting, Scanning, Color Photocopying.', 0, 'Ground floor', 'loud'::public.noise_level, '{computers,printing,scanners}'::public.space_feature[], null, null, null, 'manual'::public.space_source, 'https://its.umich.edu/sites/node/3224', null, true),
   ('shapiro-knox-center', 'harold-t-and-vivian-b-shapiro-library', 'Shapiro Knox Center Adaptive Technology Computing Site (SSD students only)', 'Floor 2 · Knox Center (SSD students only)', 'Access: All valid Mcard. MCard required; only open to students registered with SSD.', 'MCard required; only open to students registered with SSD.
 ITS computing site, room 2064.
 Access: All valid Mcard.
@@ -2642,6 +2642,7 @@ delete from public.space_locations where created_by = 'seed';
 insert into public.space_locations (space_id, floor, room_number, created_by)
 select s.id, v.floor, v.room_number, 'seed'
 from (values
+  ('angell-hall-fishbowl', 0::smallint, 'G440'),
   ('asia-library-reading-room', 4::smallint, '421'),
   ('asia-library-reading-room', 4::smallint, '421A'),
   ('bbb-collaboration-pod', 1::smallint, '1695'),
@@ -2649,6 +2650,7 @@ from (values
   ('clark-commons-seating-areas', 3::smallint, '3045'),
   ('clark-library-seating-area', 2::smallint, '260J'),
   ('csrb-hoteling-space', 2::smallint, '2204'),
+  ('dana-building-public-computer-lab', 3::smallint, '3313'),
   ('duderstadt-center-interview-rooms', 2::smallint, '2340'),
   ('duderstadt-center-interview-rooms', 2::smallint, '2344'),
   ('duderstadt-center-interview-rooms', 2::smallint, '2348'),
@@ -2780,10 +2782,13 @@ from (values
   ('lbme-huddle-spaces', 1::smallint, '1300B'),
   ('lbme-huddle-spaces', 1::smallint, '1300C'),
   ('lbme-student-conference-room', 1::smallint, '1210'),
+  ('michigan-union-tap-room', 0::smallint, 'G108'),
   ('music-library-carrels', 4::smallint, '4250'),
   ('music-library-floors-3-and-4', 3::smallint, '3250'),
   ('music-library-floors-3-and-4', 4::smallint, '4250'),
   ('ncrc-student-space', 0::smallint, 'G129'),
+  ('science-learning-center', 1::smallint, '1720'),
+  ('science-learning-center-satellite', 2::smallint, '2165'),
   ('shapiro-basement', 0::smallint, 'B000'),
   ('shapiro-bookable-study-rooms', 2::smallint, '2122'),
   ('shapiro-bookable-study-rooms', 2::smallint, '2124'),
@@ -2805,7 +2810,8 @@ from (values
   ('shapiro-floor-4', 4::smallint, '4000'),
   ('shapiro-reading-room', 3::smallint, '3100'),
   ('student-parent-and-caregiver-study-room', 0::smallint, 'B002'),
-  ('taubman-health-sciences-library-study-space', 4::smallint, '4200')
+  ('taubman-health-sciences-library-study-space', 4::smallint, '4200'),
+  ('weill-hall-computing-site', 3::smallint, '3117')
 ) as v (space_slug, floor, room_number)
 join public.spaces s on s.slug = v.space_slug
 where not exists (select 1 from public.space_locations l where l.space_id = s.id);

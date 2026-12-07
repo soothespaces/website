@@ -1,0 +1,387 @@
+{
+ "image": "pier_1.png",
+ "source": "https://mprint.umich.edu/assets/floorplans/pier/pier_1.png",
+ "width": 1500,
+ "height": 1753,
+ "dilation": 5,
+ "wall": 200,
+ "readBy": "Claude, from read_rooms.py candidates contact sheets checked against a tesseract draft, 2026-12-06",
+ "skipped": "Left out: elevators 1E01, 1E02, 1E03, shafts 1V02 and 1V07, stairs 1S01, 1S02, 1S05, 1S06 and 1S07, and closets 1025, 1042, 1057A, 1058A, 1058B, 1058C, 1202A, 1241T and 1255: at this sheet scale their interiors are almost all ink (X marks, treads, door swings), so their points either fell in no region, claimed a glyph hole, or landed in the neighboring room or lobby. 1016P is a set of narrow slots open on the south; its point fell in the 1051 area, so it is left out. Not rooms: DN/UP arrows. OPEN TO BELOW (by stair 1S09) and ROOF are written as is. Placed by hand: 1V03, 1V04, 1V05, 1V06 inside the shafts their leader lines point to; 1S09, 1C20, 1002W, 1200E, 1020, 1S04, 1058, 1048, 1040, 1C04, 1049 (labels the finder missed); a second 1002W point in the sink aisle of the same restroom (a door swing cuts it off from the printed one); 1231A and 1027B moved off their glyphs into clear floor of the same room. 1C01 is placed in the corridor just south of 1221 instead of at its printed spot (1121,618): 1221 (Piano Lounge) is drawn open to the 1C01 lobby on its east side (columns only, no wall), so both land in one region with the corridors, 1208 and 1200; from the printed spot 1221 would win and name the whole lobby. With this point the merged region is named 1C01 and 1221 is reported as the losing number. Open plan, one region each: 1300 with 1400 (1400 wins), 1051 with 1027, 1070, 1C02, 1058 (1051 wins), 1049 with 1C04 (1C04 wins).",
+ "readings": [
+  {
+   "text": "1F42",
+   "x": 662.5,
+   "y": 124.5
+  },
+  {
+   "text": "1400",
+   "x": 1063.5,
+   "y": 171.0
+  },
+  {
+   "text": "1F41",
+   "x": 1260.5,
+   "y": 167.0
+  },
+  {
+   "text": "1203C",
+   "x": 739.5,
+   "y": 291.0
+  },
+  {
+   "text": "1231A",
+   "x": 862.0,
+   "y": 296.0
+  },
+  {
+   "text": "1203A",
+   "x": 790.5,
+   "y": 347.0
+  },
+  {
+   "text": "1203B",
+   "x": 831.5,
+   "y": 347.0
+  },
+  {
+   "text": "1300A",
+   "x": 980.5,
+   "y": 340.5
+  },
+  {
+   "text": "1300",
+   "x": 1137.0,
+   "y": 353.0
+  },
+  {
+   "text": "1231",
+   "x": 897.5,
+   "y": 388.5
+  },
+  {
+   "text": "1300C",
+   "x": 1051.5,
+   "y": 403.0
+  },
+  {
+   "text": "1300B",
+   "x": 981.5,
+   "y": 429.0
+  },
+  {
+   "text": "1C05",
+   "x": 977.5,
+   "y": 479.0
+  },
+  {
+   "text": "1241J",
+   "x": 1026.0,
+   "y": 445.0
+  },
+  {
+   "text": "1241E",
+   "x": 1093.0,
+   "y": 445.0
+  },
+  {
+   "text": "1203",
+   "x": 705.0,
+   "y": 486.5
+  },
+  {
+   "text": "1221",
+   "x": 905.0,
+   "y": 577.0
+  },
+  {
+   "text": "1F22",
+   "x": 499.0,
+   "y": 620.5
+  },
+  {
+   "text": "1C01",
+   "x": 909.0,
+   "y": 700.0
+  },
+  {
+   "text": "1F21",
+   "x": 395.5,
+   "y": 708.0
+  },
+  {
+   "text": "1F23",
+   "x": 1344.0,
+   "y": 708.0
+  },
+  {
+   "text": "1202",
+   "x": 564.0,
+   "y": 776.0
+  },
+  {
+   "text": "1204",
+   "x": 643.0,
+   "y": 802.0
+  },
+  {
+   "text": "1208",
+   "x": 749.0,
+   "y": 804.0
+  },
+  {
+   "text": "1216",
+   "x": 901.0,
+   "y": 802.0
+  },
+  {
+   "text": "1202B",
+   "x": 575.5,
+   "y": 830.0
+  },
+  {
+   "text": "1204A",
+   "x": 617.0,
+   "y": 843.0
+  },
+  {
+   "text": "1012M",
+   "x": 721.0,
+   "y": 877.0
+  },
+  {
+   "text": "1216B",
+   "x": 836.5,
+   "y": 854.0
+  },
+  {
+   "text": "1216A",
+   "x": 973.5,
+   "y": 848.0
+  },
+  {
+   "text": "1004T",
+   "x": 349.0,
+   "y": 930.0
+  },
+  {
+   "text": "1200",
+   "x": 564.0,
+   "y": 937.5
+  },
+  {
+   "text": "1012",
+   "x": 657.0,
+   "y": 956.0
+  },
+  {
+   "text": "1014",
+   "x": 699.0,
+   "y": 961.0
+  },
+  {
+   "text": "1C02",
+   "x": 489.0,
+   "y": 1043.0
+  },
+  {
+   "text": "1020A",
+   "x": 831.5,
+   "y": 1053.5
+  },
+  {
+   "text": "1020B",
+   "x": 883.5,
+   "y": 1053.5
+  },
+  {
+   "text": "1027H",
+   "x": 537.5,
+   "y": 1089.5
+  },
+  {
+   "text": "1027G",
+   "x": 584.0,
+   "y": 1090.0
+  },
+  {
+   "text": "1027F",
+   "x": 625.0,
+   "y": 1089.5
+  },
+  {
+   "text": "1027E",
+   "x": 661.0,
+   "y": 1089.5
+  },
+  {
+   "text": "1021",
+   "x": 703.0,
+   "y": 1097.0
+  },
+  {
+   "text": "1027I",
+   "x": 469.5,
+   "y": 1131.0
+  },
+  {
+   "text": "1027D",
+   "x": 692.0,
+   "y": 1146.0
+  },
+  {
+   "text": "1027C",
+   "x": 671.5,
+   "y": 1177.0
+  },
+  {
+   "text": "1051",
+   "x": 369.5,
+   "y": 1208.0
+  },
+  {
+   "text": "1027",
+   "x": 525.0,
+   "y": 1223.5
+  },
+  {
+   "text": "1027B",
+   "x": 650.0,
+   "y": 1213.0
+  },
+  {
+   "text": "1070",
+   "x": 180.0,
+   "y": 1275.0
+  },
+  {
+   "text": "1022",
+   "x": 824.0,
+   "y": 1280.0
+  },
+  {
+   "text": "1C03",
+   "x": 726.0,
+   "y": 1291.0
+  },
+  {
+   "text": "1027A",
+   "x": 671.5,
+   "y": 1337.0
+  },
+  {
+   "text": "1057",
+   "x": 318.0,
+   "y": 1446.0
+  },
+  {
+   "text": "1S03",
+   "x": 814.0,
+   "y": 1492.0
+  },
+  {
+   "text": "1038",
+   "x": 860.0,
+   "y": 1492.0
+  },
+  {
+   "text": "1040A",
+   "x": 666.5,
+   "y": 1533.0
+  },
+  {
+   "text": "1052",
+   "x": 442.0,
+   "y": 1605.0
+  },
+  {
+   "text": "1V03",
+   "x": 705.0,
+   "y": 1220.0
+  },
+  {
+   "text": "1V05",
+   "x": 290.0,
+   "y": 1320.0
+  },
+  {
+   "text": "1V06",
+   "x": 290.0,
+   "y": 1125.0
+  },
+  {
+   "text": "1V04",
+   "x": 705.0,
+   "y": 1400.0
+  },
+  {
+   "text": "1S09",
+   "x": 711.0,
+   "y": 170.0
+  },
+  {
+   "text": "1C20",
+   "x": 741.0,
+   "y": 347.0
+  },
+  {
+   "text": "1002W",
+   "x": 250.0,
+   "y": 959.0
+  },
+  {
+   "text": "1002W",
+   "x": 315.0,
+   "y": 910.0
+  },
+  {
+   "text": "1200E",
+   "x": 627.0,
+   "y": 876.0
+  },
+  {
+   "text": "1020",
+   "x": 771.0,
+   "y": 1053.0
+  },
+  {
+   "text": "1S04",
+   "x": 162.0,
+   "y": 1492.0
+  },
+  {
+   "text": "1058",
+   "x": 306.0,
+   "y": 1605.0
+  },
+  {
+   "text": "1048",
+   "x": 539.0,
+   "y": 1605.0
+  },
+  {
+   "text": "1040",
+   "x": 669.0,
+   "y": 1605.0
+  },
+  {
+   "text": "1C04",
+   "x": 541.0,
+   "y": 1512.0
+  },
+  {
+   "text": "1049",
+   "x": 504.0,
+   "y": 1461.0
+  },
+  {
+   "text": "OPEN TO BELOW",
+   "x": 720.0,
+   "y": 225.0
+  },
+  {
+   "text": "ROOF",
+   "x": 930.0,
+   "y": 939.0
+  }
+ ]
+}

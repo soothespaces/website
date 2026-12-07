@@ -50,5 +50,22 @@
  {"sheet": "eq_1", "building": "east-quadrangle", "floor": 1, "footprint": "footprints/east-quad.json", "up": 90},
  {"sheet": "eq_2", "building": "east-quadrangle", "floor": 2, "footprint": "footprints/east-quad.json", "up": 90},
  {"sheet": "eq_3", "building": "east-quadrangle", "floor": 3, "footprint": "footprints/east-quad.json", "up": 90},
- {"sheet": "eq_4", "building": "east-quadrangle", "floor": 4, "footprint": "footprints/east-quad.json", "up": 90}
+ {"sheet": "eq_4", "building": "east-quadrangle", "floor": 4, "footprint": "footprints/east-quad.json", "up": 90},
+ {"sheet": "ggbl_2", "building": "george-g-gg-brown-laboratories", "floor": 2, "footprint": "footprints/gg-brown.json", "readings": "readings/ggbl_2.json"},
+ {"sheet": "fxb_1", "building": "francois-xavier-bagnoud-building", "floor": 1, "footprint": "footprints/fxb.json", "readings": "readings/fxb_1.json"},
+ {"sheet": "srb_2", "building": "climate-and-space-research-building-csrb", "floor": 2, "footprint": "footprints/csrb.json", "readings": "readings/srb_2.json"},
+ {"sheet": "fmcrb_3", "building": "ford-robotics-building", "floor": 3, "footprint": "footprints/ford-robotics.json", "readings": "readings/fmcrb_3.json"},
+ {"sheet": "pier_1", "building": "wilbur-k-pierpont-commons", "floor": 1, "footprint": "footprints/pierpont-commons.json", "readings": "readings/pier_1.json"},
+ {"sheet": "chem_1", "building": "willard-h-dow-chemistry-laboratory", "floor": 1, "footprint": "footprints/chemistry.json", "readings": "readings/chem_1.json"},
+ {"sheet": "usb_2", "building": "undergraduate-science-building", "floor": 2, "footprint": "footprints/usb.json", "readings": "readings/usb_2.json"},
+ {"sheet": "weill_3", "building": "joan-sanford-weill-hall", "floor": 3, "footprint": "footprints/weill-hall.json", "readings": "readings/weill_3.json"},
+ {"sheet": "dana_3", "building": "samuel-trask-dana-building", "floor": 3, "footprint": "footprints/dana.json", "readings": "readings/dana_3.json"},
+ {"sheet": "unio_g", "building": "michigan-union", "floor": 0, "footprint": "footprints/michigan-union.json", "readings": "readings/unio_g.json"},
+ {"sheet": "unio_1", "building": "michigan-union", "floor": 1, "footprint": "footprints/michigan-union.json"},
+ {"sheet": "unio_b", "building": "michigan-union", "floor": -1, "footprint": "footprints/michigan-union.json"},
+ {"sheet": "fxb_b", "building": "francois-xavier-bagnoud-building", "floor": 0, "footprint": "footprints/fxb.json"},
+ {"sheet": "lbme_1", "building": "ann-and-robert-h-lurie-biomedical-engineering-building", "floor": 1, "footprint": "footprints/lurie-biomedical-engineering.json", "up": 90},
+ {"sheet": "pier_ll", "building": "wilbur-k-pierpont-commons", "floor": 0, "footprint": "footprints/pierpont-commons.json"},
+ {"sheet": "ssw_b", "building": "school-of-social-work-building", "floor": 0, "footprint": "footprints/school-of-social-work.json"},
+ {"sheet": "palm_3", "building": "palmer-commons", "floor": 3, "footprint": "footprints/palmer-commons.json"}
 ]

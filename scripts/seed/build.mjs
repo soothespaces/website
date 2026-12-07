@@ -541,8 +541,15 @@ for (const slug of unlisted) {
   if (!mguideSpaces.some((s) => s.slug === slug)) fail(`Unknown unlisted slug ${slug}`);
 }
 const listedSpaceSlugs = new Set(spaces.filter((s) => s.is_listed).map((s) => s.slug));
-for (const slug of [...Object.keys(overrides.spaceFloors), ...Object.keys(overrides.spaceRooms)]) {
+for (const slug of Object.keys(overrides.spaceFloors)) {
   if (!librarySpaces.some((s) => s.slug === slug)) fail(`Unknown Library space ${slug} in overrides`);
+}
+// An official space (ITS, University Unions, LibCal grouping) sets its floor in
+// officialSpaces, but can take its rooms from spaceRooms like a Library space.
+for (const slug of Object.keys(overrides.spaceRooms)) {
+  if (![...librarySpaces, ...officialSpaces].some((s) => s.slug === slug)) {
+    fail(`Unknown Library or official space ${slug} in spaceRooms`);
+  }
 }
 
 // ---------------------------------------------------------------- bookable items
