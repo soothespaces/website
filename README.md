@@ -98,6 +98,38 @@ Google only, `@umich.edu` only ([ADR 0003](docs/decisions/0003-supabase-as-backe
   (`http://localhost:3000/**`, `https://*-tanner-s-projects.vercel.app/**`, and the
   production URL as Site URL).
 
+## CI and smoke tests
+
+The **CI** workflow (`.github/workflows/ci.yml`) runs on every pull request and every
+push to `main`, and cancels a run when a newer push supersedes it. On Node 22 it runs:
+
+```bash
+npm ci
+npm run lint
+npm run typecheck   # next typegen && tsc --noEmit
+npm test            # unit tests (tsx --test)
+npm run build
+npm run smoke       # starts `next start` on the build and checks the key pages
+```
+
+Run the same list locally before you push. CI builds with placeholder
+`NEXT_PUBLIC_SUPABASE_*` values, never the real ones (the build inlines them into the
+browser bundle). Nothing in the build or the smoke test needs Supabase, so they pass
+with or without `.env.local`.
+
+`npm run smoke` (`scripts/smoke/smoke.test.mjs`, plain `node:test` and `fetch`) checks
+that `/`, `/map`, `/login`, `/help`, `/privacy`, `/terms` and `/settings` answer 200 with
+their own title and heading, that `/map` has the map container, and that an unknown
+path is a 404. With no `BASE_URL` it starts `next start` on the last `npm run build`
+itself. Point it at a deployment to check that instead; it only reads pages:
+
+```bash
+BASE_URL=https://soothespaces.vercel.app npm run smoke
+```
+
+A Vercel preview behind Deployment Protection answers 401 to the smoke test; check
+production, or a preview you've made public.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
