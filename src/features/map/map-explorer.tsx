@@ -23,6 +23,7 @@ import { SpacePins } from "./layers/space-pins";
 import { LayersPanel } from "./layers-panel";
 import { MarkerFocusGuard } from "./marker-focus-guard";
 import { WIDE_QUERY } from "./map-layout-config";
+import { recordsOf } from "./building-records";
 import { type MapSelection, useMapState, useSelectedBuilding } from "./map-state";
 import { useMapColors } from "./use-map-colors";
 import type { Entrance, SpaceSpot } from "./use-map-data";
@@ -50,8 +51,8 @@ export function MapExplorer() {
     setEntrance,
     layers,
     setLayers,
-    floorPlans,
-    floor,
+    plan: statePlan,
+    showWing,
     route,
     setRoomsMap,
   } = useMapState();
@@ -73,10 +74,11 @@ export function MapExplorer() {
       ? { top: 40, left: 40, right: 40, bottom: 40 }
       : { top: 72, left: 24, right: 24, bottom: map.getContainer().clientHeight * 0.45 };
 
-    function boundsOfBuilding(recordNumber: string) {
-      // The footprint can be split across tiles, so take every piece.
+    function boundsOfBuilding(records: string[]) {
+      // The footprint can be split across tiles, so take every piece, and
+      // every footprint of a building FO draws as several (Hatcher's wings).
       const pieces = map!.querySourceFeatures(FO_BUILDINGS_SOURCE, {
-        filter: ["==", ["get", "loc_ObjectNum"], recordNumber],
+        filter: ["in", ["get", "loc_ObjectNum"], ["literal", records]],
       });
       let [west, south, east, north] = [Infinity, Infinity, -Infinity, -Infinity];
       for (const piece of pieces) {
@@ -96,9 +98,10 @@ export function MapExplorer() {
     function show(target: MapSelection) {
       if (!map) return;
       if (target.kind === "building") {
-        const bounds = request.bounds ?? (target.recordNumber ? boundsOfBuilding(target.recordNumber) : null);
-        const fit = bounds ? map.cameraForBounds(bounds, { padding, maxZoom: 18 }) : null;
         const ours = target.slug ? buildingsBySlug.get(target.slug) : undefined;
+        const records = [...new Set([...(target.recordNumber ? [target.recordNumber] : []), ...recordsOf(ours)])];
+        const bounds = request.bounds ?? (records.length ? boundsOfBuilding(records) : null);
+        const fit = bounds ? map.cameraForBounds(bounds, { padding, maxZoom: 18 }) : null;
         const center = bounds
           ? [(bounds[0][0] + bounds[1][0]) / 2, (bounds[0][1] + bounds[1][1]) / 2]
           : ours?.lng != null && ours.lat != null
@@ -165,6 +168,8 @@ export function MapExplorer() {
         setEntrance(entrancesById.get(hit.properties.id) ?? null);
       } else if (hit?.layer.id === BUILDINGS_HIT_LAYER && hit.properties.loc_ObjectNum) {
         const recordNumber: string = hit.properties.loc_ObjectNum;
+        // Includes the wings of a building FO splits (Hatcher North is
+        // 1000185, our Hatcher row is 1000181; see building-records.ts).
         const ours = buildings.get(recordNumber);
         select(
           {
@@ -175,6 +180,7 @@ export function MapExplorer() {
           },
           { replace: true },
         );
+        if (ours) showWing(ours.slug, recordNumber);
       } else {
         setEntrance(null);
         clear();
@@ -202,7 +208,7 @@ export function MapExplorer() {
         map.off("mouseleave", layer, grab);
       }
     };
-  }, [map, entrancesById, buildings, select, clear, setEntrance, route.kind, setRoomsMap, roomData.loaded, roomData.rooms.length]);
+  }, [map, entrancesById, buildings, select, showWing, clear, setEntrance, route.kind, setRoomsMap, roomData.loaded, roomData.rooms.length]);
 
   // Escape closes the entrance popup.
   useEffect(() => {
@@ -233,18 +239,29 @@ export function MapExplorer() {
       ? `building:${selectedBuilding.slug}`
       : null;
 
-  const outlined =
-    selectedBuilding?.recordNumber ??
-    (entrance?.building_record_number ? entrance.building_record_number : null);
-  const plan =
-    selectedBuilding?.slug && floor != null
-      ? floorPlans.get(selectedBuilding.slug)?.find((f) => f.floor === floor)
-      : undefined;
+  // Every footprint of the selected building: Hatcher outlines both wings.
+  const selectedRecords = selectedBuilding
+    ? [
+        ...new Set([
+          ...(selectedBuilding.recordNumber ? [selectedBuilding.recordNumber] : []),
+          ...recordsOf(selectedBuilding.slug ? buildingsBySlug.get(selectedBuilding.slug) : null),
+        ]),
+      ]
+    : [];
+  const outlined = selectedRecords.length
+    ? selectedRecords
+    : entrance?.building_record_number
+      ? [entrance.building_record_number]
+      : [];
+  const plan = statePlan && statePlan.building === selectedBuilding?.slug ? statePlan : undefined;
+  // The plate covers the footprint under the plan: one wing's, when the plan
+  // is one wing's level, so the other wing keeps its study color.
+  const plate = plan ? (plan.wing ? (plan.wing.record ?? null) : (selectedBuilding?.recordNumber ?? null)) : null;
 
   return (
     <>
       <CampusDetailLayers theme={theme} visible={layers.campus} />
-      <BuildingLayers selectedRecordNumber={outlined} colors={colors} />
+      <BuildingLayers selectedRecordNumbers={outlined} colors={colors} />
       <StudyBuildingLayers
         spaces={spaces}
         buildingsBySlug={buildingsBySlug}
@@ -255,7 +272,7 @@ export function MapExplorer() {
         plan={plan ?? null}
         colors={colors}
         availability={route.kind === "rooms-map"}
-        recordNumber={plan ? selectedBuilding?.recordNumber ?? null : null}
+        recordNumber={plate}
       />
       {route.kind === "rooms-map" && plan ? <RoomAvailabilityPin geojson={plan.geojson} /> : null}
       {plan ? <FloorLegend plan={plan} /> : null}

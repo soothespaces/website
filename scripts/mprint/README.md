@@ -47,7 +47,12 @@ corners, whether the fit is usable, and its GeoJSON path. A floor can be
 drawn on more than one sheet: MPrint draws Hatcher's north (`glibn_*`) and
 south (`glibs_*`) wings separately, each numbering its floors from 1. Each
 sheet keeps its own fit and index record, and the floor's one GeoJSON holds
-every sheet of that floor that fitted; the map shows one plan per floor. Each GeoJSON has `layer: "room"`
+every sheet of that floor that fitted. Sheets fitted to different footprints are
+wings: the map treats each wing's floor as its own level ("North 2", "South 2";
+the wings' levels don't line up), keeps the features nearest that wing's
+footprint, and ties the footprint's `loc_ObjectNum` to the building (see
+`src/features/map/floor-wings.ts`). A record may carry an optional `wing` label;
+without one it comes from the FO names. Each GeoJSON has `layer: "room"`
 polygons (with `roomNumber` when the floor has a labels file) and one
 `layer: "structure"` MultiPolygon of the drawing's ink. In MapLibre, add it as
 a GeoJSON source and draw rooms as a fill and structure as a dark fill above

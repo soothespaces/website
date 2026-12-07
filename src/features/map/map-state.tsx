@@ -26,6 +26,9 @@ import {
   type GroupSize,
 } from "./group-size";
 import type { LayerToggles } from "./layers-panel";
+import { withWingRecords } from "./building-records";
+import { defaultLevel, needsWing, pickLevel, type LevelRequest } from "./floor-wings";
+import { useLevelRooms } from "./plan-levels";
 import { type FloorPlan, useFloorIndex } from "./use-floor-index";
 import { type Entrance, type MapData, useMapData } from "./use-map-data";
 import { PanelQuerySync, usePanelStack } from "./use-panel-stack";
@@ -51,8 +54,8 @@ export type CameraRequest = {
   bounds?: [[number, number], [number, number]];
 };
 
-function planBounds(plans: FloorPlan[] | undefined, floor: number): CameraRequest["bounds"] {
-  const plan = plans?.find((item) => item.floor === floor) ?? plans?.[0];
+function planBounds(plans: FloorPlan[] | undefined, floor: number, wing?: string | null): CameraRequest["bounds"] {
+  const plan = (plans ? pickLevel(plans, { floor, wing }) : null) ?? plans?.[0];
   const corners = plan?.corners;
   if (!corners?.length) return undefined;
   let west = Infinity;
@@ -74,6 +77,10 @@ function planBounds(plans: FloorPlan[] | undefined, floor: number): CameraReques
     [east, north],
   ];
 }
+
+// The floor someone picked for a building: a floor number, null for Off, and
+// what picks the wing where the floor has several.
+type FloorChoice = { building: string; floor: number | null; wing?: string | null; rooms?: string[] };
 
 type MapState = {
   data: MapData;
@@ -100,14 +107,24 @@ type MapState = {
   layers: LayerToggles;
   setLayers: (layers: LayerToggles) => void;
   floorPlans: Map<string, FloorPlan[]>;
-  // The floor shown for the selected building, or null for none.
+  // The plan drawn for the selected building, or null for none.
+  plan: FloorPlan | null;
+  // Its level ("2", or "N2" for one wing's floor; see floor-wings.ts) and
+  // floor number, or null for none.
+  level: string | null;
   floor: number | null;
-  setFloor: (floor: number | null) => void;
+  // Pick a plan by level id, or null for Off.
+  setLevel: (level: string | null) => void;
+  // A click on a wing's footprint (FO record) shows that wing's plans.
+  showWing: (slug: string, record: string) => void;
+  // Show a floor, or null for Off. Where the floor has several wings, `hint`
+  // picks one: a wing code, or room numbers that should be on it.
+  setFloor: (floor: number | null, hint?: { wing?: string | null; rooms?: readonly string[] }) => void;
   // The floor the rooms map last showed for this building. Null until it has
   // been open, so the first visit can pick the floor with the most free rooms.
   rememberedFloor: number | null;
   // Change the open rooms map without pushing, so Back still returns to Rooms.
-  setRoomsMap: (patch: { floor?: number; roomId?: string | null }) => void;
+  setRoomsMap: (patch: { floor?: number; wing?: string | null; roomId?: string | null }) => void;
   // "How many people?" null means not chosen. Ranking scores a group size
   // only when one is set. Mirrored to ?people= (just-me, 2-3, 4+).
   groupSize: GroupSize | null;
@@ -205,10 +222,11 @@ function mapSelectionFor(stack: PanelRoute[], data: MapData): MapSelection | nul
     const route = stack[index];
     if (route.kind === "space") return { kind: "space", slug: route.id };
     if (route.kind === "building") {
-      const known = route.slug ? data.buildingsBySlug.get(route.slug) : undefined;
+      const slug = buildingRouteSlug(route, data);
+      const known = slug ? data.buildingsBySlug.get(slug) : undefined;
       return {
         kind: "building",
-        slug: route.slug,
+        slug,
         recordNumber: route.recordNumber ?? known?.recordNumber ?? null,
         name: route.name || known?.name || "Building",
       };
@@ -232,10 +250,20 @@ function mapSelectionFor(stack: PanelRoute[], data: MapData): MapSelection | nul
   return null;
 }
 
+// A building route from a footprint click carries FO's record number. One
+// clicked before the floor index loaded, or an older link to Hatcher's north
+// wing, has no slug; the wing's record still names our building.
+export function buildingRouteSlug(
+  route: { slug: string | null; recordNumber?: string | null },
+  data: Pick<MapData, "buildings">,
+): string | null {
+  return route.slug ?? (route.recordNumber ? (data.buildings.get(route.recordNumber)?.slug ?? null) : null);
+}
+
 function buildingSlugFor(stack: PanelRoute[], data: MapData): string | null {
   for (let index = stack.length - 1; index >= 0; index--) {
     const route = stack[index];
-    if (route.kind === "building") return route.slug;
+    if (route.kind === "building") return buildingRouteSlug(route, data);
     if (
       route.kind === "hours" ||
       route.kind === "spaces" ||
@@ -272,9 +300,13 @@ function canFly(selection: MapSelection, data: MapData) {
 // floors. The map, the dock and the phone screens all read it, so none of
 // them owns another.
 export function MapStateProvider({ children }: { children: ReactNode }) {
-  const data = useMapData();
-  const search = useSpaceSearch(data.spaces);
+  const mapData = useMapData();
+  const search = useSpaceSearch(mapData.spaces);
   const floorPlans = useFloorIndex();
+  // Hatcher's north wing is its own FO footprint; the floor index ties it
+  // to our building (building-records.ts).
+  const data = useMemo(() => withWingRecords(mapData, floorPlans), [mapData, floorPlans]);
+  const floorPlansRef = useRef(floorPlans);
   const panel = usePanelStack();
   const panelRef = useRef(panel);
   const [camera, setCamera] = useState<CameraRequest | null>(null);
@@ -285,7 +317,7 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
     curbRamps: true,
     spaces: true,
   });
-  const [floorChoice, setFloorChoice] = useState<{ building: string; floor: number | null } | null>(null);
+  const [floorChoice, setFloorChoice] = useState<FloorChoice | null>(null);
   const [userMoved, setUserMoved] = useState(false);
   const [filters, setFilters] = useState<SpaceFilters>(EMPTY_SPACE_FILTERS);
   // The URL is the stored value, so a reload keeps the choice.
@@ -299,23 +331,46 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
     if (userMoved || route.kind === "home") return null;
     const place = mapSelectionFor(stackForRoute(route), data);
     if (!place || !canFly(place, data)) return null;
-    const bounds = route.kind === "rooms-map" ? planBounds(floorPlans.get(route.slug), route.floor) : undefined;
+    const bounds =
+      route.kind === "rooms-map" ? planBounds(floorPlans.get(route.slug), route.floor, route.wing) : undefined;
     return bounds ? { key: 1, selection: place, bounds } : { key: 1, selection: place };
   }, [userMoved, route, data, floorPlans]);
 
   useEffect(() => {
     panelRef.current = panel;
   }, [panel]);
+  useEffect(() => {
+    floorPlansRef.current = floorPlans;
+  }, [floorPlans]);
 
+  // The plan on screen, for rememberFloor to keep its wing.
+  const planRef = useRef<FloorPlan | null>(null);
   const rememberFloor = useCallback((leaving: PanelRoute) => {
-    if (leaving.kind === "rooms-map") setFloorChoice({ building: leaving.slug, floor: leaving.floor });
+    if (leaving.kind !== "rooms-map") return;
+    const shown = planRef.current;
+    const wing =
+      leaving.wing ??
+      (shown && shown.building === leaving.slug && shown.floor === leaving.floor ? shown.wing?.code : null) ??
+      null;
+    setFloorChoice({ building: leaving.slug, floor: leaving.floor, wing });
+  }, []);
+
+  // A click on one wing's footprint (Hatcher North) shows that wing's
+  // lowest level, unless one of its levels is already up.
+  const showWing = useCallback((slug: string, record: string) => {
+    const first = floorPlansRef.current.get(slug)?.find((plan) => plan.wing?.record === record);
+    if (!first?.wing) return;
+    const shown = planRef.current;
+    if (shown && shown.building === slug && shown.wing?.code === first.wing.code) return;
+    setFloorChoice({ building: slug, floor: first.floor, wing: first.wing.code });
   }, []);
 
   const follow = useCallback(
     (next: PanelRoute) => {
       const place = placeOf(next) ?? (next.kind === "rooms-map" ? mapSelectionFor([next], data) : null);
       if (!place) return;
-      const bounds = next.kind === "rooms-map" ? planBounds(floorPlans.get(next.slug), next.floor) : undefined;
+      const bounds =
+        next.kind === "rooms-map" ? planBounds(floorPlans.get(next.slug), next.floor, next.wing) : undefined;
       setUserMoved(true);
       setCamera((current) => ({
         key: (current?.key ?? 0) + 1,
@@ -373,30 +428,77 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
 
   const buildingSlug = buildingSlugFor(stack, data);
   const floors = buildingSlug ? floorPlans.get(buildingSlug) : undefined;
-  const chosenFloor =
-    route.kind === "rooms-map"
-      ? route.floor
-      : floorChoice && floorChoice.building === buildingSlug
-        ? floorChoice.floor
-        : (floors?.[0]?.floor ?? null);
-  const setFloor = useCallback(
-    (next: number | null) => buildingSlug && setFloorChoice({ building: buildingSlug, floor: next }),
+  const clickedRecord = selection?.kind === "building" ? selection.recordNumber : null;
+  const roomsMapRoom = route.kind === "rooms-map" ? (route.roomId ?? null) : null;
+  // What asks for a plan: the rooms map's floor (and wing), a floor someone
+  // picked, or nothing, which shows the building's default level.
+  const request = useMemo<LevelRequest | null>(() => {
+    if (route.kind === "rooms-map") {
+      return { floor: route.floor, wing: route.wing ?? null, rooms: roomsMapRoom ? [roomsMapRoom] : null };
+    }
+    if (floorChoice && floorChoice.building === buildingSlug) return { ...floorChoice, record: clickedRecord };
+    return null;
+  }, [route, roomsMapRoom, floorChoice, buildingSlug, clickedRecord]);
+  const levelRooms = useLevelRooms(floors, request);
+  let plan: FloorPlan | null = null;
+  if (floors?.length) {
+    if (!request) plan = defaultLevel(floors, clickedRecord);
+    else if (request.floor != null) {
+      const ambiguous = needsWing(floors, request);
+      // With two wings on the floor, wait for the rooms that pick one rather
+      // than draw the other wing first. A rooms map with neither a wing nor
+      // a room waits for its drawer to pick the wing from the bookable rooms.
+      const waiting =
+        ambiguous && (request.rooms?.length ? levelRooms == null : route.kind === "rooms-map");
+      plan = waiting ? null : pickLevel(floors, request, levelRooms);
+    }
+  }
+  useEffect(() => {
+    planRef.current = plan;
+  }, [plan]);
+  const setFloor = useCallback<MapState["setFloor"]>(
+    (next, hint) => {
+      if (!buildingSlug) return;
+      setFloorChoice({
+        building: buildingSlug,
+        floor: next,
+        wing: hint?.wing ?? null,
+        ...(hint?.rooms?.length ? { rooms: [...hint.rooms] } : {}),
+      });
+    },
     [buildingSlug],
   );
-  const setRoomsMap = useCallback((patch: { floor?: number; roomId?: string | null }) => {
+  const setLevel = useCallback(
+    (next: string | null) => {
+      if (!buildingSlug) return;
+      const chosen = next == null ? null : floorPlansRef.current.get(buildingSlug)?.find((item) => item.level === next);
+      if (next != null && !chosen) return;
+      setFloorChoice({ building: buildingSlug, floor: chosen?.floor ?? null, wing: chosen?.wing?.code ?? null });
+    },
+    [buildingSlug],
+  );
+  const setRoomsMap = useCallback<MapState["setRoomsMap"]>((patch) => {
     const current = panelRef.current.route;
     if (current.kind !== "rooms-map") return;
     const floor = patch.floor ?? current.floor;
     const floorChanged = patch.floor != null && patch.floor !== current.floor;
+    const wing = patch.wing !== undefined ? patch.wing || undefined : floorChanged ? undefined : current.wing;
+    // Naming the wing of a floor the route left open keeps the room; moving
+    // to another wing or floor drops it.
+    const wingChanged = current.wing != null && wing !== current.wing;
     const roomId =
-      patch.roomId === null || (floorChanged && patch.roomId === undefined)
+      patch.roomId === null || ((floorChanged || wingChanged) && patch.roomId === undefined)
         ? undefined
         : patch.roomId === undefined
           ? current.roomId
           : patch.roomId || undefined;
-    const next: PanelRoute = roomId
-      ? { kind: "rooms-map", slug: current.slug, floor, roomId }
-      : { kind: "rooms-map", slug: current.slug, floor };
+    const next: PanelRoute = {
+      kind: "rooms-map",
+      slug: current.slug,
+      floor,
+      ...(wing ? { wing } : {}),
+      ...(roomId ? { roomId } : {}),
+    };
     if (!panelRef.current.replace(next)) return;
     setEntrance(null);
   }, []);
@@ -451,8 +553,12 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
       layers,
       setLayers,
       floorPlans,
-      floor: floors?.some((plan) => plan.floor === chosenFloor) ? chosenFloor : null,
+      plan,
+      level: plan?.level ?? null,
+      floor: plan?.floor ?? null,
+      setLevel,
       setFloor,
+      showWing,
       rememberedFloor,
       setRoomsMap,
       groupSize,
@@ -479,9 +585,10 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
       entrance,
       layers,
       floorPlans,
-      floors,
-      chosenFloor,
+      plan,
+      setLevel,
       setFloor,
+      showWing,
       rememberedFloor,
       setRoomsMap,
       groupSize,

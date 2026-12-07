@@ -70,7 +70,7 @@ export function FloorPrintersLayer({ plan, rooms }: { plan: FloorPlan; rooms: re
   const ready = usePrinterImage();
   const { printers } = usePrinters(plan.building);
   const points = useMemo(() => printerPoints(printers, plan, rooms), [printers, plan, rooms]);
-  const floorKey = `${plan.building}:${plan.floor}`;
+  const floorKey = `${plan.building}:${plan.level}`;
   const [selection, setSelection] = useState<{ key: string; id: number | null }>({ key: "", id: null });
   const selectedId = selection.key === floorKey ? selection.id : null;
   const selected = points.find((point) => point.printer.id === selectedId) ?? null;

@@ -2,8 +2,9 @@
 
 import { ErrorNote } from "@/components/ui/error-note";
 import { CheckInHereButton } from "@/features/check-in/check-in-here";
+import { recordsOf } from "@/features/map/building-records";
 import { FloorSwitcher } from "@/features/map/panel/floor-switcher";
-import { useMapState } from "@/features/map/map-state";
+import { buildingRouteSlug, useMapState } from "@/features/map/map-state";
 import type { PanelScreenProps } from "@/features/side-view/builtin-screens";
 import { buildingSubtitle } from "./copy";
 import { BuildingFacts, buildingEntrances } from "./facts";
@@ -19,8 +20,10 @@ import { useBuildingProfile } from "./queries";
 // rooms each live in their own file; this screen is the order they stack in,
 // plus the entrance notes and the floor control the map already followed.
 export function BuildingPanelScreen({ route }: PanelScreenProps) {
-  const { data, floorPlans, floor, setFloor, back, clear, canGoBack, push } = useMapState();
-  const slug = route.kind === "building" ? route.slug : null;
+  const { data, floorPlans, level, setLevel, back, clear, canGoBack, push } = useMapState();
+  // A click on Hatcher's north wing names FO's record (1000185); the floor
+  // index ties it to our building even when the route has no slug yet.
+  const slug = route.kind === "building" ? buildingRouteSlug(route, data) : null;
   const profile = useBuildingProfile(slug);
   const failed = useBuildingLoadFailed(slug);
 
@@ -28,10 +31,12 @@ export function BuildingPanelScreen({ route }: PanelScreenProps) {
 
   const known = slug ? data.buildingsBySlug.get(slug) : undefined;
   const recordNumber = route.recordNumber ?? known?.recordNumber ?? null;
-  const name = profile.data?.shortName || profile.data?.name || route.name || known?.name || "";
+  const name = profile.data?.shortName || profile.data?.name || known?.name || route.name || "";
   const subtitle = buildingSubtitle(profile.data?.acronym, profile.data?.address);
   const plans = slug ? floorPlans.get(slug) : undefined;
-  const entrances = buildingEntrances(data.entrances, slug, recordNumber);
+  // Every footprint's doors: Hatcher's north wing has its own FO record.
+  const records = [...new Set([...(recordNumber ? [recordNumber] : []), ...recordsOf(known)])];
+  const entrances = buildingEntrances(data.entrances, slug, records);
 
   return (
     <div
@@ -68,7 +73,7 @@ export function BuildingPanelScreen({ route }: PanelScreenProps) {
         rampAccess={profile.data?.rampAccess ?? null}
         elevatorAccess={profile.data?.elevatorAccess ?? null}
       />
-      {plans?.length ? <FloorSwitcher floors={plans} floor={floor} onChange={setFloor} /> : null}
+      {plans?.length ? <FloorSwitcher floors={plans} level={level} onChange={setLevel} /> : null}
     </div>
   );
 }

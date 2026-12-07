@@ -17,6 +17,8 @@ import { FO_BUILDINGS_SOURCE } from "./campus-detail";
 // plans show from here on.
 export const FLOOR_PLAN_MIN_ZOOM = 17;
 
+const EMPTY_PLAN: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
+
 // Room numbers only fit once rooms are a few pixels across.
 const LABEL_MIN_ZOOM = 18;
 
@@ -78,10 +80,13 @@ export function FloorPlanLayers({
   const coloring = useFloorColoring(plan);
   if (!plan) return null;
   const id = `floor-plan`;
+  // One wing's level shares its floor's GeoJSON with the other wing, so it
+  // waits for its own features instead of drawing the whole file.
+  const data = coloring.planData ?? (plan.wing ? EMPTY_PLAN : plan.geojson);
   return (
     <>
       {/* Keyed by URL so switching floors swaps the data in place. */}
-      <Source key={plan.geojson} id={id} type="geojson" data={coloring.planData ?? plan.geojson}>
+      <Source key={plan.geojson} id={id} type="geojson" data={data}>
       <Layer
         id={`${id}-structure`}
         type="fill"

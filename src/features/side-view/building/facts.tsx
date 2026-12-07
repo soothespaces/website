@@ -72,14 +72,16 @@ function Fact({ title, summary, body }: { title: string; summary: string; body: 
 export function buildingEntrances(
   entrances: Entrance[],
   slug: string | null,
-  recordNumber: string | null,
+  // FO record numbers of the building's footprints (Hatcher has one per wing).
+  recordNumbers: string | null | readonly string[],
 ): Entrance[] {
+  const records = new Set(recordNumbers == null ? [] : typeof recordNumbers === "string" ? [recordNumbers] : recordNumbers);
   const seen = new Set<string>();
   const mine: Entrance[] = [];
   for (const entrance of entrances) {
     const match =
       (slug != null && entrance.building_slug === slug) ||
-      (recordNumber != null && entrance.building_record_number === recordNumber);
+      (entrance.building_record_number != null && records.has(entrance.building_record_number));
     if (!match || seen.has(entrance.id)) continue;
     seen.add(entrance.id);
     mine.push(entrance);
