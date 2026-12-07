@@ -1,0 +1,46 @@
+{
+ "image": "lbme_3.png",
+ "sha256": "325682345082e51f40e76b2ba47b5194f5c9a274f704af74bccbeadb8badf59b",
+ "width": 2974,
+ "height": 1924,
+ "wall": 200,
+ "close": 0,
+ "upHint": 90,
+ "footprint": "footprints/lurie-biomedical-engineering.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.042381,
+ "cmPerPixel": 4.238,
+ "imageUpDegreesFromNorth": 93.932,
+ "fit": {
+  "medianMeters": 1.223,
+  "p90Meters": 3.791,
+  "fractionWithin1m": 0.434,
+  "fractionWithin0_5m": 0.265,
+  "iou": 0.834,
+  "planCoveredByFootprint": 0.948,
+  "footprintCoveredByPlan": 0.873,
+  "medianMetersEastHalf": 1.484,
+  "medianMetersWestHalf": 1.128
+ },
+ "usable": false,
+ "corners": [
+  [
+   -83.7129942,
+   42.2894528
+  ],
+  [
+   -83.7130992,
+   42.2883232
+  ],
+  [
+   -83.714087,
+   42.2883734
+  ],
+  [
+   -83.7139821,
+   42.289503
+  ]
+ ],
+ "aligned": "auto"
+}

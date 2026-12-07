@@ -1,0 +1,46 @@
+{
+ "image": "ggbl_1.png",
+ "sha256": "6c6dd32f402f83b36c1502f1fc7d152470731c1d7050897d92229f523365ed75",
+ "width": 6299,
+ "height": 4200,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/gg-brown.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.045781,
+ "cmPerPixel": 4.578,
+ "imageUpDegreesFromNorth": -0.765,
+ "fit": {
+  "medianMeters": 4.241,
+  "p90Meters": 12.746,
+  "fractionWithin1m": 0.057,
+  "fractionWithin0_5m": 0.026,
+  "iou": 0.687,
+  "planCoveredByFootprint": 0.824,
+  "footprintCoveredByPlan": 0.806,
+  "medianMetersEastHalf": 4.1,
+  "medianMetersWestHalf": 4.432
+ },
+ "usable": false,
+ "corners": [
+  [
+   -83.7157526,
+   42.2939307
+  ],
+  [
+   -83.7122509,
+   42.2939653
+  ],
+  [
+   -83.7122197,
+   42.2922382
+  ],
+  [
+   -83.7157214,
+   42.2922036
+  ]
+ ],
+ "aligned": "auto"
+}

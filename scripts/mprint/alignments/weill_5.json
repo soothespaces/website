@@ -1,0 +1,46 @@
+{
+ "image": "weill_5.png",
+ "sha256": "8ae9955211f175c7ea0e7bec4df42e7f6fe5490730f38a189ff7a4d1b4c317a0",
+ "width": 1700,
+ "height": 2200,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/weill-hall.json",
+ "spurDropped": true,
+ "transform": "similarity",
+ "metersPerPixel": 0.039062,
+ "cmPerPixel": 3.906,
+ "imageUpDegreesFromNorth": -1.608,
+ "fit": {
+  "medianMeters": 0.37,
+  "p90Meters": 1.437,
+  "fractionWithin1m": 0.867,
+  "fractionWithin0_5m": 0.637,
+  "iou": 0.906,
+  "planCoveredByFootprint": 0.97,
+  "footprintCoveredByPlan": 0.932,
+  "medianMetersEastHalf": 0.41,
+  "medianMetersWestHalf": 0.332
+ },
+ "usable": true,
+ "corners": [
+  [
+   -83.7406702,
+   42.272745
+  ],
+  [
+   -83.7398644,
+   42.2727618
+  ],
+  [
+   -83.7398351,
+   42.2719901
+  ],
+  [
+   -83.740641,
+   42.2719734
+  ]
+ ],
+ "aligned": "auto"
+}

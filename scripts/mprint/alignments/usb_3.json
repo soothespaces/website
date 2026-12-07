@@ -1,0 +1,46 @@
+{
+ "image": "usb_3.png",
+ "sha256": "f364ad01b46f8f585078b85a9ff85abd58e876916f340a0e65c1a9c5413b8d25",
+ "width": 2974,
+ "height": 1924,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/usb.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.043502,
+ "cmPerPixel": 4.35,
+ "imageUpDegreesFromNorth": -1.548,
+ "fit": {
+  "medianMeters": 0.032,
+  "p90Meters": 0.137,
+  "fractionWithin1m": 1.0,
+  "fractionWithin0_5m": 1.0,
+  "iou": 0.994,
+  "planCoveredByFootprint": 0.999,
+  "footprintCoveredByPlan": 0.995,
+  "medianMetersEastHalf": 0.023,
+  "medianMetersWestHalf": 0.054
+ },
+ "usable": true,
+ "corners": [
+  [
+   -83.7356597,
+   42.2801863
+  ],
+  [
+   -83.7340894,
+   42.2802177
+  ],
+  [
+   -83.734062,
+   42.2794661
+  ],
+  [
+   -83.7356322,
+   42.2794347
+  ]
+ ],
+ "aligned": "auto"
+}

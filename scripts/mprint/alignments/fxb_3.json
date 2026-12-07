@@ -1,0 +1,46 @@
+{
+ "image": "fxb_3.png",
+ "sha256": "f92d6f25bd219fe5b9ebda14f3a3b32432a1a406b29f3de445c05d9e73eeb66b",
+ "width": 2974,
+ "height": 1924,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/fxb.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.043358,
+ "cmPerPixel": 4.336,
+ "imageUpDegreesFromNorth": -0.203,
+ "fit": {
+  "medianMeters": 0.069,
+  "p90Meters": 0.137,
+  "fractionWithin1m": 1.0,
+  "fractionWithin0_5m": 1.0,
+  "iou": 0.993,
+  "planCoveredByFootprint": 0.998,
+  "footprintCoveredByPlan": 0.995,
+  "medianMetersEastHalf": 0.04,
+  "medianMetersWestHalf": 0.09
+ },
+ "usable": true,
+ "corners": [
+  [
+   -83.7127342,
+   42.2938104
+  ],
+  [
+   -83.7111682,
+   42.2938145
+  ],
+  [
+   -83.7111646,
+   42.2930652
+  ],
+  [
+   -83.7127306,
+   42.2930611
+  ]
+ ],
+ "aligned": "auto"
+}

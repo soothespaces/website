@@ -1,0 +1,46 @@
+{
+ "image": "dana_g.png",
+ "sha256": "257c277f4a15d9e4ca02996b277622551d2a48c22b345480cf23b353aba9bb20",
+ "width": 1152,
+ "height": 924,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/dana.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.050339,
+ "cmPerPixel": 5.034,
+ "imageUpDegreesFromNorth": -0.237,
+ "fit": {
+  "medianMeters": 0.355,
+  "p90Meters": 1.356,
+  "fractionWithin1m": 0.884,
+  "fractionWithin0_5m": 0.64,
+  "iou": 0.96,
+  "planCoveredByFootprint": 0.984,
+  "footprintCoveredByPlan": 0.974,
+  "medianMetersEastHalf": 0.439,
+  "medianMetersWestHalf": 0.225
+ },
+ "usable": true,
+ "corners": [
+  [
+   -83.7369666,
+   42.2775224
+  ],
+  [
+   -83.7362626,
+   42.2775245
+  ],
+  [
+   -83.7362602,
+   42.2771067
+  ],
+  [
+   -83.7369643,
+   42.2771045
+  ]
+ ],
+ "aligned": "auto"
+}

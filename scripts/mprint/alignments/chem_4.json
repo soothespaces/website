@@ -1,0 +1,46 @@
+{
+ "image": "chem_4.png",
+ "sha256": "32fb715e6292f05b40ca3be181aa8decaf276fdfaead86f46a828b305de4de57",
+ "width": 2970,
+ "height": 1626,
+ "wall": 200,
+ "close": 0,
+ "upHint": 0.0,
+ "footprint": "footprints/chemistry.json",
+ "spurDropped": false,
+ "transform": "similarity",
+ "metersPerPixel": 0.051282,
+ "cmPerPixel": 5.128,
+ "imageUpDegreesFromNorth": -0.929,
+ "fit": {
+  "medianMeters": 0.336,
+  "p90Meters": 6.978,
+  "fractionWithin1m": 0.718,
+  "fractionWithin0_5m": 0.632,
+  "iou": 0.921,
+  "planCoveredByFootprint": 0.995,
+  "footprintCoveredByPlan": 0.925,
+  "medianMetersEastHalf": 0.424,
+  "medianMetersWestHalf": 0.303
+ },
+ "usable": true,
+ "corners": [
+  [
+   -83.7379824,
+   42.2783992
+  ],
+  [
+   -83.7361334,
+   42.2784214
+  ],
+  [
+   -83.736117,
+   42.2776724
+  ],
+  [
+   -83.737966,
+   42.2776502
+  ]
+ ],
+ "aligned": "auto"
+}
