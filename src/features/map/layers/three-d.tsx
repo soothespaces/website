@@ -2,7 +2,7 @@
 
 import type { ExpressionSpecification, FilterSpecification } from "maplibre-gl";
 import { useEffect, useMemo, useState } from "react";
-import { Layer, Source, useMap } from "react-map-gl/maplibre";
+import { Layer, Source } from "react-map-gl/maplibre";
 import { SLOTS } from "../slots";
 import {
   DEFAULT_FLOORS,
@@ -57,6 +57,46 @@ function useOutlines(building: string | null) {
   return useMemo(() => (all && building ? all.filter((f) => f.properties.building === building) : []), [all, building]);
 }
 
+const footprints = new Map<string, Promise<GeoJSON.Geometry[]>>();
+
+function loadFootprint(path: string) {
+  let pending = footprints.get(path);
+  if (!pending) {
+    pending = fetch(path)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((json: { geometry?: GeoJSON.Geometry } | null) => (json?.geometry ? [json.geometry] : []))
+      .catch(() => {
+        footprints.delete(path);
+        return [];
+      });
+    footprints.set(path, pending);
+  }
+  return pending;
+}
+
+const NO_GEOMETRY: GeoJSON.Geometry[] = [];
+
+function useFittedFootprint(plan: FloorPlan) {
+  // A wing's footprint is already loaded; otherwise the index record names it.
+  const wing = plan.wing?.geometry ?? null;
+  const path = wing ? null : ((plan as { footprint?: string }).footprint ?? null);
+  const [loaded, setLoaded] = useState<{ path: string; geometry: GeoJSON.Geometry[] } | null>(null);
+  useEffect(() => {
+    if (!path) return;
+    let cancelled = false;
+    void loadFootprint(path).then((geometry) => {
+      if (!cancelled) setLoaded({ path, geometry });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [path]);
+  return useMemo(() => {
+    if (wing) return [wing as GeoJSON.Geometry];
+    return loaded && loaded.path === path ? loaded.geometry : NO_GEOMETRY;
+  }, [wing, loaded, path]);
+}
+
 const aboveGround: ExpressionSpecification = [
   "!",
   ["in", ["get", "Building_Type"], ["literal", [...UNDERGROUND_FOOTPRINT_TYPES]]],
@@ -74,17 +114,24 @@ export function ThreeDBuildings({
   spaces,
   colors,
   hidden,
+  capped = null,
 }: {
   floorPlans: ReadonlyMap<string, readonly FloorPlan[]>;
   buildingsBySlug: ReadonlyMap<string, { recordNumber: string | null; records?: readonly string[] }>;
   spaces: readonly { building: { slug: string } | null }[];
   colors: MapColors;
   hidden: readonly string[];
+  // The open building's other wings (Hatcher), cut at the open floor like
+  // its stack, so a taller wing doesn't hide the floor.
+  capped?: { records: readonly string[]; height: number } | null;
 }) {
-  const heights = useMemo(
-    () => heightsByRecord(floorPlans, (slug) => buildingsBySlug.get(slug)?.recordNumber),
-    [floorPlans, buildingsBySlug],
-  );
+  const heights = useMemo(() => {
+    const byRecord = heightsByRecord(floorPlans, (slug) => buildingsBySlug.get(slug)?.recordNumber);
+    for (const record of capped?.records ?? []) {
+      byRecord.set(record, Math.min(byRecord.get(record) ?? Infinity, capped!.height));
+    }
+    return byRecord;
+  }, [floorPlans, buildingsBySlug, capped]);
   const counts = useMemo(() => studyCountsByRecord(spaces, buildingsBySlug), [spaces, buildingsBySlug]);
 
   const height: unknown[] = ["match", ["get", "loc_ObjectNum"]];
@@ -135,27 +182,18 @@ export function FloorStack3D({
   plan,
   plans,
   colors,
-  footprint,
 }: {
   plan: FloorPlan;
   plans: readonly FloorPlan[];
   colors: MapColors;
-  // FO records of the footprint this stack replaces, for floors whose
-  // outline hasn't been made yet.
-  footprint: readonly string[];
 }) {
-  const map = useMap().current?.getMap();
   const coloring = useFloorColoring(plan);
   const outlineFeatures = useOutlines(plan.building);
   const stack = useMemo(() => stackFor(plans, plan), [plans, plan]);
 
-  // FO's footprint, when a floor has no outline of its own yet.
-  const fallback = useMemo<GeoJSON.Geometry[]>(() => {
-    if (!map || !footprint.length || !map.getSource(FO_BUILDINGS_SOURCE)) return [];
-    return map
-      .querySourceFeatures(FO_BUILDINGS_SOURCE, { filter: ["in", ["get", "loc_ObjectNum"], ["literal", [...footprint]]] })
-      .map((feature) => feature.geometry);
-  }, [map, footprint]);
+  // The footprint the sheets were fitted to, for a floor with no outline of
+  // its own yet: whole, unlike the tiled pieces the map's FO source holds.
+  const fallback = useFittedFootprint(plan);
 
   const slabs = useMemo<GeoJSON.FeatureCollection>(() => {
     const features: GeoJSON.Feature[] = [];

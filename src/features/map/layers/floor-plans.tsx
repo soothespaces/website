@@ -100,7 +100,7 @@ export function FloorPlanLayers({
         <Layer
           id="floor-plan-plate"
           type="fill"
-          minzoom={FLOOR_PLAN_MIN_ZOOM - 1}
+          // No minzoom: FO's fill steps aside at every zoom, so this covers for it.
           filter={["==", ["get", "layer"], "outline"]}
           paint={{ "fill-color": colors.card, "fill-opacity": 1 }}
           beforeId={SLOTS.floorPlate}

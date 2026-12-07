@@ -17,6 +17,7 @@ import { FLOOR_PRINTERS_LAYER } from "./layers/floor-printer-points";
 import { FLOOR_PLAN_MIN_ZOOM, FloorPlanLayers, hasOutline } from "./layers/floor-plans";
 import { useFloorColoring } from "./layers/floor-noise";
 import { FloorStack3D, ThreeDBuildings } from "./layers/three-d";
+import { stackFor } from "./three-d";
 import { ROOM_AVAILABILITY_HIT_LAYER, RoomAvailabilityPin } from "./layers/floor-room-availability";
 import { normalizeRoomNumber, propertyRoomNumber } from "./layers/room-match";
 import { entranceFloorName as floorName } from "@/features/side-view/building/copy";
@@ -31,6 +32,8 @@ import { useMapColors } from "./use-map-colors";
 import type { Entrance, SpaceSpot } from "./use-map-data";
 
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+const NO_RECORDS: readonly string[] = [];
 
 // How far, in pixels, a click can land from a door and still pick it.
 const TAP_SLOP = 10;
@@ -271,8 +274,20 @@ export function MapExplorer() {
   // FO's footprint is one shape for every floor; where the floor's own wall
   // (or the 3D stack) is drawn, FO's fills and outline step aside.
   // Keyed by contents: planRecords is a new array every render.
-  const planKey = stacked || outlined ? planRecords.join(",") : "";
-  const drawnElsewhere = useMemo(() => (planKey ? planKey.split(",") : []), [planKey]);
+  const planKey = planRecords.join(",");
+  const openRecords = useMemo(() => (planKey ? planKey.split(",") : []), [planKey]);
+  const drawnElsewhere = stacked || outlined ? openRecords : NO_RECORDS;
+  // The open building's other wings, cut at the top of the stack.
+  const otherWings = stacked?.wing
+    ? (stacked.wings ?? []).flatMap((wing) => (wing.code !== stacked.wing!.code && wing.record ? [wing.record] : []))
+    : [];
+  const capHeight = stacked && stackPlans ? (stackFor(stackPlans, stacked).slabs.at(-1)?.top ?? 0) : 0;
+  const capKey = otherWings.length ? `${otherWings.join(",")}@${capHeight}` : "";
+  const capped = useMemo(() => {
+    if (!capKey) return null;
+    const [records, height] = capKey.split("@");
+    return { records: records!.split(","), height: Number(height) };
+  }, [capKey]);
 
   return (
     <>
@@ -295,11 +310,14 @@ export function MapExplorer() {
           buildingsBySlug={buildingsBySlug}
           spaces={spaces}
           colors={colors}
-          hidden={stacked ? planRecords : []}
+          // Any open plan: the stack stands in for it, or (on the rooms map)
+          // the flat plan has to stay visible.
+          hidden={plan ? openRecords : NO_RECORDS}
+          capped={capped}
         />
       ) : null}
       {stacked && stackPlans ? (
-        <FloorStack3D plan={stacked} plans={stackPlans} colors={colors} footprint={planRecords} />
+        <FloorStack3D plan={stacked} plans={stackPlans} colors={colors} />
       ) : (
         <FloorPlanLayers
           plan={plan ?? null}

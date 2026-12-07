@@ -52,7 +52,12 @@ export function ThreeDToggle() {
     map.dragRotate.disable();
     map.touchPitch.disable();
     map.keyboard.disableRotation();
-    const flatten = () => map.setMaxPitch(0);
+    // A drag or zoom can cut the ease short; north still has to end up up,
+    // as nothing in the flat map can turn it back.
+    const flatten = () => {
+      map.setMaxPitch(0);
+      if (map.getBearing() !== 0) map.jumpTo({ bearing: 0 });
+    };
     map.once("moveend", flatten);
     map.easeTo({ pitch: 0, bearing: 0, duration });
     return () => {
