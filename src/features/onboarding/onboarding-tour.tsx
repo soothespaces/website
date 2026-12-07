@@ -7,13 +7,21 @@ import { overlayClassName } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { CloseIcon, TargetIcon } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
-import { requestFindSpot } from "@/features/find-spot/request";
+import { cancelFindSpotRequest, requestFindSpot } from "@/features/find-spot/request";
 import { useSettings } from "@/lib/settings/settings-provider";
 import { cx } from "@/lib/cx";
 import { ROUTES } from "@/lib/site";
 import { TOUR_COPY } from "./copy";
 import { ComfortStep, DoneStep, NearbyStep, SoundStep, SpaceStep, WelcomeMark, WelcomeStep } from "./steps";
-import { QUESTION_STEPS, closeNote, questionNumber, shouldAutoOpen, stepLabel, type TourStep } from "./tour";
+import {
+  QUESTION_STEPS,
+  autoOpenDelay,
+  closeNote,
+  onboardingAfterClose,
+  questionNumber,
+  stepLabel,
+  type TourStep,
+} from "./tour";
 import { closeTour, dispatchTour, openTour, useTour } from "./tour-store";
 
 const TITLES: Record<TourStep, string> = {
@@ -49,37 +57,77 @@ export function OnboardingTour() {
   const router = useRouter();
   const pathname = usePathname();
   const opened = useRef(false);
+  const lastInteraction = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!shouldAutoOpen({ onboardingDue, alreadyOpened: opened.current, open: tour.open })) return;
-    opened.current = true;
-    openTour("first-sign-in");
-  }, [onboardingDue, tour.open]);
+    const note = () => {
+      lastInteraction.current = Date.now();
+    };
+    window.addEventListener("pointerdown", note, true);
+    window.addEventListener("keydown", note, true);
+    return () => {
+      window.removeEventListener("pointerdown", note, true);
+      window.removeEventListener("keydown", note, true);
+    };
+  }, []);
+
+  // Opens on a normal page, once nobody is mid-tap or mid-typing.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const check = () => {
+      const delay = autoOpenDelay({
+        onboardingDue,
+        alreadyOpened: opened.current,
+        open: tour.open,
+        pathname,
+        msSinceInteraction: lastInteraction.current == null ? null : Date.now() - lastInteraction.current,
+      });
+      if (delay == null) return;
+      if (delay > 0) {
+        timer = setTimeout(check, delay);
+        return;
+      }
+      opened.current = true;
+      openTour("first-sign-in");
+    };
+    check();
+    return () => clearTimeout(timer);
+  }, [onboardingDue, tour.open, pathname]);
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "development") return;
     if (new URLSearchParams(window.location.search).get(PREVIEW_PARAM) === "1") openTour("preview");
   }, []);
 
+  // A "Find me a spot now" still waiting when someone leaves the map is
+  // dropped, so it can't open a space later out of nowhere.
+  useEffect(() => {
+    if (pathname !== ROUTES.map) cancelFindSpotRequest();
+  }, [pathname]);
+
   if (!tour.open) return null;
   const step = tour.step;
 
   // Closing at any point counts as done, so it never opens by itself again.
-  // Leaving early says where to find it.
+  // Only a pending tour is saved as done: no value already counts as done,
+  // and writing one for an existing account would upload this device's
+  // whole settings document over the account's.
   function close() {
     closeTour();
-    if (settings.onboarding !== "done") update({ onboarding: "done" });
+    const onboarding = onboardingAfterClose(settings.onboarding);
+    if (onboarding) update({ onboarding });
     const note = closeNote(step);
     if (note) toast({ title: "Welcome tour closed", description: note, announce: "status" });
   }
 
   function goToMap() {
-    if (pathname !== ROUTES.map || window.location.search) router.push(ROUTES.map);
+    if (pathname !== ROUTES.map) router.push(ROUTES.map);
   }
 
   function findSpot() {
     close();
-    // Home's "Find me a spot now" picks this up once the map is open.
+    // On the map, Home is brought back (search cleared, panel closed) and
+    // its "Find me a spot now" takes this request.
     requestFindSpot();
     goToMap();
   }
@@ -207,7 +255,8 @@ function TourFrame({
               {TOUR_COPY.done.explore}
             </Button>
           ) : (
-            <Button variant="ghost" onClick={next}>
+            // Moves on without changing anything; the name says so.
+            <Button variant="ghost" onClick={next} aria-label="Skip this question">
               Skip
             </Button>
           )}

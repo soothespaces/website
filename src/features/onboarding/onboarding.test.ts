@@ -25,25 +25,61 @@ import {
 import {
   CLOSED_TOUR,
   TOUR_STEPS,
+  TOUR_IDLE_MS,
+  autoOpenDelay,
   closeNote,
-  shouldAutoOpen,
+  isTourBlockedPath,
+  onboardingAfterClose,
   stepLabel,
   tourReducer,
   type TourState,
 } from "./tour.ts";
-import { requestFindSpot, whenFindSpotRequested } from "../find-spot/request.ts";
+import {
+  FIND_SPOT_REQUEST_TTL_MS,
+  cancelFindSpotRequest,
+  requestFindSpot,
+  watchFindSpotRequests,
+  whenFindSpotRequested,
+} from "../find-spot/request.ts";
 
 function walk(state: TourState, ...types: ("next" | "back" | "close")[]): TourState {
   return types.reduce((current, type) => tourReducer(current, { type }), state);
 }
 
+const DUE = { onboardingDue: true, alreadyOpened: false, open: false, pathname: "/", msSinceInteraction: null };
+
 test("first sign-in opens the tour once per visit", () => {
-  assert.equal(shouldAutoOpen({ onboardingDue: true, alreadyOpened: false, open: false }), true);
+  assert.equal(autoOpenDelay(DUE), 0);
   // Closed, and the "done" save hasn't landed yet: stays closed.
-  assert.equal(shouldAutoOpen({ onboardingDue: true, alreadyOpened: true, open: false }), false);
-  assert.equal(shouldAutoOpen({ onboardingDue: true, alreadyOpened: false, open: true }), false);
+  assert.equal(autoOpenDelay({ ...DUE, alreadyOpened: true }), null);
+  assert.equal(autoOpenDelay({ ...DUE, open: true }), null);
   // Existing users and guests are never due.
-  assert.equal(shouldAutoOpen({ onboardingDue: false, alreadyOpened: false, open: false }), false);
+  assert.equal(autoOpenDelay({ ...DUE, onboardingDue: false }), null);
+});
+
+test("the tour waits for a normal page", () => {
+  for (const pathname of ["/admin", "/admin/spaces/x", "/admins-only", "/login", "/auth/callback"]) {
+    assert.equal(isTourBlockedPath(pathname), true, pathname);
+    assert.equal(autoOpenDelay({ ...DUE, pathname }), null, pathname);
+  }
+  for (const pathname of ["/", "/map", "/settings", "/help", "/administration-hours"]) {
+    assert.equal(isTourBlockedPath(pathname), false, pathname);
+  }
+  assert.equal(autoOpenDelay({ ...DUE, pathname: "/map" }), 0);
+});
+
+test("the tour doesn't appear mid-tap: it waits for a short pause", () => {
+  assert.equal(autoOpenDelay({ ...DUE, msSinceInteraction: 200 }), TOUR_IDLE_MS - 200);
+  assert.equal(autoOpenDelay({ ...DUE, msSinceInteraction: TOUR_IDLE_MS }), 0);
+  assert.equal(autoOpenDelay({ ...DUE, msSinceInteraction: 60_000 }), 0);
+});
+
+test("closing saves done only for a pending tour", () => {
+  assert.equal(onboardingAfterClose("pending"), "done");
+  // Existing accounts (no value), guests, and replays of a finished tour
+  // save nothing, so closing never uploads this device's settings.
+  assert.equal(onboardingAfterClose(null), null);
+  assert.equal(onboardingAfterClose("done"), null);
 });
 
 test("the tour starts at Welcome and steps through four numbered questions", () => {
@@ -181,4 +217,46 @@ test("Find me a spot now from the tour reaches Home's button once", async () => 
   assert.equal(runs, 2);
   stop();
   other();
+});
+
+test("a Find me a spot request lapses instead of firing much later", async (t) => {
+  t.mock.timers.enable({ apis: ["Date", "setTimeout"] });
+  let runs = 0;
+  let watched = 0;
+  const stopWatch = watchFindSpotRequests(() => {
+    watched += 1;
+  });
+  // The map is open but Home's button isn't on screen (a typed search):
+  // watchers hear about it so they can bring Home back.
+  requestFindSpot();
+  assert.equal(watched, 1);
+  // Home's button only appears after the request has lapsed.
+  t.mock.timers.tick(FIND_SPOT_REQUEST_TTL_MS + 1);
+  const late = whenFindSpotRequested(() => {
+    runs += 1;
+  });
+  t.mock.timers.tick(1);
+  assert.equal(runs, 0);
+  late();
+
+  // Leaving the map cancels it too.
+  requestFindSpot();
+  cancelFindSpotRequest();
+  const after = whenFindSpotRequested(() => {
+    runs += 1;
+  });
+  t.mock.timers.tick(1);
+  assert.equal(runs, 0);
+  after();
+
+  // In time, it runs.
+  requestFindSpot();
+  t.mock.timers.tick(FIND_SPOT_REQUEST_TTL_MS - 100);
+  const inTime = whenFindSpotRequested(() => {
+    runs += 1;
+  });
+  t.mock.timers.tick(1);
+  assert.equal(runs, 1);
+  inTime();
+  stopWatch();
 });

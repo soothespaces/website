@@ -39,6 +39,7 @@ import {
 // halfway keeps what was answered.
 
 export function WelcomeStep() {
+  const { signedIn } = useSettings();
   const copy = TOUR_COPY.welcome;
   return (
     <div className="flex flex-col gap-5">
@@ -54,7 +55,7 @@ export function WelcomeStep() {
       </div>
       <p className="flex items-start gap-3 rounded-md border border-border bg-card p-3 text-sm">
         <LockIcon className="mt-0.5 text-muted-foreground" />
-        <span>{copy.privacy}</span>
+        <span>{signedIn ? copy.privacy : copy.privacyDevice}</span>
       </p>
     </div>
   );

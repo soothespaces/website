@@ -55,13 +55,46 @@ export function stepLabel(step: TourStep): string | null {
   return number == null ? null : `Step ${number} of ${QUESTION_STEPS.length}`;
 }
 
+// Pages the tour never opens over by itself: admin tools, and the sign-in
+// steps, which redirect away almost at once. It waits for a normal page.
+const BLOCKED_PATHS = ["/admin", "/admins-only", "/login", "/auth"] as const;
+
+export function isTourBlockedPath(pathname: string): boolean {
+  return BLOCKED_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+}
+
+/** How long since the last tap or key press before the tour may appear. */
+export const TOUR_IDLE_MS = 1500;
+
 /**
- * Whether the tour should open by itself. Once per visit at most: closing it
- * marks the account done, and `alreadyOpened` covers the moment between the
- * close and that save landing.
+ * Whether the tour should open by itself: null for no, 0 for now, or how
+ * many milliseconds to wait before asking again. Once per visit at most:
+ * closing it marks the account done, and `alreadyOpened` covers the moment
+ * between the close and that save landing. If someone is in the middle of
+ * tapping or typing (a slow account row), it waits until they pause instead
+ * of appearing under their finger.
  */
-export function shouldAutoOpen(input: { onboardingDue: boolean; alreadyOpened: boolean; open: boolean }): boolean {
-  return input.onboardingDue && !input.alreadyOpened && !input.open;
+export function autoOpenDelay(input: {
+  onboardingDue: boolean;
+  alreadyOpened: boolean;
+  open: boolean;
+  pathname: string;
+  /** Null when nothing has been tapped or typed since the page loaded. */
+  msSinceInteraction: number | null;
+}): number | null {
+  if (!input.onboardingDue || input.alreadyOpened || input.open) return null;
+  if (isTourBlockedPath(input.pathname)) return null;
+  if (input.msSinceInteraction == null || input.msSinceInteraction >= TOUR_IDLE_MS) return 0;
+  return TOUR_IDLE_MS - input.msSinceInteraction;
+}
+
+/**
+ * What to save when the tour closes: "done" only for a pending tour. No
+ * value already counts as done (an existing account, or a guest), and
+ * saving one would upload this device's whole settings document for it.
+ */
+export function onboardingAfterClose(current: "pending" | "done" | null): "done" | null {
+  return current === "pending" ? "done" : null;
 }
 
 /**

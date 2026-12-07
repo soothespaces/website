@@ -114,6 +114,9 @@ export const TOUR_COPY = {
     plan: "Next: 4 short questions, about a minute. You can skip any of them.",
     privacy:
       "Your answers only change the order of suggestions. They never hide a space. They're private to your account and never shown to anyone. Change them anytime in Preferences.",
+    // Someone replaying the tour without an account.
+    privacyDevice:
+      "Your answers only change the order of suggestions. They never hide a space. They're saved on this device and never shown to anyone. Change them anytime in Preferences.",
     start: "Get started",
     later: "Skip for now",
   },
