@@ -1718,7 +1718,7 @@ from (values
   ('hatcher-north-floor-2', 2::smallint, '203'),
   ('hatcher-north-floor-2', 2::smallint, '206'),
   ('hatcher-north-stacks-study-tables', 2::smallint, '214'),
-  ('hatcher-north-stacks-study-tables', 4::smallint, '423A'),
+  ('hatcher-north-stacks-study-tables', 4::smallint, '423'),
   ('hatcher-reference-reading-room', 2::smallint, '200'),
   ('hatcher-south-bookable-daily-carrels', 3::smallint, '3001'),
   ('hatcher-south-bookable-daily-carrels', 3::smallint, '3003'),
