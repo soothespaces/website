@@ -6,8 +6,19 @@ import { Button } from "@/components/ui/button";
 import { useSettings, type SettingsPersistence } from "@/lib/settings/settings-provider";
 import { ROUTES } from "@/lib/site";
 import { LocationSettingsNote } from "@/features/check-in/location-prompt";
+import { ReplayTourSection } from "@/features/onboarding/replay-tour-section";
 import { StudyPreferencesSection } from "@/features/side-view/preferences/study-preferences-section";
 import { ChoiceGroup } from "./choice-group";
+import {
+  CONTRAST_OPTIONS,
+  MOTION_OPTIONS,
+  TEXT_OPTIONS,
+  THEME_OPTIONS,
+  contrastFrom,
+  motionFrom,
+  textFrom,
+  themeFrom,
+} from "./display-options";
 
 export function SettingsForm() {
   const { settings, ready, signedIn, persistence, update } = useSettings();
@@ -22,14 +33,11 @@ export function SettingsForm() {
         description="Light and dark. Same as device follows the appearance setting on your phone or computer."
         columns={3}
         value={value(settings.theme)}
-        onValueChange={(theme) => {
-          if (theme === "system" || theme === "light" || theme === "dark") update({ theme });
+        onValueChange={(next) => {
+          const theme = themeFrom(next);
+          if (theme) update({ theme });
         }}
-        options={[
-          { value: "system", label: "Same as device" },
-          { value: "light", label: "Light" },
-          { value: "dark", label: "Dark" },
-        ]}
+        options={THEME_OPTIONS}
       />
 
       <section className="flex flex-col gap-8">
@@ -46,16 +54,11 @@ export function SettingsForm() {
           description="High contrast uses black and white with stronger borders. Standard uses the usual colors."
           columns={3}
           value={value(settings.contrast)}
-          onValueChange={(contrast) => {
-            if (contrast === "system" || contrast === "normal" || contrast === "more") {
-              update({ contrast });
-            }
+          onValueChange={(next) => {
+            const contrast = contrastFrom(next);
+            if (contrast) update({ contrast });
           }}
-          options={[
-            { value: "system", label: "Same as device" },
-            { value: "normal", label: "Standard" },
-            { value: "more", label: "High contrast" },
-          ]}
+          options={CONTRAST_OPTIONS}
         />
 
         <ChoiceGroup
@@ -64,18 +67,11 @@ export function SettingsForm() {
           description="Scales the whole app. Your browser's zoom still applies on top of this."
           columns={4}
           value={value(String(settings.text))}
-          onValueChange={(text) => {
-            if (text === "100") update({ text: 100 });
-            else if (text === "112.5") update({ text: 112.5 });
-            else if (text === "125") update({ text: 125 });
-            else if (text === "150") update({ text: 150 });
+          onValueChange={(next) => {
+            const text = textFrom(next);
+            if (text) update({ text });
           }}
-          options={[
-            { value: "100", label: "Default", hint: "100%" },
-            { value: "112.5", label: "Large", hint: "112.5%" },
-            { value: "125", label: "Larger", hint: "125%" },
-            { value: "150", label: "Largest", hint: "150%" },
-          ]}
+          options={TEXT_OPTIONS}
         />
 
         <ChoiceGroup
@@ -84,13 +80,11 @@ export function SettingsForm() {
           description="Reduce motion turns off animations in the app."
           columns={2}
           value={value(settings.motion)}
-          onValueChange={(motion) => {
-            if (motion === "system" || motion === "reduce") update({ motion });
+          onValueChange={(next) => {
+            const motion = motionFrom(next);
+            if (motion) update({ motion });
           }}
-          options={[
-            { value: "system", label: "Same as device" },
-            { value: "reduce", label: "Reduce motion" },
-          ]}
+          options={MOTION_OPTIONS}
         />
       </section>
 
@@ -98,6 +92,7 @@ export function SettingsForm() {
 
       <LocationSettingsNote />
       <StudyPreferencesSection />
+      <ReplayTourSection />
       {signedIn ? (
         <section aria-labelledby="account-heading" className="flex flex-col items-start gap-3">
           <h2 id="account-heading" className="text-xl">

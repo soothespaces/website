@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteHeader } from "@/components/site-header";
+import { OnboardingTour } from "@/features/onboarding/onboarding-tour";
 import { SettingsProvider } from "@/lib/settings/settings-provider";
 import { SETTINGS_BOOT_SCRIPT, THEME_STORAGE_KEY } from "@/lib/settings/model";
 import "./globals.css";
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <HideOnRoutes paths={["/map"]}>
                   <SiteFooter />
                 </HideOnRoutes>
+                <OnboardingTour />
               </Toaster>
             </TooltipProvider>
           </SettingsProvider>
