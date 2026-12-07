@@ -11,11 +11,17 @@ import "./install-state";
 // Production only. `next dev` serves scripts that change under the same URL,
 // which a cache-first worker would pin, so in development any worker left
 // over from a local `npm start` is removed along with its caches.
+//
+// Kill switch: build with NEXT_PUBLIC_DISABLE_SW=1 (set it in Vercel and
+// redeploy) and every browser that loads a page unregisters the worker and
+// deletes its caches, the same as in development.
+const DISABLED = /^(1|true|yes)$/i.test(process.env.NEXT_PUBLIC_DISABLE_SW ?? "");
+
 export function ServiceWorkerRegistration() {
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
 
-    if (process.env.NODE_ENV !== "production") {
+    if (process.env.NODE_ENV !== "production" || DISABLED) {
       void removeServiceWorker();
       return;
     }
@@ -101,7 +107,9 @@ async function removeServiceWorker() {
   const registrations = await navigator.serviceWorker.getRegistrations();
   await Promise.all(
     registrations
-      .filter((registration) => registration.active?.scriptURL.endsWith("/sw.js"))
+      .filter((registration) =>
+        (registration.active ?? registration.waiting ?? registration.installing)?.scriptURL.endsWith("/sw.js"),
+      )
       .map((registration) => registration.unregister()),
   );
   if ("caches" in window) {

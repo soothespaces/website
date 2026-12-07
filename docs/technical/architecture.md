@@ -119,6 +119,50 @@ have); the new worker calls `skipWaiting()` and `clients.claim()`, and on activa
 deletes every `soothe-*` cache it doesn't use. Old build assets in `soothe-static`
 are dropped oldest-first by the entry cap.
 
+The stored `/offline` page is checked whenever a page reports what it loaded: if any of
+its CSS or JS has dropped out of `soothe-static`, or the copy is over a day old, the
+page and its assets are fetched again.
+
+### Turning the worker off in an emergency
+
+If the worker misbehaves in production (a stale build that won't go away, a broken
+page served from cache), there are two switches. Try the first one first.
+
+1. **Kill switch, about two minutes:** in Vercel → Settings → Environment Variables,
+   set `NEXT_PUBLIC_DISABLE_SW` to `1` for Production, then redeploy (Deployments →
+   latest → Redeploy). It is read at build time, so a redeploy is required. Every
+   browser that then loads any page, online, unregisters the worker and deletes all
+   `soothe-*` caches. Page loads are network first, so the new build reaches people
+   on their next load. That page is still served through the old worker, which may
+   put a few files back while it finishes; from the load after, nothing is
+   intercepted and the caches stay empty (checked in headless Chrome). Remove the
+   variable and redeploy to turn the worker back on.
+2. **Self-destructing worker**, if the kill switch isn't enough (say the worker
+   itself is broken in a way that keeps the new page code from loading): replace
+   the whole of `public/sw.js` with the snippet below, keep `NEXT_PUBLIC_DISABLE_SW=1`
+   set, commit and deploy. Browsers check `/sw.js` on every page load, bypassing all
+   caches, so they install this version, which has no fetch handler (everything
+   goes straight to the network), deletes the caches and unregisters itself. Keep
+   the kill switch on while this file is deployed, or every page load would install
+   and remove it again. To restore, put the real `sw.js` back, then remove the
+   variable and redeploy.
+
+```js
+// Emergency: remove the Soothe Spaces service worker everywhere.
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      const names = await caches.keys();
+      await Promise.all(names.filter((name) => name.startsWith("soothe-")).map((name) => caches.delete(name)));
+      await self.registration.unregister();
+    })(),
+  );
+});
+```
+
+   Open tabs keep running the page they have; the next load comes from the network.
+
 To test: `npm run build && npm start`, open `/map`, reload once, then DevTools →
 Network → Offline and reload. DevTools → Application → Service workers shows the
 worker; "Cache storage" shows the caches. Next's `experimental.useOffline` is not
