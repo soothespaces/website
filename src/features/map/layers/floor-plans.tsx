@@ -1,5 +1,6 @@
 "use client";
 
+import type { FilterSpecification } from "maplibre-gl";
 import { useEffect, useState } from "react";
 import { Layer, Source, useMap } from "react-map-gl/maplibre";
 import { SLOTS } from "../slots";
@@ -12,6 +13,7 @@ import { FLOOR_ROOM_LINES } from "./floor-layer-ids";
 import { FloorRoomAvailability } from "./floor-room-availability";
 import { FloorStaffLayer } from "./floor-staff";
 import { FO_BUILDINGS_SOURCE } from "./campus-detail";
+import { normalizeRoomNumber } from "./room-match";
 
 // Selecting a building zooms the map to it, at least this far in. Floor
 // plans show from here on.
@@ -56,6 +58,28 @@ function useLabelFont() {
   return font;
 }
 
+// The plan's own spellings of the picked rooms ("204-01" for a room tagged
+// 20401), matched the way normalizeRoomNumber compares them.
+function drawnSpellings(planData: GeoJSON.FeatureCollection | null, rooms: readonly string[]): string[] {
+  const wanted = new Set(rooms.map((room) => normalizeRoomNumber(room) ?? room.toUpperCase()));
+  const drawn = new Set<string>();
+  for (const feature of planData?.features ?? []) {
+    const number = feature.properties?.layer === "room" ? feature.properties.roomNumber : null;
+    if (typeof number !== "string") continue;
+    const key = normalizeRoomNumber(number);
+    if (key && wanted.has(key)) drawn.add(number);
+  }
+  return [...drawn];
+}
+
+function pickedFilter(drawn: readonly string[]): FilterSpecification {
+  return [
+    "all",
+    ["==", ["get", "layer"], "room"],
+    ["in", ["coalesce", ["get", "roomNumber"], ""], ["literal", [...drawn]]],
+  ] as unknown as FilterSpecification;
+}
+
 /** Whether a floor's GeoJSON carries its outer wall (layer "outline"). */
 export function hasOutline(planData: GeoJSON.FeatureCollection | null | undefined) {
   return planData?.features.some((feature) => feature.properties?.layer === "outline") ?? false;
@@ -71,6 +95,7 @@ export function FloorPlanLayers({
   colors,
   availability = false,
   recordNumber = null,
+  highlight = [],
 }: {
   plan: FloorPlan | null;
   colors: MapColors;
@@ -80,6 +105,8 @@ export function FloorPlanLayers({
   // The footprint under this plan. Covered so the study-space color does not
   // show through courtyards and the gaps between rooms.
   recordNumber?: string | null;
+  // Room numbers to pick out: the open space's tagged rooms.
+  highlight?: readonly string[];
 }) {
   const font = useLabelFont();
   const coloring = useFloorColoring(plan);
@@ -92,6 +119,7 @@ export function FloorPlanLayers({
   // the selection outline follow it instead of FO's footprint, which is one
   // shape for every floor.
   const outlined = hasOutline(coloring.planData);
+  const picked = drawnSpellings(coloring.planData, highlight);
   return (
     <>
       {/* Keyed by URL so switching floors swaps the data in place. */}
@@ -167,6 +195,37 @@ export function FloorPlanLayers({
           floor={plan.floor}
           minzoom={FLOOR_PLAN_MIN_ZOOM - 1}
           colors={colors}
+        />
+      ) : null}
+      {picked.length ? (
+        <Layer
+          id="floor-plan-picked"
+          type="fill"
+          filter={pickedFilter(picked)}
+          // Lightened, so the room's noise color still reads under the outline.
+          paint={{ "fill-color": colors.card, "fill-opacity": 0.35 }}
+          beforeId={SLOTS.floorPlans}
+        />
+      ) : null}
+      {picked.length ? (
+        // A light casing under a dark line: it stands out on any noise color.
+        <Layer
+          id="floor-plan-picked-casing"
+          type="line"
+          filter={pickedFilter(picked)}
+          layout={{ "line-join": "round" }}
+          paint={{ "line-color": colors.card, "line-width": ["interpolate", ["linear"], ["zoom"], 16, 5, 19, 10] }}
+          beforeId={SLOTS.overlays}
+        />
+      ) : null}
+      {picked.length ? (
+        <Layer
+          id="floor-plan-picked-outline"
+          type="line"
+          filter={pickedFilter(picked)}
+          layout={{ "line-join": "round" }}
+          paint={{ "line-color": colors.foreground, "line-width": ["interpolate", ["linear"], ["zoom"], 16, 2.5, 19, 5] }}
+          beforeId={SLOTS.overlays}
         />
       ) : null}
       {font ? (

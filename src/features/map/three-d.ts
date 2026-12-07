@@ -1,7 +1,8 @@
 // The 3D view: every campus footprint extruded, and the open building drawn
 // as a layered cake of its floor plans, one slab per floor up to the floor
-// on screen. Heights are notional (MPrint sheets don't give them); what
-// matters is the order of the floors and where the ground is.
+// on screen, basements below the ground. Heights are notional (MPrint sheets
+// don't give them); what matters is the order of the floors and where the
+// ground is.
 
 /** Meters from one floor to the next. */
 export const FLOOR_HEIGHT = 4;
@@ -9,14 +10,8 @@ export const FLOOR_HEIGHT = 4;
 /** The gap between slabs, so the floors read as separate layers. */
 export const SLAB_GAP = 0.8;
 
-/** How tall the open floor's walls are drawn. */
-export const WALL_HEIGHT = 1.6;
-
 /** Floors given to a footprint with no floor plans. */
 export const DEFAULT_FLOORS = 3;
-
-/** How far the cut-away block of earth reaches past the building, in meters. */
-export const EARTH_MARGIN = 8;
 
 export type StackPlan = {
   level: string;
@@ -29,17 +24,16 @@ export type StackSlab = {
   level: string;
   floor: number;
   sheets: string[];
+  /** Height of the floor in meters: 0 at the street, negative underground. */
   base: number;
   top: number;
   current: boolean;
 };
 
 export type Stack = {
-  /** Height of the ground in the stack: 0 unless the building has basements. */
-  ground: number;
   /** Floors from the lowest up to the one on screen. */
   slabs: StackSlab[];
-  /** Where the open floor's slab starts. */
+  /** Where the open floor is: 0 for the ground floor, -4 for a basement. */
   floorBase: number;
 };
 
@@ -49,26 +43,29 @@ export function isBelowGround(floor: number) {
 }
 
 /**
- * The open building's floors as a stack. A wing's level (Hatcher North 2)
- * stacks only that wing's floors; the other wing stays a plain extrusion.
- * MapLibre can't draw below the ground, so a building with basements is
- * lifted by their height and `ground` is where the street would be.
+ * The open building's floors as a stack, at their real heights: the lowest
+ * floor at or above 1 is the street, each basement a floor further down. A
+ * wing's level (Hatcher North 2) stacks only that wing's floors; the other
+ * wing stays a plain extrusion.
  */
 export function stackFor(plans: readonly StackPlan[], current: StackPlan): Stack {
   const wing = current.wing?.code ?? null;
   const levels = plans.filter((plan) => (plan.wing?.code ?? null) === wing).sort((a, b) => a.floor - b.floor);
   const index = levels.findIndex((plan) => plan.level === current.level);
-  const ground = levels.filter((plan) => isBelowGround(plan.floor)).length * FLOOR_HEIGHT;
-  if (index < 0) return { ground, slabs: [], floorBase: 0 };
-  const slabs = levels.slice(0, index + 1).map((plan, k) => ({
-    level: plan.level,
-    floor: plan.floor,
-    sheets: (plan.sheets ?? []).map((sheet) => sheet.sheet),
-    base: k * FLOOR_HEIGHT,
-    top: k * FLOOR_HEIGHT + FLOOR_HEIGHT - SLAB_GAP,
-    current: k === index,
-  }));
-  return { ground, slabs, floorBase: index * FLOOR_HEIGHT };
+  const below = levels.filter((plan) => isBelowGround(plan.floor)).length;
+  if (index < 0) return { slabs: [], floorBase: 0 };
+  const slabs = levels.slice(0, index + 1).map((plan, k) => {
+    const base = (k - below) * FLOOR_HEIGHT;
+    return {
+      level: plan.level,
+      floor: plan.floor,
+      sheets: (plan.sheets ?? []).map((sheet) => sheet.sheet),
+      base,
+      top: base + FLOOR_HEIGHT - SLAB_GAP,
+      current: k === index,
+    };
+  });
+  return { slabs, floorBase: (index - below) * FLOOR_HEIGHT };
 }
 
 type IndexedPlan = { floor: number; wing?: { code: string; record?: string | null } | null };
@@ -98,8 +95,6 @@ export function heightsByRecord(
   return heights;
 }
 
-type Ring = [number, number][];
-
 /** [west, south, east, north] of every coordinate in these geometries. */
 export function boundsOf(geometries: readonly GeoJSON.Geometry[]): [number, number, number, number] | null {
   let [west, south, east, north] = [Infinity, Infinity, -Infinity, -Infinity];
@@ -116,27 +111,4 @@ export function boundsOf(geometries: readonly GeoJSON.Geometry[]): [number, numb
     }
   }
   return west === Infinity ? null : [west, south, east, north];
-}
-
-const METERS_PER_DEGREE = 111_320;
-
-function grow([west, south, east, north]: [number, number, number, number], meters: number): Ring {
-  const dLat = meters / METERS_PER_DEGREE;
-  const dLng = meters / (METERS_PER_DEGREE * Math.cos((((south + north) / 2) * Math.PI) / 180));
-  return [
-    [west - dLng, south - dLat],
-    [east + dLng, south - dLat],
-    [east + dLng, north + dLat],
-    [west - dLng, north + dLat],
-    [west - dLng, south - dLat],
-  ];
-}
-
-/**
- * The block of earth a building with basements stands in: a square collar
- * EARTH_MARGIN past the building, with a pit a little bigger than the
- * building, so its basements show through the cut.
- */
-export function earthCollar(bounds: [number, number, number, number]): GeoJSON.Polygon {
-  return { type: "Polygon", coordinates: [grow(bounds, EARTH_MARGIN), grow(bounds, 1.5).reverse()] };
 }

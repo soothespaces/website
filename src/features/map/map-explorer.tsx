@@ -1,7 +1,9 @@
 "use client";
 
-import type { LngLatLike, MapMouseEvent } from "maplibre-gl";
-import { useEffect, useMemo } from "react";
+import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
+import dynamic from "next/dynamic";
+import { frameBounds, framePoint, toLngLatBounds } from "./camera";
+import { useEffect, useMemo, useRef } from "react";
 import { Popup, useMap } from "react-map-gl/maplibre";
 import { useMediaQuery } from "@/lib/use-media-query";
 // The in-app Reduce motion setting (data-motion) as well as the device's (QA-014).
@@ -16,8 +18,9 @@ import { StudyBuildingLayers } from "./layers/study-buildings";
 import { FLOOR_PRINTERS_LAYER } from "./layers/floor-printer-points";
 import { FLOOR_PLAN_MIN_ZOOM, FloorPlanLayers, hasOutline } from "./layers/floor-plans";
 import { useFloorColoring } from "./layers/floor-noise";
-import { FloorStack3D, ThreeDBuildings } from "./layers/three-d";
-import { stackFor } from "./three-d";
+import { ThreeDBuildings } from "./layers/three-d";
+import { MapFloorPicker } from "./map-floor-picker";
+import { boundsOf, stackFor } from "./three-d";
 import { ROOM_AVAILABILITY_HIT_LAYER, RoomAvailabilityPin } from "./layers/floor-room-availability";
 import { normalizeRoomNumber, propertyRoomNumber } from "./layers/room-match";
 import { entranceFloorName as floorName } from "@/features/side-view/building/copy";
@@ -34,6 +37,17 @@ import type { Entrance, SpaceSpot } from "./use-map-data";
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 const NO_RECORDS: readonly string[] = [];
+
+// deck.gl only loads once 3D is on.
+const FloorStack3D = dynamic(() => import("./layers/floor-stack-3d"), { ssr: false });
+
+// The part of the map a camera move frames: on phones the selection sheet
+// covers the bottom of the map.
+function cameraPadding(map: MapLibreMap, wide: boolean) {
+  return wide
+    ? { top: 40, left: 40, right: 40, bottom: 40 }
+    : { top: 72, left: 24, right: 24, bottom: map.getContainer().clientHeight * 0.45 };
+}
 
 // How far, in pixels, a click can land from a door and still pick it.
 const TAP_SLOP = 10;
@@ -57,6 +71,7 @@ export function MapExplorer() {
     layers,
     setLayers,
     threeD,
+    highlight,
     floorPlans,
     plan: statePlan,
     showWing,
@@ -75,11 +90,8 @@ export function MapExplorer() {
   useEffect(() => {
     if (!map || !camera) return;
     const request = camera;
-    const duration = prefersReducedMotion() ? 0 : 600;
-    // On phones the selection sheet covers the bottom of the map.
-    const padding = wide
-      ? { top: 40, left: 40, right: 40, bottom: 40 }
-      : { top: 72, left: 24, right: 24, bottom: map.getContainer().clientHeight * 0.45 };
+    const duration = prefersReducedMotion() ? 0 : 900;
+    const padding = cameraPadding(map, wide);
 
     function boundsOfBuilding(records: string[]) {
       // The footprint can be split across tiles, so take every piece, and
@@ -87,19 +99,8 @@ export function MapExplorer() {
       const pieces = map!.querySourceFeatures(FO_BUILDINGS_SOURCE, {
         filter: ["in", ["get", "loc_ObjectNum"], ["literal", records]],
       });
-      let [west, south, east, north] = [Infinity, Infinity, -Infinity, -Infinity];
-      for (const piece of pieces) {
-        const geometry = piece.geometry;
-        if (geometry.type !== "Polygon" && geometry.type !== "MultiPolygon") continue;
-        const rings = geometry.type === "Polygon" ? geometry.coordinates : geometry.coordinates.flat();
-        for (const [lng, lat] of rings.flat()) {
-          west = Math.min(west, lng);
-          south = Math.min(south, lat);
-          east = Math.max(east, lng);
-          north = Math.max(north, lat);
-        }
-      }
-      return west === Infinity ? null : ([[west, south], [east, north]] as [[number, number], [number, number]]);
+      const bounds = boundsOf(pieces.map((piece) => piece.geometry));
+      return bounds ? toLngLatBounds(bounds) : null;
     }
 
     function show(target: MapSelection) {
@@ -108,23 +109,18 @@ export function MapExplorer() {
         const ours = target.slug ? buildingsBySlug.get(target.slug) : undefined;
         const records = [...new Set([...(target.recordNumber ? [target.recordNumber] : []), ...recordsOf(ours)])];
         const bounds = request.bounds ?? (records.length ? boundsOfBuilding(records) : null);
-        const fit = bounds ? map.cameraForBounds(bounds, { padding, maxZoom: 18 }) : null;
-        const center = bounds
-          ? [(bounds[0][0] + bounds[1][0]) / 2, (bounds[0][1] + bounds[1][1]) / 2]
-          : ours?.lng != null && ours.lat != null
-            ? [ours.lng, ours.lat]
-            : null;
-        if (!center) return;
-        // Zoom in far enough for floor plans, but never zoom out.
-        const zoom = Math.max(map.getZoom(), FLOOR_PLAN_MIN_ZOOM, Math.min(fit?.zoom ?? 0, 18));
-        map.easeTo({ center: center as LngLatLike, zoom, padding, duration });
+        if (bounds) {
+          frameBounds(map, bounds, { padding, maxZoom: 18.5, minZoom: FLOOR_PLAN_MIN_ZOOM, duration });
+        } else if (ours?.lng != null && ours.lat != null) {
+          framePoint(map, [ours.lng, ours.lat], { padding, minZoom: FLOOR_PLAN_MIN_ZOOM, duration });
+        }
         return;
       }
       const space = spaces.find((s) => s.slug === target.slug);
       const lng = space?.lng ?? space?.building?.lng;
       const lat = space?.lat ?? space?.building?.lat;
       if (lng == null || lat == null) return;
-      map.easeTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), FLOOR_PLAN_MIN_ZOOM), padding, duration });
+      framePoint(map, [lng, lat], { padding, minZoom: FLOOR_PLAN_MIN_ZOOM, duration });
     }
 
     show(request.selection);
@@ -267,7 +263,45 @@ export function MapExplorer() {
   // The footprints the plan covers: one wing's, or every footprint of the building.
   const planRecords = plan ? (plan.wing ? (plan.wing.record ? [plan.wing.record] : []) : selectedRecords) : [];
   // Cached by the floor-plan layers, which load it; this only reads it.
-  const outlined = hasOutline(useFloorColoring(plan ?? null).planData);
+  const planData = useFloorColoring(plan ?? null).planData;
+  const outlined = hasOutline(planData);
+  // The rooms the open space (or the Book a room list) picked, when they are
+  // on the floor on screen.
+  const highlightKey =
+    highlight && plan && highlight.building === plan.building && highlight.floor === plan.floor
+      ? highlight.rooms.join("|")
+      : "";
+  const planHighlight = useMemo(() => (highlightKey ? highlightKey.split("|") : NO_RECORDS), [highlightKey]);
+
+  // Bring picked rooms into view once their floor has loaded, once per pick.
+  const framedRooms = useRef<string | null>(null);
+  useEffect(() => {
+    // Only a new pick resets it: visiting another floor and coming back
+    // doesn't fly to the rooms again.
+    if (!highlight) framedRooms.current = null;
+  }, [highlight]);
+  useEffect(() => {
+    if (!highlightKey || !map || !plan || !planData) return;
+    const key = `${plan.building}:${plan.level}:${highlightKey}`;
+    if (framedRooms.current === key) return;
+    const wanted = new Set(planHighlight.map((room) => normalizeRoomNumber(room) ?? room));
+    const geometries = planData.features
+      .filter((feature) => {
+        if (feature.properties?.layer !== "room") return false;
+        const number = normalizeRoomNumber(propertyRoomNumber(feature.properties.roomNumber));
+        return number != null && wanted.has(number);
+      })
+      .map((feature) => feature.geometry);
+    const bounds = boundsOf(geometries);
+    if (!bounds) return;
+    framedRooms.current = key;
+    frameBounds(map, toLngLatBounds(bounds), {
+      padding: cameraPadding(map, wide),
+      maxZoom: 18.75,
+      minZoom: FLOOR_PLAN_MIN_ZOOM,
+      duration: prefersReducedMotion() ? 0 : 900,
+    });
+  }, [map, plan, planData, highlightKey, planHighlight, wide]);
   const stackPlans = plan ? floorPlans.get(plan.building) : undefined;
   // The rooms map keeps its flat free-and-booked plan, 3D or not.
   const stacked = threeD && plan && stackPlans && route.kind !== "rooms-map" ? plan : null;
@@ -281,7 +315,7 @@ export function MapExplorer() {
   const otherWings = stacked?.wing
     ? (stacked.wings ?? []).flatMap((wing) => (wing.code !== stacked.wing!.code && wing.record ? [wing.record] : []))
     : [];
-  const capHeight = stacked && stackPlans ? (stackFor(stackPlans, stacked).slabs.at(-1)?.top ?? 0) : 0;
+  const capHeight = stacked && stackPlans ? Math.max(0, stackFor(stackPlans, stacked).slabs.at(-1)?.top ?? 0) : 0;
   const capKey = otherWings.length ? `${otherWings.join(",")}@${capHeight}` : "";
   const capped = useMemo(() => {
     if (!capKey) return null;
@@ -317,17 +351,21 @@ export function MapExplorer() {
         />
       ) : null}
       {stacked && stackPlans ? (
-        <FloorStack3D plan={stacked} plans={stackPlans} colors={colors} />
+        <FloorStack3D plan={stacked} plans={stackPlans} colors={colors} highlight={planHighlight} />
       ) : (
         <FloorPlanLayers
           plan={plan ?? null}
           colors={colors}
           availability={route.kind === "rooms-map"}
           recordNumber={plate}
+          highlight={planHighlight}
         />
       )}
       {route.kind === "rooms-map" && plan ? <RoomAvailabilityPin geojson={plan.geojson} /> : null}
       {plan ? <FloorLegend plan={plan} /> : null}
+      {plan && stackPlans && stackPlans.length > 1 && route.kind !== "rooms-map" ? (
+        <MapFloorPicker plan={plan} floors={stackPlans} />
+      ) : null}
       {!plan && data.loaded ? <StudyLegend /> : null}
       <CurbRampLayer colors={colors} visible={layers.curbRamps} />
       <EntranceLayer entrances={entrances} colors={colors} visible={layers.entrances} />
