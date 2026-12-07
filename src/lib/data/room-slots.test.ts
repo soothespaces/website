@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildRoomSlots, mergeBookings, minutesFrom, statusAt, type BookableRoomInput, type ClassroomRoomInput } from "./room-slots.ts";
+import {
+  buildRoomSlots,
+  floorFromLabel,
+  floorFromRoomNumber,
+  mergeBookings,
+  minutesFrom,
+  statusAt,
+  type BookableRoomInput,
+  type ClassroomRoomInput,
+} from "./room-slots.ts";
 
 const from = new Date("2026-10-22T00:10:00Z");
 
@@ -194,4 +203,23 @@ test("status uses the current minute, not the start of the half hour", () => {
   });
   assert.equal(slots[0]?.status, "Free for the rest of the day");
   assert.equal(statusAt([{ start: 20 * 60, end: 20 * 60 + 15 }], 20 * 60 + 20), "Free for the rest of the day");
+});
+
+test("a classroom's floor comes from MClassrooms' label, or else its room number", () => {
+  assert.equal(floorFromLabel("2"), 2);
+  assert.equal(floorFromLabel("G"), 0);
+  assert.equal(floorFromLabel("B"), 0);
+  assert.equal(floorFromLabel("A"), null);
+  assert.equal(floorFromLabel(null), null);
+  assert.equal(floorFromRoomNumber("2163"), 2);
+  assert.equal(floorFromRoomNumber("5180A"), 5);
+  assert.equal(floorFromRoomNumber("506"), 5);
+  assert.equal(floorFromRoomNumber("0420"), 0);
+  assert.equal(floorFromRoomNumber("G026"), 0);
+  assert.equal(floorFromRoomNumber("B423"), 0);
+  assert.equal(floorFromRoomNumber("B1560"), 1);
+  assert.equal(floorFromRoomNumber("R2210"), 2);
+  assert.equal(floorFromRoomNumber("AUD A"), null);
+  assert.equal(floorFromRoomNumber("STUDIO 1"), null);
+  assert.equal(floorFromRoomNumber(null), null);
 });

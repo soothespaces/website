@@ -1,0 +1,67 @@
+{
+ "image": "sm_4.png",
+ "source": "https://mprint.umich.edu/assets/floorplans/sm/sm_4.png",
+ "width": 6299,
+ "height": 4200,
+ "dilation": 5,
+ "wall": 200,
+ "readBy": "Claude, from read_rooms.py candidates contact sheets, 2026-12-06",
+ "skipped": "Leader-line tags 4E25, 4S26, 4245F and 4V28 sit outside what they name and are left out; the second half of the split OPEN TO BELOW over the east end is one label. 4250A is placed by hand on both sides of its printed number (the text splits the niche). The north stacks are a second 4250 point: the dashed line between them and the south half is not a wall.",
+ "readings": [
+  {
+   "text": "ROOF",
+   "x": 3694.0,
+   "y": 1506.0
+  },
+  {
+   "text": "OPEN TO BELOW",
+   "x": 5658.5,
+   "y": 1518.0
+  },
+  {
+   "text": "ROOF",
+   "x": 4688.0,
+   "y": 1526.0
+  },
+  {
+   "text": "ROOF",
+   "x": 3358.0,
+   "y": 1588.0
+  },
+  {
+   "text": "4E26",
+   "x": 3314.0,
+   "y": 2016.5
+  },
+  {
+   "text": "OPEN TO BELOW",
+   "x": 3357.5,
+   "y": 2209.0
+  },
+  {
+   "text": "4250",
+   "x": 3357.5,
+   "y": 2303.0
+  },
+  {
+   "text": "4S27",
+   "x": 3349.5,
+   "y": 2417.0
+  },
+  {
+   "text": "4250A",
+   "x": 3300.0,
+   "y": 1880.0
+  },
+  {
+   "text": "4250A",
+   "x": 3420.0,
+   "y": 1880.0
+  },
+  {
+   "text": "4250",
+   "x": 3357.0,
+   "y": 1990.0
+  }
+ ]
+}

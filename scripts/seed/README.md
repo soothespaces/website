@@ -15,6 +15,7 @@ for the design.
 | `fetch-spaces.mjs` | Pulls the ITS Campus Computing Sites and University Unions pages into `raw/spaces/` (study spaces outside the Library, picked in `overrides.json` `officialSpaces`; see [Data Sources § 14](../../docs/technical/data-sources.md#14-study-spaces-outside-the-library-added-2026-12-06)). Run it by hand: `node scripts/seed/fetch-spaces.mjs`. |
 | `build.mjs` | `raw/` + `overrides.json` to `supabase/seed.sql`, one `-- @section` per table group. |
 | `section.mjs` | Prints chosen sections of `seed.sql` as one transaction, to load a single part. |
+| `check-locations.mjs` | Checks every seeded `space_locations` room against the floor-plan GeoJSON in `public/floor-plans/`; exits 1 on a room the map can't color. Run it after changing `overrides.json` `spaceRooms` or a floor's readings. |
 
 ## Refresh the snapshots
 

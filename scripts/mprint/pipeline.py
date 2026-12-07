@@ -92,8 +92,10 @@ def load_saved_alignments() -> dict[str, dict]:
     if not url or not key:
         print("SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY not set; using scripts/mprint/manual/ only", file=sys.stderr)
         return {}
+    # aligned_by (an admin's email) is not readable with the publishable key
+    # since 20261108220000_hide_admin_emails; asking for it is a 401.
     request = urllib.request.Request(
-        f"{url.rstrip('/')}/rest/v1/floor_alignments?select=sheet,sha256,width,height,corners,aligned_by,aligned_at",
+        f"{url.rstrip('/')}/rest/v1/floor_alignments?select=sheet,sha256,width,height,corners,aligned_at",
         headers={"apikey": key, "Accept": "application/json"},
     )
     with urllib.request.urlopen(request, timeout=30) as response:
@@ -128,7 +130,7 @@ def run(entry: dict, sheets: Path, previews: Path | None, saved: dict[str, dict]
     elif row:
         # Saved from the editor; newer than (and replaces) any manual/ file.
         fit.update(corners=row["corners"], usable=True, aligned="manual",
-                   alignedBy=row["aligned_by"], alignedAt=row["aligned_at"][:10])
+                   alignedAt=row["aligned_at"][:10])
     alignment = HERE / "alignments" / f"{sheet}.json"
     alignment.write_text(json.dumps(fit, indent=1) + "\n")
     if previews:

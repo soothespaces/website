@@ -53,6 +53,23 @@ class ContourTests(unittest.TestCase):
         self.assertAlmostEqual(signed_area(exterior), 100.0)
         self.assertAlmostEqual(signed_area(holes[0]), -16.0)
 
+    def test_outline_keeps_its_hole_around_a_drawing_inside(self):
+        # A roof outline with a skylight drawn in its middle (Duderstadt
+        # floor 2's west wing): the outline's hole must not go to the
+        # skylight, or the whole roof is drawn solid.
+        mask = np.zeros((60, 60), dtype=bool)
+        mask[2:58, 2:58] = True
+        mask[5:55, 5:55] = False
+        mask[20:40, 20:40] = True
+        mask[23:37, 23:37] = False
+        polygons = sorted(mask_polygons(mask, simplify=0.5), key=lambda p: -signed_area(p[0]))
+        self.assertEqual(len(polygons), 2)
+        (outer, outer_holes), (inner, inner_holes) = polygons
+        self.assertEqual(len(outer_holes), 1)
+        self.assertAlmostEqual(signed_area(outer_holes[0]), -2500.0)
+        self.assertEqual(len(inner_holes), 1)
+        self.assertAlmostEqual(signed_area(inner_holes[0]), -196.0)
+
     def test_diagonal_staircase_becomes_a_line(self):
         stair = [(i // 2, (i + 1) // 2) for i in range(11)]
         ring = np.array(stair + [stair[0]], dtype=float)
