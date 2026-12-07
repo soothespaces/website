@@ -276,11 +276,12 @@ export function MapExplorer() {
   // Bring picked rooms into view once their floor has loaded, once per pick.
   const framedRooms = useRef<string | null>(null);
   useEffect(() => {
-    if (!highlightKey) {
-      framedRooms.current = null;
-      return;
-    }
-    if (!map || !plan || !planData) return;
+    // Only a new pick resets it: visiting another floor and coming back
+    // doesn't fly to the rooms again.
+    if (!highlight) framedRooms.current = null;
+  }, [highlight]);
+  useEffect(() => {
+    if (!highlightKey || !map || !plan || !planData) return;
     const key = `${plan.building}:${plan.level}:${highlightKey}`;
     if (framedRooms.current === key) return;
     const wanted = new Set(planHighlight.map((room) => normalizeRoomNumber(room) ?? room));

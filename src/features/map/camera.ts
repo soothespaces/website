@@ -1,4 +1,4 @@
-import type { LngLatBoundsLike, LngLatLike, Map as MapLibreMap } from "maplibre-gl";
+import { LngLatBounds, type LngLatBoundsLike, type LngLatLike, type Map as MapLibreMap } from "maplibre-gl";
 
 // Camera moves go through MapLibre's own fitting and easing (cameraForBounds,
 // fitBounds, flyTo with an offset). Padding is passed per move and never
@@ -41,8 +41,19 @@ export function frameBounds(
     map.fitBounds(bounds, { padding, maxZoom, bearing, pitch: pitch ?? map.getPitch(), duration, essential: true });
     return;
   }
-  // Too small to fit: cameraForBounds' center already allows for the padding.
-  map.flyTo({ center: camera.center, zoom: minZoom, bearing, pitch: pitch ?? map.getPitch(), duration, essential: true });
+  // Too big to fit at minZoom. cameraForBounds' center has the padding shift
+  // baked in at its own zoom, which would be wrong at minZoom, so center the
+  // bounds and let flyTo's offset place them in the padded area.
+  const [[west, south], [east, north]] = toArrayBounds(bounds);
+  map.flyTo({
+    center: [(west + east) / 2, (south + north) / 2],
+    zoom: minZoom,
+    offset: [(padding.left - padding.right) / 2, (padding.top - padding.bottom) / 2],
+    bearing,
+    pitch: pitch ?? map.getPitch(),
+    duration,
+    essential: true,
+  });
 }
 
 /** Center a point in the padded part of the screen, at least `minZoom` in. */
@@ -71,5 +82,13 @@ export function toLngLatBounds([west, south, east, north]: [number, number, numb
   return [
     [west, south],
     [east, north],
+  ];
+}
+
+function toArrayBounds(bounds: LngLatBoundsLike): [[number, number], [number, number]] {
+  const b = LngLatBounds.convert(bounds);
+  return [
+    [b.getWest(), b.getSouth()],
+    [b.getEast(), b.getNorth()],
   ];
 }

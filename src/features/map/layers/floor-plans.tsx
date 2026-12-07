@@ -58,13 +58,25 @@ function useLabelFont() {
   return font;
 }
 
-// Rooms by number, the way the plan spells them or any other spacing and case.
-function pickedFilter(rooms: readonly string[]): FilterSpecification {
-  const numbers = [...new Set(rooms.map((room) => normalizeRoomNumber(room) ?? room.toUpperCase()))];
+// The plan's own spellings of the picked rooms ("204-01" for a room tagged
+// 20401), matched the way normalizeRoomNumber compares them.
+function drawnSpellings(planData: GeoJSON.FeatureCollection | null, rooms: readonly string[]): string[] {
+  const wanted = new Set(rooms.map((room) => normalizeRoomNumber(room) ?? room.toUpperCase()));
+  const drawn = new Set<string>();
+  for (const feature of planData?.features ?? []) {
+    const number = feature.properties?.layer === "room" ? feature.properties.roomNumber : null;
+    if (typeof number !== "string") continue;
+    const key = normalizeRoomNumber(number);
+    if (key && wanted.has(key)) drawn.add(number);
+  }
+  return [...drawn];
+}
+
+function pickedFilter(drawn: readonly string[]): FilterSpecification {
   return [
     "all",
     ["==", ["get", "layer"], "room"],
-    ["in", ["upcase", ["to-string", ["coalesce", ["get", "roomNumber"], ""]]], ["literal", numbers]],
+    ["in", ["coalesce", ["get", "roomNumber"], ""], ["literal", [...drawn]]],
   ] as unknown as FilterSpecification;
 }
 
@@ -107,6 +119,7 @@ export function FloorPlanLayers({
   // the selection outline follow it instead of FO's footprint, which is one
   // shape for every floor.
   const outlined = hasOutline(coloring.planData);
+  const picked = drawnSpellings(coloring.planData, highlight);
   return (
     <>
       {/* Keyed by URL so switching floors swaps the data in place. */}
@@ -184,32 +197,32 @@ export function FloorPlanLayers({
           colors={colors}
         />
       ) : null}
-      {highlight.length ? (
+      {picked.length ? (
         <Layer
           id="floor-plan-picked"
           type="fill"
-          filter={pickedFilter(highlight)}
+          filter={pickedFilter(picked)}
           // Lightened, so the room's noise color still reads under the outline.
           paint={{ "fill-color": colors.card, "fill-opacity": 0.35 }}
           beforeId={SLOTS.floorPlans}
         />
       ) : null}
-      {highlight.length ? (
+      {picked.length ? (
         // A light casing under a dark line: it stands out on any noise color.
         <Layer
           id="floor-plan-picked-casing"
           type="line"
-          filter={pickedFilter(highlight)}
+          filter={pickedFilter(picked)}
           layout={{ "line-join": "round" }}
           paint={{ "line-color": colors.card, "line-width": ["interpolate", ["linear"], ["zoom"], 16, 5, 19, 10] }}
           beforeId={SLOTS.overlays}
         />
       ) : null}
-      {highlight.length ? (
+      {picked.length ? (
         <Layer
           id="floor-plan-picked-outline"
           type="line"
-          filter={pickedFilter(highlight)}
+          filter={pickedFilter(picked)}
           layout={{ "line-join": "round" }}
           paint={{ "line-color": colors.foreground, "line-width": ["interpolate", ["linear"], ["zoom"], 16, 2.5, 19, 5] }}
           beforeId={SLOTS.overlays}
