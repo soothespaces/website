@@ -21,9 +21,11 @@ export function studyStep(count: number): StudyStep | null {
   return null;
 }
 
+// Every footprint of a building gets its count: Hatcher's north and south
+// wings are two FO footprints for one of our buildings (`records`).
 export function studyCountsByRecord(
   spaces: readonly { building: { slug: string } | null }[],
-  buildingsBySlug: ReadonlyMap<string, { recordNumber: string | null }>,
+  buildingsBySlug: ReadonlyMap<string, { recordNumber: string | null; records?: readonly string[] }>,
 ): Map<string, number> {
   const bySlug = new Map<string, number>();
   for (const space of spaces) {
@@ -33,9 +35,10 @@ export function studyCountsByRecord(
   }
   const byRecord = new Map<string, number>();
   for (const [slug, count] of bySlug) {
-    const record = buildingsBySlug.get(slug)?.recordNumber;
-    if (!record || count < 1) continue;
-    byRecord.set(record, count);
+    const building = buildingsBySlug.get(slug);
+    if (!building || count < 1) continue;
+    const records = building.records?.length ? building.records : building.recordNumber ? [building.recordNumber] : [];
+    for (const record of records) byRecord.set(record, count);
   }
   return byRecord;
 }

@@ -36,6 +36,7 @@ import {
   type FloorSpace,
   type RoomPoint,
 } from "./floor-noise-rooms";
+import { loadLevelFeatures } from "../plan-levels";
 import { geometryCenter, normalizeRoomNumber } from "./room-match";
 import { parseArea } from "./sheet-coords";
 
@@ -224,9 +225,8 @@ function roomsFromPlan(features: PlanFeature[]): RoomPoint[] {
 
 async function loadFloorColoring(plan: FloorPlan): Promise<FloorColoring> {
   const env = getSupabaseEnv();
-  const planResponse = await fetch(plan.geojson).catch(() => null);
-  const collection = planResponse?.ok ? ((await planResponse.json()) as { features?: PlanFeature[] }) : null;
-  const features = collection?.features ?? [];
+  // One wing's level keeps only that wing's features (floor-wings.ts).
+  const features = (await loadLevelFeatures(plan).catch(() => [])) as PlanFeature[];
   const rooms = roomsFromPlan(features);
   if (!env) {
     const split = splitPlanRooms(features.map((feature) => ({ properties: feature.properties ?? {} })), plan, new Map());
@@ -321,7 +321,11 @@ async function loadFloorColoring(plan: FloorPlan): Promise<FloorColoring> {
 const LOADED_EMPTY: FloorColoring = { ...EMPTY, loaded: true };
 
 export function useFloorColoring(plan: FloorPlan | null): FloorColoring {
-  const key = plan ? `${plan.building}:${plan.floor}:${plan.geojson}` : "";
+  // The level, not just the floor: Hatcher North 2 and South 2 share a GeoJSON.
+  // A wing's footprints arrive after the index, so they are part of the key.
+  const key = plan
+    ? `${plan.building}:${plan.level}:${plan.geojson}:${plan.wings?.every((wing) => wing.geometry) ? "split" : ""}`
+    : "";
   const coloring = useSyncExternalStore(
     subscribe,
     () => (key ? (cache.get(key) ?? EMPTY) : LOADED_EMPTY),

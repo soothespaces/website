@@ -9,8 +9,11 @@ import { DetailScreen } from "@/components/ui/detail-screen";
 import { SlotTimeline } from "@/components/ui/slot-timeline";
 import { rememberBooking } from "@/features/check-in/booking-memory";
 import type { PanelScreenProps } from "@/features/side-view/registry";
-import { roomFloor, roomRouteId, sameRoom } from "@/features/map/layers/room-match";
+import { normalizeRoomNumber, roomFloor, roomRouteId, sameRoom } from "@/features/map/layers/room-match";
+import { levelLabel, needsWing, pickLevel } from "@/features/map/floor-wings";
 import { useMapState } from "@/features/map/map-state";
+import { useFloorLevelRooms } from "@/features/map/plan-levels";
+import type { FloorPlan } from "@/features/map/use-floor-index";
 import { useReducedMotion } from "@/lib/settings/use-reduced-motion";
 import { cx } from "@/lib/cx";
 import { type RoomSlot } from "@/lib/data/room-slots";
@@ -20,6 +23,8 @@ import { bookingRoomNumber, detroitSlots, roomAccessibleName, roomFooter, roomTi
 import { detroitParts } from "@/lib/detroit";
 
 const rowGrid = "grid grid-cols-[minmax(0,1fr)_minmax(7.5rem,46%)] items-center gap-x-3";
+
+const NO_PLANS: FloorPlan[] = [];
 
 function freeStart(room: RoomSlot, times: readonly { startsAt: string | null }[]): string | null {
   const index = room.slots?.findIndex((slot, i) => slot === "free" && times[i]?.startsAt) ?? -1;
@@ -89,21 +94,46 @@ function RoomMapRow({
 // The rooms-map screen. Wide layouts show it in the side panel; phones show
 // the same screen in the sheet over the map.
 export function RoomsDrawer({ route }: PanelScreenProps) {
-  const { data, floorPlans, setRoomsMap, back } = useMapState();
+  const { data, floorPlans, plan: shownPlan, setRoomsMap, back } = useMapState();
   const { from, start, rooms, loaded, error } = useRoomsData();
   const [chosenStart, setChosenStart] = useState<string | null>(null);
   const times = detroitSlots(from);
+  const mapRoute = route.kind === "rooms-map" ? route : null;
+  const plans = mapRoute ? (floorPlans.get(mapRoute.slug) ?? []) : NO_PLANS;
+  // Hatcher's floors have a north and a south wing, each its own plan.
+  const levelRooms = useFloorLevelRooms(plans, mapRoute?.floor ?? null);
   useEffect(() => {
     if (route.kind !== "rooms-map") return;
     const list = floorPlans.get(route.slug);
     if (!list?.length || list.some((plan) => plan.floor === route.floor)) return;
-    setRoomsMap({ floor: list[0]!.floor });
+    setRoomsMap({ floor: list[0]!.floor, wing: list[0]!.wing?.code ?? null });
   }, [route, floorPlans, setRoomsMap]);
+  // A link or the room list names a floor but not its wing: pick the wing
+  // that draws the selected room, else most of the floor's bookable rooms.
+  useEffect(() => {
+    if (route.kind !== "rooms-map" || route.wing) return;
+    const list = floorPlans.get(route.slug) ?? [];
+    if (!needsWing(list, { floor: route.floor }) || !levelRooms || !loaded) return;
+    const wanted = route.roomId ? [route.roomId] : rooms.filter((room) => roomFloor(room) === route.floor).flatMap((room) => room.roomNumber ?? []);
+    const chosen = pickLevel(list, { floor: route.floor, rooms: wanted }, levelRooms);
+    if (chosen?.wing) setRoomsMap({ wing: chosen.wing.code });
+  }, [route, floorPlans, levelRooms, loaded, rooms, setRoomsMap]);
   if (route.kind !== "rooms-map") return null;
-  const plans = floorPlans.get(route.slug) ?? [];
   const building = data.buildingsBySlug.get(route.slug);
   const place = building?.shortName || plans[0]?.buildingName || building?.name || "";
-  const onFloor = rooms.filter((room) => roomFloor(room) === route.floor);
+  const current =
+    (route.wing ? pickLevel(plans, { floor: route.floor, wing: route.wing }) : null) ??
+    (shownPlan && shownPlan.building === route.slug && shownPlan.floor === route.floor ? shownPlan : null);
+  // On one wing's level, the rooms that wing draws, and any the floor's
+  // plans don't draw at all (they're still on this floor).
+  const drawnHere = current?.wing && levelRooms ? levelRooms.get(current.level) : null;
+  const drawnAnywhere = drawnHere ? new Set([...levelRooms!.values()].flatMap((set) => [...set])) : null;
+  const onFloor = rooms.filter((room) => {
+    if (roomFloor(room) !== route.floor) return false;
+    if (!drawnHere) return true;
+    const key = normalizeRoomNumber(room.roomNumber);
+    return !key || drawnHere.has(key) || !drawnAnywhere!.has(key);
+  });
   const selected = rooms.find((room) => sameRoom(room, route.roomId)) ?? null;
   const selectedFree = selected ? freeStart(selected, times) : null;
   const chosen =
@@ -158,12 +188,15 @@ export function RoomsDrawer({ route }: PanelScreenProps) {
             label="Floor"
             // One row that scrolls, so a last floor never wraps alone (DA-10).
             groupClassName="flex-nowrap overflow-x-auto py-1"
-            value={String(route.floor)}
-            onValueChange={(value) => setRoomsMap({ floor: Number(value) })}
+            value={current?.level ?? (plans.some((plan) => plan.wing) ? "" : String(route.floor))}
+            onValueChange={(value) => {
+              const picked = plans.find((plan) => plan.level === value);
+              if (picked) setRoomsMap({ floor: picked.floor, wing: picked.wing?.code ?? null });
+            }}
           >
             {plans.map((plan) => (
-              <Chip key={plan.floor} value={String(plan.floor)}>
-                Floor {plan.floor}
+              <Chip key={plan.level} value={plan.level}>
+                {levelLabel(plan)}
               </Chip>
             ))}
           </ChipGroup>
@@ -171,7 +204,7 @@ export function RoomsDrawer({ route }: PanelScreenProps) {
         <section aria-labelledby="rooms-map-floor" className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between gap-2">
             <h2 id="rooms-map-floor" className="text-sm font-medium">
-              Floor {route.floor} rooms
+              {current ? levelLabel(current) : `Floor ${route.floor}`} rooms
             </h2>
             <span className="text-sm text-muted-foreground">{label}</span>
           </div>

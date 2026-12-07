@@ -3,6 +3,7 @@
 import { useEffect, useId, type KeyboardEvent } from "react";
 import { Skeleton } from "@/components/ui/feedback";
 import { FindSpotCard } from "@/features/find-spot";
+import { wingInName } from "@/features/map/floor-wings";
 import { useMapState } from "@/features/map/map-state";
 import type { PanelRoute } from "@/features/side-view/panel-route";
 import type { SpaceListDensity } from "@/features/spaces";
@@ -42,6 +43,10 @@ function attributesOf(space: SpaceDetail): AttributeSpace {
     // Open vs enclosed waits on BK2. Leave this unset so the setting row
     // shows seating text only.
   };
+}
+
+function roomsOnFloor(locations: readonly { floor: number; roomNumber: string | null }[], floor: number | null): string[] {
+  return locations.flatMap((location) => (location.floor === floor && location.roomNumber ? [location.roomNumber] : []));
 }
 
 function Note({ children }: { children: string }) {
@@ -90,12 +95,19 @@ export function SpaceScreen({ route }: { route: PanelRoute; density: SpaceListDe
   // The map opens on the space's own floor, not the building's first plan
   // (QA-082). The Space board has no floor switcher; the building has one.
   const recordSlug = record?.slug ?? null;
-  const spaceFloor = record ? (locationFloors(record.locations)[0] ?? null) : null;
+  // A space with no placed rooms still opens on the floor it lists
+  // (Hatcher's Floor 6 spaces).
+  const spaceFloor = record ? (locationFloors(record.locations)[0] ?? record.floor ?? null) : null;
   const homePlans = home ? floorPlans.get(home.slug) : undefined;
   const hasSpacePlan = spaceFloor != null && Boolean(homePlans?.some((plan) => plan.floor === spaceFloor));
+  // Where a floor has several wings (Hatcher North and South), the space's
+  // rooms on it pick the wing; with none, a wing its name says.
+  const spaceRooms = record ? roomsOnFloor(record.locations, spaceFloor).join("|") : "";
+  const namedWing = spaceRooms ? null : wingInName(record?.name, homePlans?.[0]?.wings);
   useEffect(() => {
-    if (recordSlug && hasSpacePlan) setFloor(spaceFloor);
-  }, [recordSlug, hasSpacePlan, spaceFloor, setFloor]);
+    if (!recordSlug || !hasSpacePlan) return;
+    setFloor(spaceFloor, { rooms: spaceRooms ? spaceRooms.split("|") : [], wing: namedWing });
+  }, [recordSlug, hasSpacePlan, spaceFloor, spaceRooms, namedWing, setFloor]);
 
   if (route.kind !== "space") return null;
 
@@ -157,7 +169,8 @@ export function SpaceScreen({ route }: { route: PanelRoute; density: SpaceListDe
   const onShowFloor =
     record && placedFloors.length > 0
       ? () => {
-          setFloor(placedFloors[0] ?? null);
+          const first = placedFloors[0] ?? null;
+          setFloor(first, { rooms: roomsOnFloor(record.locations, first) });
         }
       : null;
 

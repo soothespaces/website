@@ -86,8 +86,10 @@ export type MapData = {
   // The same spaces grouped by where their pin goes.
   spots: SpaceSpot[];
   buildings: BuildingIndex;
-  // Our buildings by slug, with their FO record number when known.
-  buildingsBySlug: Map<string, MapBuilding & { recordNumber: string | null }>;
+  // Our buildings by slug, with their FO record number when known. `records`
+  // lists every FO footprint of the building when it has more than one
+  // (Hatcher's two wings; see building-records.ts).
+  buildingsBySlug: Map<string, MapBuilding & { recordNumber: string | null; records?: string[] }>;
   // False until the first read finishes (or fails).
   loaded: boolean;
   // Set when Supabase isn't configured or a read failed; the map still works

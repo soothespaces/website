@@ -27,6 +27,7 @@ const samples: PanelRoute[] = [
   { kind: "rooms", slug: "shapiro", roomId: "2124" },
   { kind: "rooms-map", slug: "shapiro", floor: 2, roomId: "220" },
   { kind: "rooms-map", slug: "shapiro", floor: 0 },
+  { kind: "rooms-map", slug: "hatcher", floor: 3, wing: "S", roomId: "3010" },
   { kind: "photos", slug: "shapiro", spaceId: "reading-room" },
   { kind: "photos", slug: "shapiro" },
   { kind: "space", id: "reading-room" },
@@ -73,6 +74,42 @@ test("a bad panel value is home, and a rooms map without a floor opens rooms", (
     kind: "rooms",
     slug: "shapiro",
   });
+});
+
+test("a rooms map names a wing's level with wing=, accepts floor=S3, and old links stay valid", () => {
+  const hatcher = "harlan-h-hatcher-graduate-library";
+  assert.equal(
+    panelHref("/map", { kind: "rooms-map", slug: hatcher, floor: 3, wing: "S" }, new URLSearchParams()),
+    `/map?panel=rooms-map&b=${hatcher}&floor=3&wing=S`,
+  );
+  assert.deepEqual(parsePanelRoute(new URLSearchParams(`panel=rooms-map&b=${hatcher}&floor=3`)), {
+    kind: "rooms-map",
+    slug: hatcher,
+    floor: 3,
+  });
+  assert.deepEqual(parsePanelRoute(new URLSearchParams(`panel=rooms-map&b=${hatcher}&floor=s3&room=3010`)), {
+    kind: "rooms-map",
+    slug: hatcher,
+    floor: 3,
+    wing: "S",
+    roomId: "3010",
+  });
+  assert.deepEqual(parsePanelRoute(new URLSearchParams(`panel=rooms-map&b=${hatcher}&floor=2&wing=n`)), {
+    kind: "rooms-map",
+    slug: hatcher,
+    floor: 2,
+    wing: "N",
+  });
+  // A wing that isn't letters is dropped, not the floor.
+  assert.deepEqual(parsePanelRoute(new URLSearchParams(`panel=rooms-map&b=${hatcher}&floor=2&wing=2`)), {
+    kind: "rooms-map",
+    slug: hatcher,
+    floor: 2,
+  });
+  assert.equal(
+    samePanelRoute({ kind: "rooms-map", slug: hatcher, floor: 2, wing: "N" }, { kind: "rooms-map", slug: hatcher, floor: 2, wing: "S" }),
+    false,
+  );
 });
 
 test("deep links grow the parents Back walks through", () => {

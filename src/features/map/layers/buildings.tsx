@@ -1,5 +1,6 @@
 "use client";
 
+import type { FilterSpecification } from "maplibre-gl";
 import { Layer } from "react-map-gl/maplibre";
 import { SLOTS } from "../slots";
 import type { MapColors } from "../use-map-colors";
@@ -14,13 +15,15 @@ export const BUILDINGS_HIT_LAYER = "buildings-hit";
 // by <CampusDetailLayers>), and an outline around the selected one. Render
 // after <CampusDetailLayers>, which adds the source.
 export function BuildingLayers({
-  selectedRecordNumber,
+  selectedRecordNumbers,
   colors,
 }: {
-  // FO's loc_ObjectNum for the selected building.
-  selectedRecordNumber: string | null;
+  // FO's loc_ObjectNum for each footprint of the selected building (two for
+  // Hatcher, whose wings FO draws separately).
+  selectedRecordNumbers: readonly string[];
   colors: MapColors;
 }) {
+  const selected: FilterSpecification = ["in", ["get", "loc_ObjectNum"], ["literal", [...selectedRecordNumbers]]];
   return (
     <>
       <Layer
@@ -34,7 +37,7 @@ export function BuildingLayers({
         id="building-selected-fill"
         type="fill"
         source={FO_BUILDINGS_SOURCE}
-        filter={["==", ["get", "loc_ObjectNum"], selectedRecordNumber ?? ""]}
+        filter={selected}
         paint={{ "fill-color": colors.primary, "fill-opacity": 0.12 }}
         beforeId={SLOTS.overlays}
       />
@@ -42,7 +45,7 @@ export function BuildingLayers({
         id="building-selected-outline"
         type="line"
         source={FO_BUILDINGS_SOURCE}
-        filter={["==", ["get", "loc_ObjectNum"], selectedRecordNumber ?? ""]}
+        filter={selected}
         layout={{ "line-join": "round" }}
         paint={{
           "line-color": colors.primary,

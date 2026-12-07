@@ -8,7 +8,9 @@ export type PanelRoute =
   | { kind: "hours"; slug: string; focus?: "chart" }
   | { kind: "spaces"; slug: string }
   | { kind: "rooms"; slug: string; roomId?: string }
-  | { kind: "rooms-map"; slug: string; floor: number; roomId?: string }
+  // `wing` picks one wing's level where a floor has several (Hatcher North
+  // and South, "N" and "S"). Links without it still open; the map picks.
+  | { kind: "rooms-map"; slug: string; floor: number; wing?: string; roomId?: string }
   | { kind: "photos"; slug: string; spaceId?: string }
   | { kind: "space"; id: string }
   | { kind: "preferences" }
@@ -31,7 +33,7 @@ export const PANEL_KIND_TITLES: Record<PanelRoute["kind"], string> = {
 
 // Query keys this stack owns. Anything else (a future `people` param, for
 // example) is left in place when the panel changes.
-const PANEL_PARAMS = ["panel", "b", "rec", "name", "floor", "room", "space", "id", "focus"] as const;
+const PANEL_PARAMS = ["panel", "b", "rec", "name", "floor", "wing", "room", "space", "id", "focus"] as const;
 
 // Chip query for the Spaces screen (`?f=quiet,printer`). It is not a panel
 // field: the screen writes it itself. It stays while that screen is still in
@@ -76,6 +78,29 @@ function floorOf(value: unknown): number | null {
   return Number(value);
 }
 
+function wingOf(value: unknown): string | null {
+  return typeof value === "string" && /^[A-Za-z]{1,12}$/.test(value) ? value.toUpperCase() : null;
+}
+
+// `floor=3&wing=S`, and `floor=S3` typed by hand. A plain number is a floor
+// with no wing, as links were before wings.
+function levelParams(floorParam: string | null, wingParam: string | null): { floor: number; wing?: string | null } | null {
+  const floor = floorOf(floorParam);
+  if (floor != null) return { floor, wing: wingOf(wingParam) };
+  const match = floorParam?.match(/^([A-Za-z]{1,12})(-?\d+)$/);
+  return match ? { floor: Number(match[2]), wing: match[1]!.toUpperCase() } : null;
+}
+
+function roomsMapRoute(slug: string, level: { floor: number; wing?: string | null }, roomId: string | null): PanelRoute {
+  return {
+    kind: "rooms-map",
+    slug,
+    floor: level.floor,
+    ...(level.wing ? { wing: level.wing } : {}),
+    ...(roomId ? { roomId } : {}),
+  };
+}
+
 // A building is the same place when its slug matches, or when neither has a
 // slug and the FO record number matches. A name or record number filled in
 // later must not look like a different route.
@@ -98,7 +123,7 @@ export function panelRouteKey(route: PanelRoute): string {
     case "rooms":
       return route.roomId ? `rooms:${route.slug}:${route.roomId}` : `rooms:${route.slug}`;
     case "rooms-map":
-      return `rooms-map:${route.slug}:${route.floor}:${route.roomId ?? ""}`;
+      return `rooms-map:${route.slug}:${route.wing ?? ""}${route.floor}:${route.roomId ?? ""}`;
     case "photos":
       return `photos:${route.slug}:${route.spaceId ?? ""}`;
     case "space":
@@ -146,8 +171,7 @@ export function normalizePanelRoute(value: unknown): PanelRoute | null {
       const slug = slugOf(value.slug);
       const floor = floorOf(value.floor);
       if (!slug || floor == null) return null;
-      const roomId = slugOf(value.roomId);
-      return roomId ? { kind: "rooms-map", slug, floor, roomId } : { kind: "rooms-map", slug, floor };
+      return roomsMapRoute(slug, { floor, wing: wingOf(value.wing) }, slugOf(value.roomId));
     }
     case "photos": {
       const slug = slugOf(value.slug);
@@ -204,6 +228,7 @@ export function serializePanelRoute(route: PanelRoute, current: URLSearchParams)
       params.set("panel", "rooms-map");
       params.set("b", route.slug);
       params.set("floor", String(route.floor));
+      if (route.wing) params.set("wing", route.wing);
       if (route.roomId) params.set("room", route.roomId);
       break;
     case "photos":
@@ -260,10 +285,9 @@ export function parsePanelRoute(params: URLSearchParams): PanelRoute {
     }
     case "rooms-map": {
       if (!slug) return HOME_ROUTE;
-      const floor = floorOf(params.get("floor"));
-      if (floor == null) return { kind: "rooms", slug };
-      const roomId = slugOf(params.get("room"));
-      return roomId ? { kind: "rooms-map", slug, floor, roomId } : { kind: "rooms-map", slug, floor };
+      const level = levelParams(params.get("floor"), params.get("wing"));
+      if (level == null) return { kind: "rooms", slug };
+      return roomsMapRoute(slug, level, slugOf(params.get("room")));
     }
     case "photos": {
       if (!slug) return HOME_ROUTE;

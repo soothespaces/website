@@ -41,7 +41,7 @@ export default function FloorTagger({
   const mapRef = useRef<MapRef>(null);
   const bounds = useMemo(() => boundsOf(floor.corners), [floor.corners]);
   const plan = useMemo(
-    () => ({ building: buildingSlug, floor: floor.floor, geojson: floor.geojson, labeled: floor.labeled }),
+    () => ({ building: buildingSlug, floor: floor.floor, level: String(floor.floor), geojson: floor.geojson, labeled: floor.labeled }),
     [buildingSlug, floor],
   );
 

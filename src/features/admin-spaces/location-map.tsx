@@ -47,7 +47,10 @@ export default function LocationMap({
   const theme = useResolvedTheme();
   const colors = useMapColors();
   const floorPlan = useMemo(
-    () => (plan ? { building: building.slug, floor: plan.floor, geojson: plan.geojson, labeled: plan.labeled } : null),
+    () =>
+      plan
+        ? { building: building.slug, floor: plan.floor, level: String(plan.floor), geojson: plan.geojson, labeled: plan.labeled }
+        : null,
     [building.slug, plan],
   );
   const initialViewState = useMemo(() => {
