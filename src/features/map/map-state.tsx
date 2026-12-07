@@ -352,7 +352,9 @@ export function MapStateProvider({ children }: { children: ReactNode }) {
     if (!place || !canFly(place, data)) return null;
     const bounds =
       route.kind === "rooms-map" ? planBounds(floorPlans.get(route.slug), route.floor, route.wing) : undefined;
-    return bounds ? { key: 1, selection: place, bounds } : { key: 1, selection: place };
+    // Key 0: follow() numbers its requests from 1, so the map can tell this
+    // one has been handled even as the data it's rebuilt from keeps loading.
+    return bounds ? { key: 0, selection: place, bounds } : { key: 0, selection: place };
   }, [userMoved, route, data, floorPlans]);
 
   useEffect(() => {

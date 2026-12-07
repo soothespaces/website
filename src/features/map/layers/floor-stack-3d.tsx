@@ -1,8 +1,8 @@
 "use client";
 
-import type { Layer as DeckLayer } from "@deck.gl/core";
+import { MapView, type Layer as DeckLayer } from "@deck.gl/core";
 import { PathLayer, SolidPolygonLayer, TextLayer } from "@deck.gl/layers";
-import { MapboxOverlay } from "@deck.gl/mapbox";
+import { MapboxOverlay, type MapboxOverlayProps } from "@deck.gl/mapbox";
 import { useEffect, useMemo, useState } from "react";
 import { useControl } from "react-map-gl/maplibre";
 import { stackFor } from "../three-d";
@@ -292,7 +292,22 @@ export default function FloorStack3D({
 
 // deck.gl as a MapLibre control, drawing into the map's own context.
 function DeckOverlay({ layers }: { layers: DeckLayer[] }) {
-  const overlay = useControl<MapboxOverlay>(() => new MapboxOverlay({ interleaved: false, layers: [] }));
+  const overlay = useControl<MapboxOverlay>(
+    () =>
+      new MapboxOverlay({
+        interleaved: false,
+        layers: [],
+        // MapboxOverlayProps types views as null (DeckProps' default); the
+        // overlay reads a "mapbox" view at runtime (_getViews).
+        ...({
+        // The overlay's own view (id "mapbox" replaces its default). The
+        // default far plane is 1.01x the distance to the ground, so from
+        // straight above everything under the street (basements) fell past
+        // it and wasn't drawn.
+          views: new MapView({ id: "mapbox", farZMultiplier: 4 }),
+        } as unknown as MapboxOverlayProps),
+      }),
+  );
   useEffect(() => {
     overlay.setProps({ layers });
   }, [overlay, layers]);

@@ -12,7 +12,16 @@ import type { FloorPlan } from "./use-floor-index";
 // floor at the top, the floor on screen filled and named in the header,
 // like an elevator panel. A building drawn as wings (Hatcher) gets a
 // switch for the wing above the column. The panel keeps its own switcher.
-export function MapFloorPicker({ plan, floors }: { plan: FloorPlan; floors: readonly FloorPlan[] }) {
+export function MapFloorPicker({
+  plan,
+  floors,
+  pending = false,
+}: {
+  plan: FloorPlan;
+  floors: readonly FloorPlan[];
+  // The floor picked is still loading; the map keeps the last one until then.
+  pending?: boolean;
+}) {
   const { setLevel, route } = useMapState();
   const headingId = useId();
   const rows = levelRows([...floors]);
@@ -35,6 +44,9 @@ export function MapFloorPicker({ plan, floors }: { plan: FloorPlan; floors: read
         <span className="text-[0.6875rem] font-medium tracking-wide text-muted-foreground uppercase">Floor</span>
         <span id={headingId} className="text-sm leading-tight font-bold text-primary">
           {levelLabel(plan)}
+        </span>
+        <span role="status" className="sr-only">
+          {pending ? `Loading ${levelLabel(plan)}` : ""}
         </span>
       </div>
       {wings.length > 1 ? (
@@ -89,7 +101,14 @@ export function MapFloorPicker({ plan, floors }: { plan: FloorPlan; floors: read
                 item.floor < 1 && !current && "text-muted-foreground",
               )}
             >
-              {item.floor}
+              {current && pending ? (
+                <span
+                  aria-hidden="true"
+                  className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none"
+                />
+              ) : (
+                item.floor
+              )}
             </ToggleGroup.Item>
           );
         })}

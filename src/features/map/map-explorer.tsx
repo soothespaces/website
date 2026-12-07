@@ -2,7 +2,7 @@
 
 import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
 import dynamic from "next/dynamic";
-import { frameBounds, framePoint, toLngLatBounds } from "./camera";
+import { frameBounds, framePoint, revealBounds, toLngLatBounds } from "./camera";
 import { useEffect, useMemo, useRef } from "react";
 import { Popup, useMap } from "react-map-gl/maplibre";
 import { useMediaQuery } from "@/lib/use-media-query";
@@ -17,7 +17,7 @@ import { StudyLegend } from "./study-legend";
 import { StudyBuildingLayers } from "./layers/study-buildings";
 import { FLOOR_PRINTERS_LAYER } from "./layers/floor-printer-points";
 import { FLOOR_PLAN_MIN_ZOOM, FloorPlanLayers, hasOutline } from "./layers/floor-plans";
-import { useFloorColoring } from "./layers/floor-noise";
+import { useSettledFloor } from "./layers/floor-noise";
 import { ThreeDBuildings } from "./layers/three-d";
 import { MapFloorPicker } from "./map-floor-picker";
 import { boundsOf, stackFor } from "./three-d";
@@ -87,10 +87,38 @@ export function MapExplorer() {
 
   // Move the camera when something asks for a selection to be shown: a
   // click on the map, a pin, or a search result.
+  // The last request the camera carried out. The opening request is rebuilt
+  // whenever more data loads; acting on each copy pulled the map back to the
+  // building while someone was dragging it.
+  const handledCamera = useRef<number | null>(null);
+  // Set when someone moves the map themselves, so a late automatic move
+  // (picked rooms whose floor loads after) doesn't yank it away.
+  const userMovedAt = useRef(0);
+  useEffect(() => {
+    if (!map) return;
+    const mark = (event: { originalEvent?: unknown }) => {
+      if (event.originalEvent) userMovedAt.current = Date.now();
+    };
+    map.on("movestart", mark);
+    map.on("zoomstart", mark);
+    map.on("rotatestart", mark);
+    map.on("pitchstart", mark);
+    return () => {
+      map.off("movestart", mark);
+      map.off("zoomstart", mark);
+      map.off("rotatestart", mark);
+      map.off("pitchstart", mark);
+    };
+  }, [map]);
+
   useEffect(() => {
     if (!map || !camera) return;
+    if (handledCamera.current === camera.key) return;
+    // Someone already moved the map; the link's opening move is moot.
+    if (camera.key === 0 && userMovedAt.current) return;
+    handledCamera.current = camera.key;
     const request = camera;
-    const duration = prefersReducedMotion() ? 0 : 900;
+    const duration = prefersReducedMotion() ? 0 : 600;
     const padding = cameraPadding(map, wide);
 
     function boundsOfBuilding(records: string[]) {
@@ -109,8 +137,13 @@ export function MapExplorer() {
         const ours = target.slug ? buildingsBySlug.get(target.slug) : undefined;
         const records = [...new Set([...(target.recordNumber ? [target.recordNumber] : []), ...recordsOf(ours)])];
         const bounds = request.bounds ?? (records.length ? boundsOfBuilding(records) : null);
-        if (bounds) {
+        if (bounds && request.key === 0) {
+          // Opening a shared link: the map starts on all of campus.
           frameBounds(map, bounds, { padding, maxZoom: 18.5, minZoom: FLOOR_PLAN_MIN_ZOOM, duration });
+        } else if (bounds) {
+          // A click or a search: the least move that shows the building,
+          // zooming in only as far as its floor plan needs to draw.
+          revealBounds(map, bounds, { padding, minZoom: FLOOR_PLAN_MIN_ZOOM - 1, duration });
         } else if (ours?.lng != null && ours.lat != null) {
           framePoint(map, [ours.lng, ours.lat], { padding, minZoom: FLOOR_PLAN_MIN_ZOOM, duration });
         }
@@ -256,14 +289,17 @@ export function MapExplorer() {
     : entrance?.building_record_number
       ? [entrance.building_record_number]
       : [];
-  const plan = statePlan && statePlan.building === selectedBuilding?.slug ? statePlan : undefined;
+  const requested = statePlan && statePlan.building === selectedBuilding?.slug ? statePlan : null;
+  // What's drawn: the asked-for floor once it has loaded, the last one until
+  // then, so nothing flashes on a click or a floor change.
+  const settled = useSettledFloor(requested);
+  const plan = settled.plan ?? undefined;
+  const planData = settled.coloring.planData;
   // The plate covers the footprint under the plan: one wing's, when the plan
   // is one wing's level, so the other wing keeps its study color.
   const plate = plan ? (plan.wing ? (plan.wing.record ?? null) : (selectedBuilding?.recordNumber ?? null)) : null;
   // The footprints the plan covers: one wing's, or every footprint of the building.
   const planRecords = plan ? (plan.wing ? (plan.wing.record ? [plan.wing.record] : []) : selectedRecords) : [];
-  // Cached by the floor-plan layers, which load it; this only reads it.
-  const planData = useFloorColoring(plan ?? null).planData;
   const outlined = hasOutline(planData);
   // The rooms the open space (or the Book a room list) picked, when they are
   // on the floor on screen.
@@ -275,13 +311,17 @@ export function MapExplorer() {
 
   // Bring picked rooms into view once their floor has loaded, once per pick.
   const framedRooms = useRef<string | null>(null);
+  const pickedAt = useRef(0);
   useEffect(() => {
     // Only a new pick resets it: visiting another floor and coming back
     // doesn't fly to the rooms again.
     if (!highlight) framedRooms.current = null;
+    else pickedAt.current = Date.now();
   }, [highlight]);
   useEffect(() => {
     if (!highlightKey || !map || !plan || !planData) return;
+    // Moved the map since picking: leave it where they put it.
+    if (userMovedAt.current > pickedAt.current) return;
     const key = `${plan.building}:${plan.level}:${highlightKey}`;
     if (framedRooms.current === key) return;
     const wanted = new Set(planHighlight.map((room) => normalizeRoomNumber(room) ?? room));
@@ -355,6 +395,7 @@ export function MapExplorer() {
       ) : (
         <FloorPlanLayers
           plan={plan ?? null}
+          coloring={settled.coloring}
           colors={colors}
           availability={route.kind === "rooms-map"}
           recordNumber={plate}
@@ -363,8 +404,8 @@ export function MapExplorer() {
       )}
       {route.kind === "rooms-map" && plan ? <RoomAvailabilityPin geojson={plan.geojson} /> : null}
       {plan ? <FloorLegend plan={plan} /> : null}
-      {plan && stackPlans && stackPlans.length > 1 && route.kind !== "rooms-map" ? (
-        <MapFloorPicker plan={plan} floors={stackPlans} />
+      {requested && stackPlans && stackPlans.length > 1 && route.kind !== "rooms-map" ? (
+        <MapFloorPicker plan={requested} floors={stackPlans} pending={settled.pending} />
       ) : null}
       {!plan && data.loaded ? <StudyLegend /> : null}
       <CurbRampLayer colors={colors} visible={layers.curbRamps} />
