@@ -30,8 +30,9 @@ describe("deleteFailureReason", () => {
     assert.equal(deleteFailureReason({ code: "42883" }), "unavailable");
   });
 
-  it("treats a permission error as signed out", () => {
-    assert.equal(deleteFailureReason({ code: "42501" }), "signed-out");
+  it("treats only the function's not-signed-in error as signed out", () => {
+    assert.equal(deleteFailureReason({ code: "PT401" }), "signed-out");
+    assert.equal(deleteFailureReason({ code: "42501" }), "failed");
   });
 
   it("treats anything else as a failure to retry", () => {

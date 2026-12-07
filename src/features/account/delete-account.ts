@@ -18,12 +18,13 @@ export function confirmationMatches(input: string): boolean {
  *   database yet (Vercel previews share production's database, which only
  *   gets it when the migration merges to main). 42883 is the same from
  *   Postgres directly.
- * - 42501: no signed-in user, or the session ended.
+ * - PT401: delete_my_account() found no signed-in user (the session ended).
+ *   Anything else, including a 42501 permission error, is a failure.
  */
 export function deleteFailureReason(error: { code?: string | null } | null | undefined): DeleteAccountFailure {
   const code = error?.code ?? "";
   if (code === "PGRST202" || code === "42883") return "unavailable";
-  if (code === "42501") return "signed-out";
+  if (code === "PT401") return "signed-out";
   return "failed";
 }
 

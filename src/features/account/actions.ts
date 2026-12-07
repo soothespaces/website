@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { deleteFailureReason, type DeleteAccountResult } from "./delete-account";
 
 // "Delete account" on /settings. public.delete_my_account() (migration
-// 20261206200000) deletes the caller's own auth user, settings and favorites
+// 20261207130000) deletes the caller's own auth user, settings and favorites
 // and keeps their check-ins with no user, all with the caller's session: the
 // app never needs the Supabase secret key. Then this signs out the way
 // /auth/signout does. The dialog clears browser storage and reloads.

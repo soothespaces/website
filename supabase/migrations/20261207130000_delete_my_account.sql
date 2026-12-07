@@ -26,6 +26,12 @@
 --                              team content, with no foreign key to auth.users,
 --                              so the floors, photos and space edits stay.
 --
+-- Outside this database, Supabase's request logs, the auth audit log and
+-- backups still hold the old user id or email until they expire on their own
+-- schedule; the privacy policy says so. This function leaves
+-- auth.audit_log_entries alone: it is the abuse trail, and Supabase may limit
+-- what postgres can do in the auth schema, which would break every delete.
+--
 -- favorites and user_settings are deleted explicitly, and check-ins unlinked
 -- explicitly, so the outcome doesn't depend on each foreign key's on delete
 -- rule staying as it is.
@@ -39,9 +45,11 @@ as $$
 declare
   requesting_user uuid := auth.uid();
 begin
+  -- PT401 (PostgREST answers 401) only for "nobody is signed in", so the
+  -- app can tell it apart from a permission error, which is a bug.
   if requesting_user is null then
     raise exception 'Sign in to delete your account'
-      using errcode = '42501';
+      using errcode = 'PT401';
   end if;
 
   delete from public.favorites
@@ -65,5 +73,5 @@ comment on function public.delete_my_account() is
   'Deletes the caller''s account, settings and favorites; keeps their check-ins with no user.';
 
 revoke execute on function public.delete_my_account()
-  from public, anon, authenticated;
+  from public, anon, authenticated, service_role;
 grant execute on function public.delete_my_account() to authenticated;

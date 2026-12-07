@@ -5,7 +5,7 @@ create extension if not exists pgtap with schema extensions;
 grant usage on schema extensions to anon, authenticated;
 set local search_path = public, extensions;
 
-select plan(25);
+select plan(26);
 
 -- Two students and one admin, each with settings, a favorite and a check-in.
 insert into auth.users (id, email)
@@ -78,6 +78,10 @@ select ok(
   has_function_privilege('authenticated', 'public.delete_my_account()', 'execute'),
   'authenticated can execute delete_my_account'
 );
+select ok(
+  not has_function_privilege('service_role', 'public.delete_my_account()', 'execute'),
+  'service_role cannot execute delete_my_account'
+);
 
 -- A guest can't call it.
 set local role anon;
@@ -97,7 +101,7 @@ set local request.jwt.claims = '{"role":"authenticated"}';
 
 select throws_ok(
   $$select public.delete_my_account()$$,
-  '42501',
+  'PT401',
   'Sign in to delete your account',
   'a request with no signed-in user is refused'
 );

@@ -312,9 +312,9 @@ user can see their own check-in history. Migration
 
 ### Deleting an account (added 2026-12-06)
 
-Migration `20261206200000_delete_my_account.sql` adds `public.delete_my_account()`,
-`security definer`, executable by `authenticated` only, no arguments. It raises
-`42501` without a signed-in user, otherwise deletes the caller's own rows and then
+Migration `20261207130000_delete_my_account.sql` adds `public.delete_my_account()`,
+`security definer`, executable by `authenticated` only (not `anon` or `service_role`), no arguments. It raises
+`PT401` (HTTP 401) without a signed-in user, otherwise deletes the caller's own rows and then
 `auth.users where id = auth.uid()`. The app calls it from a Server Action with the
 user's session (`src/features/account/actions.ts`), so the secret key never enters
 the app runtime. Deleting an account that is already gone is not an error.
@@ -328,6 +328,11 @@ the app runtime. Deleting an account that is already gone is not an error.
 | `private.admins` | Untouched. Keyed by email, so an admin who signs up again with the same address is still an admin |
 | `floor_alignments.aligned_by`, `photos.uploaded_by`, `space_locations.created_by` | Untouched. Admin emails on team content, no foreign key to `auth.users` |
 | `storage.objects.owner` | No foreign key to `auth.users` on current Supabase Storage, so an admin's uploads stay |
+
+It leaves `auth.audit_log_entries` alone: that is the abuse trail, and a
+permission change there would make every delete fail. Supabase's request logs,
+the auth audit log and backups keep the old id or email until they expire, which
+the privacy policy says.
 
 After deleting, the action signs out like `/auth/signout`, and the browser clears
 every `soothe-`, `soothespaces:` and `sb-` key from local and session storage
@@ -923,7 +928,7 @@ supabase/migrations/
   20261108220000_hide_admin_emails.sql     admin    admin emails, classroom contacts off the Data API
   20261109060000_short_names.sql           WP3      short names for buildings and spaces
   20261206120000_demo_data_flag.sql        demo     is_demo on check_ins and favorites (docs/technical/demo-data.md)
-  20261206200000_delete_my_account.sql     WP2      delete_my_account() for "Delete account"
+  20261207130000_delete_my_account.sql     WP2      delete_my_account() for "Delete account"
 supabase/tests/
   mvp_backend.test.sql                     shared   pgTAP, run by `supabase test db`
   bookable_items.test.sql, photo_placement.test.sql, hours_and_google.test.sql,
