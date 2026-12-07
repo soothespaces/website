@@ -273,16 +273,20 @@ const SECTIONS = [
         </p>
         <p>
           Deleting your account deletes the account itself, the preferences
-          saved to it, and the places saved to Your spots, and signs you out.
-          On the device you delete it from, it also clears the preferences and
-          prompts this site keeps in your browser. If you sign in again with
+          saved to it, and the places saved to Your spots. On the device you
+          delete it from, it signs you out and clears the preferences and
+          prompts this site keeps in your browser. Other devices are signed
+          out when their session next refreshes. If you sign in again with
           the same Google account, you start over as a new account.
         </p>
         <p>
           Your check-ins are kept, without your account id. They still count
-          in the anonymous totals, so those totals don&apos;t change, but
-          nothing links them to you any more, and they no longer appear in
-          your own history. There is no public copy of your name next to a
+          in the anonymous totals, so those totals don&apos;t change, and they
+          no longer appear in your own history. Our live database no longer
+          links them to you. Records kept by our service providers, such as
+          sign-in and request logs and database backups, can still hold your
+          email or old account id until they expire on the providers&apos;
+          own schedules. There is no public copy of your name next to a
           check-in to retract, because that copy is never created. If you want
           your check-ins removed from the totals as well, email us before you
           delete your account: once it is deleted, we can no longer tell which
@@ -309,7 +313,7 @@ const SECTIONS = [
         <li>
           Delete your account from{" "}
           <LegalLink href={ROUTES.accountPreferences}>Account preferences</LegalLink>.
-          Your check-ins stay in the anonymous totals with no link to you.
+          Your check-ins stay in the anonymous totals without your account id.
         </li>
         <li>
           Ask us to remove the check-ins tied to your account as well. Use the

@@ -120,7 +120,7 @@ const SECTIONS = [
           You give the project permission to store your check-in and to show it
           to the public only as part of those anonymous totals, for as long as
           we keep the row. If you delete your account, the rows stay in those
-          totals with no link to you. You can ask us to remove your rows
+          totals without your account id. You can ask us to remove your rows
           instead, before you delete the account, as described in the privacy
           policy. Removing them takes them out of totals going forward.
         </p>

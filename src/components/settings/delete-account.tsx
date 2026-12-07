@@ -30,7 +30,7 @@ import { useSession } from "@/lib/auth/use-session";
 import { ROUTES } from "@/lib/site";
 
 // The last section of /settings, for signed-in users only. What it deletes
-// and keeps is public.delete_my_account() (migration 20261206200000).
+// and keeps is public.delete_my_account() (migration 20261207130000).
 export function DeleteAccountSection() {
   const { user } = useSession();
   const email = user?.email ?? null;
@@ -61,7 +61,7 @@ export function DeleteAccountSection() {
         <h3 className="text-base">What stays</h3>
         <p>
           Your past check-ins stay in the anonymous totals everyone sees, so those totals don&apos;t
-          change. Nothing links them to you any more.
+          change. Your account id is removed from them, so the app no longer links them to you.
         </p>
       </div>
 
@@ -93,8 +93,16 @@ function DeleteAccountDialog({ email }: { email: string | null }) {
     }
   }
 
-  function run() {
+  // Submit and Try again both come through here, so the typed word is
+  // checked every time, including after it was edited following a failure.
+  function confirmAndDelete() {
     if (busy) return;
+    if (!confirmationMatches(text)) {
+      setFailure(null);
+      setInvalid(true);
+      inputRef.current?.focus();
+      return;
+    }
     setFailure(null);
     startTransition(async () => {
       let result: DeleteAccountResult;
@@ -117,13 +125,7 @@ function DeleteAccountDialog({ email }: { email: string | null }) {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy) return;
-    if (!confirmationMatches(text)) {
-      setInvalid(true);
-      inputRef.current?.focus();
-      return;
-    }
-    run();
+    confirmAndDelete();
   }
 
   return (
@@ -185,7 +187,7 @@ function DeleteAccountDialog({ email }: { email: string | null }) {
               </Button>
             </div>
           ) : failure ? (
-            <ErrorNote message={DELETE_FAILURE_MESSAGES[failure]} onRetry={run} />
+            <ErrorNote message={DELETE_FAILURE_MESSAGES[failure]} onRetry={confirmAndDelete} />
           ) : null}
 
           <p role="status" className="sr-only">
