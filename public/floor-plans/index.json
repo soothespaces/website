@@ -42,26 +42,26 @@
    "sha256": "f81a92fda3cd137922fd8fe5be3f5823752a5c3d6a1367591765a8a4e79920a0",
    "corners": [
     [
-     -83.7350486,
-     42.2838822
+     -83.7350443,
+     42.283884
     ],
     [
-     -83.7339838,
-     42.2839045
+     -83.7339835,
+     42.2839021
     ],
     [
-     -83.7339596,
+     -83.7339639,
      42.2832742
     ],
     [
-     -83.7350245,
-     42.2832519
+     -83.7350247,
+     42.2832561
     ]
    ],
    "width": 2000,
    "height": 1600,
    "footprint": "/floor-plans/footprints/taubman-library.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.171,
    "labeled": false,
@@ -76,26 +76,26 @@
    "sha256": "7b31bb698ddd8c31a5f0dafaf88376e7b49a208ae7b64d98776ff0b848d6871d",
    "corners": [
     [
-     -83.7350385,
-     42.2838635
+     -83.7350363,
+     42.283863
     ],
     [
-     -83.7339689,
-     42.2838793
+     -83.7339778,
+     42.2838806
     ],
     [
-     -83.7339529,
-     42.2832857
+     -83.73396,
+     42.2832933
     ],
     [
-     -83.7350225,
-     42.2832699
+     -83.7350184,
+     42.2832757
     ]
    ],
    "width": 2000,
    "height": 1500,
    "footprint": "/floor-plans/footprints/taubman-library.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.201,
    "labeled": true,
@@ -110,26 +110,26 @@
    "sha256": "de144327150200379e1ef3096c33c5171b12f654ca27641cd722042e9b3908a9",
    "corners": [
     [
-     -83.7350382,
-     42.2838763
+     -83.7350392,
+     42.2838762
     ],
     [
-     -83.7339853,
-     42.2838917
+     -83.733981,
+     42.2838931
     ],
     [
-     -83.7339687,
-     42.2832685
+     -83.7339628,
+     42.2832668
     ],
     [
-     -83.7350215,
-     42.2832531
+     -83.735021,
+     42.2832499
     ]
    ],
    "width": 2000,
    "height": 1600,
    "footprint": "/floor-plans/footprints/taubman-library.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.186,
    "labeled": false,
@@ -178,30 +178,31 @@
    "sha256": "7ff73f410c4f783a8c0209a32f71afc7edef39ecfabb8536ca529f0dfe7720e6",
    "corners": [
     [
-     -83.7130357,
-     42.2895055
+     -83.7130495,
+     42.289514
     ],
     [
-     -83.7130451,
-     42.2883382
+     -83.7130589,
+     42.2883549
     ],
     [
-     -83.7140659,
-     42.2883427
+     -83.7140726,
+     42.2883594
     ],
     [
-     -83.7140565,
-     42.28951
+     -83.7140632,
+     42.2895185
     ]
    ],
    "width": 2974,
    "height": 1924,
    "footprint": "/floor-plans/footprints/lurie-biomedical-engineering.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 1.087,
    "labeled": true,
-   "geojson": null
+   "geojson": "/floor-plans/ann-and-robert-h-lurie-biomedical-engineering-building/1.geojson",
+   "rooms": 80
   },
   {
    "building": "climate-and-space-research-building-csrb",
@@ -585,26 +586,26 @@
    "sha256": "12f6c6161454a62227984a302890beccccfafcfc607578b13389b79d4d97b6c2",
    "corners": [
     [
-     -83.7102297,
-     42.2948811
+     -83.7102518,
+     42.2948848
     ],
     [
-     -83.7087201,
-     42.2950658
+     -83.7087,
+     42.2950912
     ],
     [
-     -83.7085586,
-     42.2943434
+     -83.7085195,
+     42.2943486
     ],
     [
-     -83.7100681,
-     42.2941587
+     -83.7100713,
+     42.2941423
     ]
    ],
    "width": 2974,
    "height": 1924,
    "footprint": "/floor-plans/footprints/ford-robotics.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.559,
    "labeled": true,
@@ -653,26 +654,26 @@
    "sha256": "28bed2416ce9ba7f7671f7240f11de1e48269702b81c85558498fb1f2e8a112d",
    "corners": [
     [
-     -83.712739,
-     42.2938186
+     -83.7127381,
+     42.2938135
     ],
     [
-     -83.7111568,
-     42.2938118
+     -83.7111606,
+     42.2938128
     ],
     [
-     -83.7111628,
-     42.2930546
+     -83.7111612,
+     42.2930579
     ],
     [
-     -83.7127449,
-     42.2930614
+     -83.7127387,
+     42.2930586
     ]
    ],
    "width": 2974,
    "height": 1924,
    "footprint": "/floor-plans/footprints/fxb.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.34,
    "labeled": true,
@@ -687,26 +688,26 @@
    "sha256": "bf48e37d7430827bb60acbdc5d601a0997360adf142fa229db79f2ac450b4933",
    "corners": [
     [
-     -83.7156549,
-     42.2939597
+     -83.7156469,
+     42.2939578
     ],
     [
-     -83.7123074,
-     42.2939604
+     -83.7123095,
+     42.2939628
     ],
     [
-     -83.7123068,
-     42.2923094
+     -83.712305,
+     42.2923168
     ],
     [
-     -83.7156542,
-     42.2923087
+     -83.7156424,
+     42.2923118
     ]
    ],
    "width": 6299,
    "height": 4200,
    "footprint": "/floor-plans/footprints/gg-brown.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.254,
    "labeled": true,
@@ -1401,26 +1402,26 @@
    "sha256": "bd16d6894ac1a7182ec309ce476b05d6a4f5f568b6b79c83d8649b0ad5bc9bbd",
    "corners": [
     [
-     -83.7375373,
-     42.2760291
+     -83.7375419,
+     42.2760306
     ],
     [
-     -83.7368594,
-     42.2760343
+     -83.7368593,
+     42.2760367
     ],
     [
-     -83.7368479,
-     42.2752151
+     -83.7368458,
+     42.2752118
     ],
     [
-     -83.7375258,
-     42.2752099
+     -83.7375284,
+     42.2752057
     ]
    ],
    "width": 1110,
    "height": 1813,
    "footprint": "/floor-plans/footprints/shapiro.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.423,
    "labeled": true,
@@ -1605,26 +1606,26 @@
    "sha256": "9e592faa9ca33bcafa3517d291c92d5bf4210a1625070e7a7414a66f8b304952",
    "corners": [
     [
-     -83.7406527,
-     42.2727607
+     -83.7406523,
+     42.2727623
     ],
     [
-     -83.7398619,
-     42.2727647
+     -83.7398599,
+     42.2727664
     ],
     [
-     -83.7398548,
-     42.2720075
+     -83.7398528,
+     42.2720076
     ],
     [
-     -83.7406456,
-     42.2720034
+     -83.7406452,
+     42.2720036
     ]
    ],
    "width": 1700,
    "height": 2200,
    "footprint": "/floor-plans/footprints/weill-hall.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.141,
    "labeled": true,
@@ -1673,26 +1674,26 @@
    "sha256": "79fbe5985e54d2243438c984e74dcbf294414e0c81794bcc228a117e84408962",
    "corners": [
     [
-     -83.7399151,
-     42.277397
+     -83.7399163,
+     42.277401
     ],
     [
-     -83.7390954,
-     42.2774108
+     -83.739108,
+     42.2774125
     ],
     [
-     -83.7390762,
-     42.2767851
+     -83.739092,
+     42.2767955
     ],
     [
-     -83.7398959,
-     42.2767714
+     -83.7399003,
+     42.276784
     ]
    ],
    "width": 1329,
    "height": 1371,
    "footprint": "/floor-plans/footprints/mason-hall.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.641,
    "labeled": true,
@@ -1877,30 +1878,31 @@
    "sha256": "f882d07b1418db19506c5055e8fd0466487ef0a9b3cdea71e064536bc0a4ac02",
    "corners": [
     [
-     -83.7420414,
-     42.2755578
+     -83.7420742,
+     42.2755675
     ],
     [
-     -83.7409961,
-     42.2755715
+     -83.7410099,
+     42.2755801
     ],
     [
-     -83.7409675,
-     42.2743819
+     -83.7409836,
+     42.2743688
     ],
     [
-     -83.7420128,
-     42.2743681
+     -83.742048,
+     42.2743562
     ]
    ],
    "width": 1600,
    "height": 2461,
    "footprint": "/floor-plans/footprints/michigan-union.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 1.164,
    "labeled": true,
-   "geojson": null
+   "geojson": "/floor-plans/michigan-union/-1.geojson",
+   "rooms": 101
   },
   {
    "building": "michigan-union",
@@ -1910,26 +1912,26 @@
    "sha256": "054eb639933f565d8120ef487f0ab271b04d44f537d16f39579bdca224e92615",
    "corners": [
     [
-     -83.742093,
-     42.2755683
+     -83.7420861,
+     42.2755787
     ],
     [
-     -83.7410162,
-     42.2755877
+     -83.7410069,
+     42.2755856
     ],
     [
-     -83.740976,
-     42.2743638
+     -83.7409926,
+     42.2743588
     ],
     [
-     -83.7420528,
-     42.2743444
+     -83.7420718,
+     42.2743519
     ]
    ],
    "width": 1600,
    "height": 2458,
    "footprint": "/floor-plans/footprints/michigan-union.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.361,
    "labeled": true,
@@ -1944,26 +1946,26 @@
    "sha256": "1c892146751ae1d42e26d70114ff8490b702cfb0b7b4b649a4323a437357c163",
    "corners": [
     [
-     -83.7420987,
-     42.2755641
+     -83.7420907,
+     42.2755734
     ],
     [
-     -83.7409972,
-     42.2755863
+     -83.740989,
+     42.2755828
     ],
     [
-     -83.7409524,
-     42.2743679
+     -83.7409701,
+     42.274364
     ],
     [
-     -83.7420539,
-     42.2743458
+     -83.7420719,
+     42.2743547
     ]
    ],
    "width": 1600,
    "height": 2392,
    "footprint": "/floor-plans/footprints/michigan-union.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.411,
    "labeled": false,
@@ -1978,30 +1980,31 @@
    "sha256": "089acdfec0de00dfed26230054e9a10af078cfe5bc15d27fb7c8b8db6cbd754a",
    "corners": [
     [
-     -83.7340917,
-     42.2810424
+     -83.7340864,
+     42.2810547
     ],
     [
-     -83.7336678,
-     42.2810734
+     -83.7336674,
+     42.2810652
     ],
     [
-     -83.7335709,
-     42.2803492
+     -83.7336345,
+     42.2803495
     ],
     [
-     -83.7339948,
-     42.2803182
+     -83.7340535,
+     42.280339
     ]
    ],
    "width": 680,
    "height": 1570,
    "footprint": "/floor-plans/footprints/palmer-commons.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 0.991,
    "labeled": true,
-   "geojson": null
+   "geojson": "/floor-plans/palmer-commons/3.geojson",
+   "rooms": 35
   },
   {
    "building": "samuel-trask-dana-building",
@@ -2045,30 +2048,31 @@
    "sha256": "6cbd8c6fbb18de866c07a3a4bd3f8ed1547cc7cc0c274a4f3fe9a1f0017f7ed9",
    "corners": [
     [
-     -83.7370596,
-     42.2748674
+     -83.7371367,
+     42.2749069
     ],
     [
-     -83.735844,
-     42.2748714
+     -83.7358173,
+     42.2749146
     ],
     [
-     -83.7358404,
-     42.2742736
+     -83.7358103,
+     42.2742658
     ],
     [
-     -83.737056,
-     42.2742696
+     -83.7371297,
+     42.274258
     ]
    ],
    "width": 1959,
    "height": 1302,
    "footprint": "/floor-plans/footprints/school-of-social-work.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 0.69,
    "labeled": true,
-   "geojson": null
+   "geojson": "/floor-plans/school-of-social-work-building/0.geojson",
+   "rooms": 57
   },
   {
    "building": "tappan-hall",
@@ -2112,26 +2116,26 @@
    "sha256": "d05a6d042f9790006f4119c9cd4d9dc721c71445fa9cd9f5d5c8b69cb4939ec0",
    "corners": [
     [
-     -83.7396077,
-     42.2757593
+     -83.7396122,
+     42.2757589
     ],
     [
-     -83.7389491,
-     42.2757605
+     -83.7389536,
+     42.2757627
     ],
     [
-     -83.7389472,
-     42.2751883
+     -83.7389476,
+     42.2751905
     ],
     [
-     -83.7396058,
-     42.2751871
+     -83.7396062,
+     42.2751867
     ]
    ],
    "width": 1068,
    "height": 1254,
    "footprint": "/floor-plans/footprints/tappan.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.173,
    "labeled": false,
@@ -2248,30 +2252,31 @@
    "sha256": "b90f2b1f4f2385eb401308a94b04fd2e580124a6fbe0e1dc67b5cbe47fbb50fd",
    "corners": [
     [
-     -83.7179798,
-     42.2916028
+     -83.717936,
+     42.2915918
     ],
     [
-     -83.7168841,
-     42.2915992
+     -83.7169112,
+     42.2915884
     ],
     [
-     -83.7168897,
-     42.290653
+     -83.7169165,
+     42.2907035
     ],
     [
-     -83.7179855,
-     42.2906566
+     -83.7179413,
+     42.2907069
     ]
    ],
    "width": 1500,
    "height": 1751,
    "footprint": "/floor-plans/footprints/pierpont-commons.json",
-   "aligned": "auto",
-   "usable": false,
+   "aligned": "manual",
+   "usable": true,
    "fitMedianMeters": 1.318,
    "labeled": true,
-   "geojson": null
+   "geojson": "/floor-plans/wilbur-k-pierpont-commons/0.geojson",
+   "rooms": 102
   },
   {
    "building": "wilbur-k-pierpont-commons",
@@ -2281,26 +2286,26 @@
    "sha256": "612c354935519860c3173818f0bc8faf62e4df5d74ab48733b9827fbe25725d1",
    "corners": [
     [
-     -83.7179922,
-     42.2916104
+     -83.7179859,
+     42.2916048
     ],
     [
-     -83.7168944,
-     42.2916027
+     -83.7169056,
+     42.2915986
     ],
     [
-     -83.7169067,
-     42.2906537
+     -83.7169154,
+     42.2906647
     ],
     [
-     -83.7180044,
-     42.2906614
+     -83.7179957,
+     42.2906709
     ]
    ],
    "width": 1500,
    "height": 1753,
    "footprint": "/floor-plans/footprints/pierpont-commons.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.577,
    "labeled": true,
@@ -2315,26 +2320,26 @@
    "sha256": "ab27f89cafe7d63f07122dcdd71d6e388c9bdd85a0604cbdd8f8cad4c3567391",
    "corners": [
     [
-     -83.7379864,
-     42.2784726
+     -83.7379849,
+     42.278468
     ],
     [
-     -83.7360555,
-     42.2784944
+     -83.7360597,
+     42.2784873
     ],
     [
-     -83.736037,
-     42.2775977
+     -83.7360434,
+     42.2775933
     ],
     [
-     -83.7379679,
-     42.2775759
+     -83.7379686,
+     42.277574
     ]
    ],
    "width": 3126,
    "height": 1962,
    "footprint": "/floor-plans/footprints/chemistry.json",
-   "aligned": "auto",
+   "aligned": "manual",
    "usable": true,
    "fitMedianMeters": 0.596,
    "labeled": true,

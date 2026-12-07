@@ -54,7 +54,14 @@ footprint, and ties the footprint's `loc_ObjectNum` to the building (see
 `src/features/map/floor-wings.ts`). A record may carry an optional `wing` label;
 without one it comes from the FO names. Each GeoJSON has `layer: "room"`
 polygons (with `roomNumber` when the floor has a labels file) and one
-`layer: "structure"` MultiPolygon of the drawing's ink. In MapLibre, add it as
+`layer: "structure"` MultiPolygon of the drawing's ink, and one `layer: "outline"`
+polygon per sheet (tagged with its `sheet`): that floor's own outer wall, the
+silhouette `fit_outline.py` fits, through the sheet's final corners. FO's
+footprint is one shape for every floor, and floors differ (Shapiro's basement is
+narrower than the floors above), so the map paints the plate under a floor and
+outlines the open building with it instead of the footprint. Every outline is
+also collected in `public/floor-plans/outlines.geojson` (with `building`,
+`floor` and `sheet`), which the 3D view stacks into a building. In MapLibre, add it as
 a GeoJSON source and draw rooms as a fill and structure as a dark fill above
 it. Unlike the raster, it stays sharp at every zoom.
 

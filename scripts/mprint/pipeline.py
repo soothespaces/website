@@ -30,9 +30,12 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from fit_outline import fit_plan, render_preview as render_fit
+import numpy as np
+
+from fit_outline import fit_plan, outer_ring, render_preview as render_fit
+from geom import lnglat_homography, signed_area
 from read_rooms import expected_rooms, grow, write_report
-from vectorize import render_preview, vectorize
+from vectorize import geometry_of, render_preview, vectorize
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = HERE.parent.parent / "public" / "floor-plans"
@@ -65,6 +68,8 @@ def map_features(collection: dict, names: dict[str, str] | None = None) -> list[
     for feature in collection["features"]:
         props = feature["properties"]
         keep = {"layer": props["layer"]}
+        if props["layer"] == "outline":
+            keep["sheet"] = props["sheet"]
         if props["layer"] == "room":
             keep["roomNumber"] = props["roomNumber"]
             if names and props["roomNumber"] in names:
@@ -172,7 +177,62 @@ def run(entry: dict, sheets: Path, previews: Path | None, saved: dict[str, dict]
     record["rooms"] = sum(1 for f in collection["features"] if f["properties"]["layer"] == "room")
     if previews:
         render_preview(rgb, room_ids, records, gray < spec["wall"], 1.0, previews / f"{sheet}_vector.png")
-    return record, map_features(collection, names)
+    features = map_features(collection, names)
+    outline = sheet_outline(gray, entry, fit["corners"], sheet)
+    if outline is not None:
+        features.append(outline)
+    return record, features
+
+
+def sheet_outline(gray, entry: dict, corners: list, sheet: str) -> dict | None:
+    """
+    The floor's own outer wall, through the same corners as its rooms: the
+    silhouette fit_outline.py fits to the footprint, but of this sheet. FO's
+    footprint is one shape for every floor (and Shapiro's basement, say, is
+    narrower), so the map paints and outlines a floor with this instead,
+    and the 3D view stacks these.
+    """
+    try:
+        ring = outer_ring(gray, 200, 2.0, entry.get("close", 0))
+    except RuntimeError as error:
+        print(f"{sheet}: no outline ({error})", file=sys.stderr)
+        return None
+    if signed_area(ring) < 0:
+        ring = ring[::-1]  # an exterior, as mask_polygons hands them over
+    height, width = gray.shape
+    hom = lnglat_homography(width, height, np.asarray(corners, dtype=float))
+    geometry = geometry_of([(ring, [])], hom, True)
+    if geometry is None:
+        return None
+    return {"type": "Feature", "properties": {"layer": "outline", "sheet": sheet}, "geometry": geometry}
+
+
+def write_outlines(floors: list[dict]) -> None:
+    """
+    Every drawn sheet's outline in one small file, tagged with its building,
+    floor and sheet, so the 3D view can stack a building's floors without
+    loading each floor's rooms. Read back from the floor GeoJSON, so a run
+    with --only still lists every floor.
+    """
+    features = []
+    cache: dict[str, dict] = {}
+    for record in floors:
+        path = record.get("geojson")
+        if not path:
+            continue
+        if path not in cache:
+            cache[path] = json.loads((PUBLIC.parent / path.lstrip("/")).read_text())
+        for feature in cache[path]["features"]:
+            props = feature["properties"]
+            if props.get("layer") == "outline" and props.get("sheet") == record["sheet"]:
+                features.append({
+                    "type": "Feature",
+                    "properties": {"building": record["building"], "floor": record["floor"], "sheet": record["sheet"]},
+                    "geometry": feature["geometry"],
+                })
+    (PUBLIC / "outlines.geojson").write_text(
+        json.dumps({"type": "FeatureCollection", "features": features}, separators=(",", ":")) + "\n"
+    )
 
 
 def write_floor(building: str, floor: int, features: list[dict]) -> str:
@@ -216,6 +276,7 @@ def main() -> None:
     PUBLIC.mkdir(parents=True, exist_ok=True)
     floors = sorted(index.values(), key=lambda f: (f["building"], f["floor"], f["sheet"]))
     index_path.write_text(json.dumps({"floors": floors}, indent=1) + "\n")
+    write_outlines(floors)
 
 
 if __name__ == "__main__":

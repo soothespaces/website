@@ -56,6 +56,11 @@ function useLabelFont() {
   return font;
 }
 
+/** Whether a floor's GeoJSON carries its outer wall (layer "outline"). */
+export function hasOutline(planData: GeoJSON.FeatureCollection | null | undefined) {
+  return planData?.features.some((feature) => feature.properties?.layer === "outline") ?? false;
+}
+
 // One floor of a building, drawn from the vector floor plan the MPrint
 // pipeline made (public/floor-plans/<building>/<floor>.geojson): walls and
 // structure, rooms on top, then room numbers or names when zoomed in. Sits
@@ -83,10 +88,37 @@ export function FloorPlanLayers({
   // One wing's level shares its floor's GeoJSON with the other wing, so it
   // waits for its own features instead of drawing the whole file.
   const data = coloring.planData ?? (plan.wing ? EMPTY_PLAN : plan.geojson);
+  // The floor's own outer wall, when the pipeline drew one: the plate and
+  // the selection outline follow it instead of FO's footprint, which is one
+  // shape for every floor.
+  const outlined = hasOutline(coloring.planData);
   return (
     <>
       {/* Keyed by URL so switching floors swaps the data in place. */}
       <Source key={plan.geojson} id={id} type="geojson" data={data}>
+      {outlined ? (
+        <Layer
+          id="floor-plan-plate"
+          type="fill"
+          // No minzoom: FO's fill steps aside at every zoom, so this covers for it.
+          filter={["==", ["get", "layer"], "outline"]}
+          paint={{ "fill-color": colors.card, "fill-opacity": 1 }}
+          beforeId={SLOTS.floorPlate}
+        />
+      ) : null}
+      {outlined ? (
+        <Layer
+          id="floor-plan-outline"
+          type="line"
+          filter={["==", ["get", "layer"], "outline"]}
+          layout={{ "line-join": "round" }}
+          paint={{
+            "line-color": colors.primary,
+            "line-width": ["interpolate", ["linear"], ["zoom"], 14, 2, 19, 4],
+          }}
+          beforeId={SLOTS.overlays}
+        />
+      ) : null}
       <Layer
         id={`${id}-structure`}
         type="fill"
@@ -166,7 +198,7 @@ export function FloorPlanLayers({
         />
       ) : null}
     </Source>
-      {recordNumber ? (
+      {recordNumber && !outlined ? (
         <Layer
           id="floor-plan-plate"
           type="fill"

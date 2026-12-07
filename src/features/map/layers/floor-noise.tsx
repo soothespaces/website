@@ -43,7 +43,7 @@ import { parseArea } from "./sheet-coords";
 
 type NoiseToken = "noise-quiet" | "noise-low" | "noise-conversational" | "noise-loud";
 
-const NOISE_TOKEN: Record<NoiseLevel, NoiseToken> = {
+export const NOISE_TOKEN: Record<NoiseLevel, NoiseToken> = {
   quiet: "noise-quiet",
   low_noise: "noise-low",
   conversational: "noise-conversational",

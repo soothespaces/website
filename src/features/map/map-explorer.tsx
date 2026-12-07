@@ -14,7 +14,10 @@ import { FloorLegend } from "./floor-legend";
 import { StudyLegend } from "./study-legend";
 import { StudyBuildingLayers } from "./layers/study-buildings";
 import { FLOOR_PRINTERS_LAYER } from "./layers/floor-printer-points";
-import { FLOOR_PLAN_MIN_ZOOM, FloorPlanLayers } from "./layers/floor-plans";
+import { FLOOR_PLAN_MIN_ZOOM, FloorPlanLayers, hasOutline } from "./layers/floor-plans";
+import { useFloorColoring } from "./layers/floor-noise";
+import { FloorStack3D, ThreeDBuildings } from "./layers/three-d";
+import { stackFor } from "./three-d";
 import { ROOM_AVAILABILITY_HIT_LAYER, RoomAvailabilityPin } from "./layers/floor-room-availability";
 import { normalizeRoomNumber, propertyRoomNumber } from "./layers/room-match";
 import { entranceFloorName as floorName } from "@/features/side-view/building/copy";
@@ -29,6 +32,8 @@ import { useMapColors } from "./use-map-colors";
 import type { Entrance, SpaceSpot } from "./use-map-data";
 
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+const NO_RECORDS: readonly string[] = [];
 
 // How far, in pixels, a click can land from a door and still pick it.
 const TAP_SLOP = 10;
@@ -51,6 +56,8 @@ export function MapExplorer() {
     setEntrance,
     layers,
     setLayers,
+    threeD,
+    floorPlans,
     plan: statePlan,
     showWing,
     route,
@@ -248,7 +255,7 @@ export function MapExplorer() {
         ]),
       ]
     : [];
-  const outlined = selectedRecords.length
+  const outlinedRecords = selectedRecords.length
     ? selectedRecords
     : entrance?.building_record_number
       ? [entrance.building_record_number]
@@ -257,23 +264,68 @@ export function MapExplorer() {
   // The plate covers the footprint under the plan: one wing's, when the plan
   // is one wing's level, so the other wing keeps its study color.
   const plate = plan ? (plan.wing ? (plan.wing.record ?? null) : (selectedBuilding?.recordNumber ?? null)) : null;
+  // The footprints the plan covers: one wing's, or every footprint of the building.
+  const planRecords = plan ? (plan.wing ? (plan.wing.record ? [plan.wing.record] : []) : selectedRecords) : [];
+  // Cached by the floor-plan layers, which load it; this only reads it.
+  const outlined = hasOutline(useFloorColoring(plan ?? null).planData);
+  const stackPlans = plan ? floorPlans.get(plan.building) : undefined;
+  // The rooms map keeps its flat free-and-booked plan, 3D or not.
+  const stacked = threeD && plan && stackPlans && route.kind !== "rooms-map" ? plan : null;
+  // FO's footprint is one shape for every floor; where the floor's own wall
+  // (or the 3D stack) is drawn, FO's fills and outline step aside.
+  // Keyed by contents: planRecords is a new array every render.
+  const planKey = planRecords.join(",");
+  const openRecords = useMemo(() => (planKey ? planKey.split(",") : []), [planKey]);
+  const drawnElsewhere = stacked || outlined ? openRecords : NO_RECORDS;
+  // The open building's other wings, cut at the top of the stack.
+  const otherWings = stacked?.wing
+    ? (stacked.wings ?? []).flatMap((wing) => (wing.code !== stacked.wing!.code && wing.record ? [wing.record] : []))
+    : [];
+  const capHeight = stacked && stackPlans ? (stackFor(stackPlans, stacked).slabs.at(-1)?.top ?? 0) : 0;
+  const capKey = otherWings.length ? `${otherWings.join(",")}@${capHeight}` : "";
+  const capped = useMemo(() => {
+    if (!capKey) return null;
+    const [records, height] = capKey.split("@");
+    return { records: records!.split(","), height: Number(height) };
+  }, [capKey]);
 
   return (
     <>
-      <CampusDetailLayers theme={theme} visible={layers.campus} />
-      <BuildingLayers selectedRecordNumbers={outlined} colors={colors} />
+      <CampusDetailLayers theme={theme} visible={layers.campus} hiddenRecords={drawnElsewhere} />
+      <BuildingLayers
+        selectedRecordNumbers={outlinedRecords}
+        colors={colors}
+        drawnElsewhere={drawnElsewhere}
+      />
       <StudyBuildingLayers
         spaces={spaces}
         buildingsBySlug={buildingsBySlug}
         colors={colors}
         show={data.loaded}
+        hiddenRecords={drawnElsewhere}
       />
-      <FloorPlanLayers
-        plan={plan ?? null}
-        colors={colors}
-        availability={route.kind === "rooms-map"}
-        recordNumber={plate}
-      />
+      {threeD ? (
+        <ThreeDBuildings
+          floorPlans={floorPlans}
+          buildingsBySlug={buildingsBySlug}
+          spaces={spaces}
+          colors={colors}
+          // Any open plan: the stack stands in for it, or (on the rooms map)
+          // the flat plan has to stay visible.
+          hidden={plan ? openRecords : NO_RECORDS}
+          capped={capped}
+        />
+      ) : null}
+      {stacked && stackPlans ? (
+        <FloorStack3D plan={stacked} plans={stackPlans} colors={colors} />
+      ) : (
+        <FloorPlanLayers
+          plan={plan ?? null}
+          colors={colors}
+          availability={route.kind === "rooms-map"}
+          recordNumber={plate}
+        />
+      )}
       {route.kind === "rooms-map" && plan ? <RoomAvailabilityPin geojson={plan.geojson} /> : null}
       {plan ? <FloorLegend plan={plan} /> : null}
       {!plan && data.loaded ? <StudyLegend /> : null}
