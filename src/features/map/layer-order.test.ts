@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { basemapLayersToLower, campusDetailBeforeId, floorPlanBeforeId, type StackLayer } from "./layer-order.ts";
+import {
+  basemapLayersToLower,
+  campusDetailBeforeId,
+  FLOOR_BAND_SLOTS,
+  floorPlanBeforeId,
+  SLOTS,
+  type StackLayer,
+} from "./layer-order.ts";
 
 test("the dark basemap keeps the floor plan above its building footprint", () => {
   const layers = [
@@ -118,4 +125,49 @@ test("our own layers are never moved", () => {
     { id: "slot-floor-plans", type: "background" },
   ];
   assert.equal(basemapLayersToLower(layers), null);
+});
+
+// What map.addLayer(layer, beforeId) does to the list: MapLibre refuses a
+// beforeId that isn't in the stack (and drops the layer), so that throws here.
+function add(stack: string[], id: string, beforeId?: string) {
+  if (beforeId === undefined) return [...stack, id];
+  const at = stack.indexOf(beforeId);
+  if (at < 0) throw new Error(`Cannot add layer "${id}" before non-existing layer "${beforeId}".`);
+  return [...stack.slice(0, at), id, ...stack.slice(at)];
+}
+
+// The floor-plan band as LayerSlots builds it over a basemap, then the
+// layers that use it, added in `order`.
+function band(order: readonly (readonly [string, string])[]) {
+  let stack = ["water", "building", "water_name"];
+  stack = add(stack, SLOTS.campusDetail, "water_name");
+  for (const slot of FLOOR_BAND_SLOTS) stack = add(stack, slot, "water_name");
+  stack = add(stack, SLOTS.overlays);
+  for (const [id, beforeId] of order) stack = add(stack, id, beforeId);
+  return stack;
+}
+
+test("the floor plate sits right under the floor plan, whichever mounts first", () => {
+  const plate = ["floor-plan-plate", SLOTS.floorPlate] as const;
+  const study = ["study-buildings", SLOTS.buildingColors] as const;
+  const plan = [
+    ["floor-plan-structure", SLOTS.floorPlans],
+    ["floor-plan-rooms", SLOTS.floorPlans],
+  ] as const;
+  for (const order of [
+    [plate, ...plan, study],
+    [...plan, plate, study],
+    [study, ...plan, plate],
+  ]) {
+    const stack = band(order);
+    const at = (id: string) => stack.indexOf(id);
+    assert.ok(at("study-buildings") < at("floor-plan-plate"), stack.join(" "));
+    assert.ok(at("floor-plan-plate") < at("floor-plan-structure"), stack.join(" "));
+    assert.ok(at("floor-plan-structure") < at("floor-plan-rooms"), stack.join(" "));
+    // Only invisible slots between the plate and the structure it hides the basemap under.
+    const between = stack.slice(at("floor-plan-plate") + 1, at("floor-plan-structure"));
+    assert.ok(between.every((id) => id.startsWith("slot-")), between.join(" "));
+    // And the whole band stays under the basemap's labels.
+    assert.ok(at("floor-plan-rooms") < at("water_name"), stack.join(" "));
+  }
 });

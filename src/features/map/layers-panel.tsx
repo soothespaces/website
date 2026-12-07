@@ -54,23 +54,29 @@ export function LayersPanel({
   const { route } = useMapState();
   // The floating search bar is gone while Home is open, so the button sits higher.
   const home = route.kind === "home" && Boolean(panelRegistry.home);
+  // Open, the list scrolls inside the map above the phone sheet's peek
+  // instead of running under it, which hid half the options on a phone held
+  // sideways.
+  const room = home
+    ? "max-h-[calc(100%-var(--map-sheet-peek)-1.125rem)]"
+    : "max-h-[calc(100%-var(--map-sheet-peek)-4.75rem)]";
 
   return (
     <Collapsible.Root
       open={open}
       onOpenChange={setOpen}
-      className={`absolute left-2.5 z-10 rounded-md bg-card text-card-foreground shadow-[0_0_0_1px_var(--input)] md:top-2.5 ${
+      className={`absolute left-2.5 z-10 flex flex-col rounded-md bg-card text-card-foreground shadow-[0_0_0_1px_var(--input)] md:top-2.5 md:max-h-[calc(100%-1.25rem)] ${
         home ? "top-2.5" : "top-[4.25rem]"
-      }`}
+      } ${room}`}
       // Keeps the panel clear of the zoom and locate buttons on the right.
       // A map overlay, not a page column, so it isn't PageWidth.
       style={{ maxWidth: "calc(100% - 5rem)" }}
     >
-      <Collapsible.Trigger className="flex min-h-11 w-full items-center gap-2 rounded-md px-3 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+      <Collapsible.Trigger className="flex min-h-11 w-full shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
         <LayersIcon className="size-5" />
         Layers
       </Collapsible.Trigger>
-      <Collapsible.Content>
+      <Collapsible.Content className="min-h-0 overflow-y-auto overscroll-contain">
         <fieldset className="flex flex-col gap-1 border-t border-border px-3 pt-2 pb-3">
           <legend className="sr-only">Show on the map</legend>
           {OPTIONS.map((option) => (

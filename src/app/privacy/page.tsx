@@ -266,20 +266,35 @@ const SECTIONS = [
     body: (
       <>
         <p>
-          We keep your account until you ask us to delete it, or until we close
-          it for abuse of the service.
+          We keep your account until you delete it, or until we close it for
+          abuse of the service. You can delete it yourself under Delete account
+          in{" "}
+          <LegalLink href={ROUTES.accountPreferences}>Account preferences</LegalLink>.
         </p>
         <p>
-          We keep check-in rows so the totals stay accurate and so rate limits
-          can work. If you ask us to delete your account, we delete the account
-          and the check-in rows tied to it. Totals on the site are computed from
-          the rows we still have, so those contributions drop out. There is no
-          public copy of your name next to a check-in to retract, because that
-          copy is never created.
+          Deleting your account deletes the account itself, the preferences
+          saved to it, and the places saved to Your spots. On the device you
+          delete it from, it signs you out and clears the preferences and
+          prompts this site keeps in your browser. Other devices are signed
+          out when their session next refreshes. If you sign in again with
+          the same Google account, you start over as a new account.
         </p>
         <p>
-          Display settings in local storage stay on your device until you clear
-          them. We cannot delete those for you.
+          Your check-ins are kept, without your account id. They still count
+          in the anonymous totals, so those totals don&apos;t change, and they
+          no longer appear in your own history. Our live database no longer
+          links them to you. Records kept by our service providers, such as
+          sign-in and request logs and database backups, can still hold your
+          email or old account id until they expire on the providers&apos;
+          own schedules. There is no public copy of your name next to a
+          check-in to retract, because that copy is never created. If you want
+          your check-ins removed from the totals as well, email us before you
+          delete your account: once it is deleted, we can no longer tell which
+          check-ins were yours.
+        </p>
+        <p>
+          Display settings in local storage on other devices stay there until
+          you clear them. We cannot delete those for you.
         </p>
       </>
     ),
@@ -296,8 +311,14 @@ const SECTIONS = [
           settings kept on the device.
         </li>
         <li>
-          Ask us to delete your account and the check-ins tied to it. Use the
-          contact below, from the @umich.edu address on the account.
+          Delete your account from{" "}
+          <LegalLink href={ROUTES.accountPreferences}>Account preferences</LegalLink>.
+          Your check-ins stay in the anonymous totals without your account id.
+        </li>
+        <li>
+          Ask us to remove the check-ins tied to your account as well. Use the
+          contact below, from the @umich.edu address on the account, before you
+          delete it.
         </li>
       </ul>
     ),

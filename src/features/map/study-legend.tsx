@@ -16,18 +16,25 @@ export function StudyLegend() {
   return (
     <section
       aria-label="Study buildings"
-      className="absolute right-2.5 bottom-8 z-10 max-md:bottom-[46%] rounded-md bg-card text-card-foreground shadow-[0_0_0_1px_var(--input)]"
+      data-map-legend=""
+      // Phones: just above the sheet's peek, left of the zoom and locate
+      // column. Open, it scrolls below the search bar, so the Legend button
+      // never slides under the search bar or the site header.
+      className="absolute right-2.5 bottom-8 z-10 flex min-h-11 max-h-[calc(100%-2.625rem)] flex-col rounded-md bg-card text-card-foreground shadow-[0_0_0_1px_var(--input)] max-md:right-[3.75rem] max-md:bottom-[calc(var(--map-sheet-peek)+0.5rem)] max-md:max-h-[calc(100%-var(--map-sheet-peek)-var(--map-overlay-top)-0.5rem)]"
     >
       <Button
         variant="ghost"
-        className="w-full justify-start md:hidden"
+        className="w-full shrink-0 justify-start md:hidden"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((current) => !current)}
       >
         Legend
       </Button>
-      <div id={panelId} className={open ? "flex flex-col gap-1.5 px-3 pt-1 pb-3" : "hidden flex-col gap-1.5 px-3 py-3 md:flex"}>
+      <div
+        id={panelId}
+        className={`min-h-0 flex-col gap-1.5 overflow-y-auto overscroll-contain px-3 ${open ? "flex pt-1 pb-3" : "hidden py-3 md:flex"}`}
+      >
         <h2 className="text-xs font-medium tracking-wide text-muted-foreground">STUDY SPACES</h2>
         <ul className="flex flex-col gap-1.5">
           {STEPS.map((step) => (

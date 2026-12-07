@@ -83,13 +83,27 @@ test("Google hours omit the cache window, and a one-day range is a single date",
     hoursSourceNote([
       { label: "Regular hours (Google Maps)", validFrom: "2026-10-09", validUntil: "2027-02-06", source: "google" },
     ]),
-    "Regular hours (Google Maps). From Google Maps.",
+    "Regular hours. From Google Maps.",
   );
   assert.equal(
     hoursSourceNote([{ label: null, validFrom: "2026-08-30", validUntil: "2027-05-08", source: "um_library" }]),
     "Aug 30 – May 8. From the U-M Library.",
   );
   assert.equal(hoursSourceNote([]), null);
+});
+
+test("hours copied from an official page credit the publisher the label names", () => {
+  assert.equal(
+    hoursSourceNote([
+      {
+        label: "Regular hours (ITS Campus Computing Sites)",
+        validFrom: "2026-12-06",
+        validUntil: "2027-04-05",
+        source: "manual",
+      },
+    ]),
+    "Regular hours. From ITS Campus Computing Sites.",
+  );
 });
 
 test("periods are named in date order, and a single day is not a range", () => {

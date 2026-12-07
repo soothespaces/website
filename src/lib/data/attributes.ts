@@ -47,7 +47,30 @@ export type AttributeSpace = {
   editedFields: readonly string[];
   /** From a floor-plan polygon: true is an enclosed room, false is an open area. */
   enclosed?: boolean | null;
+  /**
+   * `spaces.source_url`. The seed writes `manual` spaces from official U-M
+   * pages too; their page names the publisher ({@link officialPublisher}).
+   */
+  sourceUrl?: string | null;
 };
+
+/**
+ * The publisher of a seeded `manual` space, from its source_url: "ITS" for
+ * its.umich.edu, and so on. Null for a space added in the admin editor.
+ */
+export function officialPublisher(sourceUrl: string | null | undefined): string | null {
+  if (!sourceUrl) return null;
+  let host: string;
+  try {
+    host = new URL(sourceUrl).hostname;
+  } catch {
+    return null;
+  }
+  if (host === "its.umich.edu") return "ITS";
+  if (host === "uunions.umich.edu") return "University Unions";
+  if (host.endsWith(".libcal.com")) return "LibCal";
+  return null;
+}
 
 export type ResolvedAttributes = {
   noise: ResolvedValue | null;
@@ -109,10 +132,15 @@ function consensus<T extends string>(counts: Partial<Record<T, number>> | undefi
   return tie ? null : best;
 }
 
-function listingLabels(source: SpaceSource): { label: string; confirmed: string } | null {
+function listingLabels(space: Pick<AttributeSpace, "source" | "sourceUrl">): { label: string; confirmed: string } | null {
+  const { source } = space;
   if (source === "um_library") return { label: SOURCE_LABELS.library, confirmed: SOURCE_LABELS.confirmedLibrary };
   if (source === "mguide") return { label: SOURCE_LABELS.mguide, confirmed: SOURCE_LABELS.confirmedMguide };
-  if (source === "manual") return { label: SOURCE_LABELS.added, confirmed: SOURCE_LABELS.confirmedAdded };
+  if (source === "manual") {
+    const publisher = officialPublisher(space.sourceUrl);
+    if (publisher) return { label: `${publisher} listing`, confirmed: `${publisher} listing` };
+    return { label: SOURCE_LABELS.added, confirmed: SOURCE_LABELS.confirmedAdded };
+  }
   return null;
 }
 
@@ -140,22 +168,22 @@ function resolveChoice<T extends string>(options: {
   return null;
 }
 
-function shortSource(resolved: ResolvedValue, source: SpaceSource): string {
+function shortSource(resolved: ResolvedValue, space: Pick<AttributeSpace, "source" | "sourceUrl">): string {
   if (resolved.source === "check_ins" && !resolved.confirmed) return "check-ins";
   if (resolved.source === "admin") return "edited";
   if (resolved.source === "floor_plan") return "the floor plan";
-  if (source === "mguide") return "MGuide";
-  if (source === "manual") return "Added here";
+  if (space.source === "mguide") return "MGuide";
+  if (space.source === "manual") return officialPublisher(space.sourceUrl) ?? "Added here";
   return "U-M Library";
 }
 
-function lightingLabel(brightness: ResolvedValue | null, daylight: ResolvedValue | null, source: SpaceSource): string | null {
+function lightingLabel(brightness: ResolvedValue | null, daylight: ResolvedValue | null, space: Pick<AttributeSpace, "source" | "sourceUrl">): string | null {
   if (brightness && daylight) {
     // A hand-tagged side has no label; name only the other (QA-059).
     if (brightness.source === "admin") return daylight.sourceLabel || null;
     if (daylight.source === "admin") return brightness.sourceLabel || null;
-    const day = shortSource(daylight, source);
-    const bright = shortSource(brightness, source);
+    const day = shortSource(daylight, space);
+    const bright = shortSource(brightness, space);
     if (day !== bright) return `Daylight: ${day} · Brightness: ${bright}`;
     return daylight.sourceLabel;
   }
@@ -172,7 +200,7 @@ function seatsLabel(count: number): string {
  * when `source` is the library or MGuide. Missing values are null.
  */
 export function resolveAttributes(space: AttributeSpace, checkInSummary: CheckInSummary | null): ResolvedAttributes {
-  const listing = listingLabels(space.source);
+  const listing = listingLabels(space);
   const handEdited = new Set(space.editedFields);
 
   const noise = resolveChoice({
@@ -250,7 +278,7 @@ export function resolveAttributes(space: AttributeSpace, checkInSummary: CheckIn
     noise,
     brightness,
     daylight: features.natural_light,
-    lightingLabel: lightingLabel(brightness, features.natural_light, space.source),
+    lightingLabel: lightingLabel(brightness, features.natural_light, space),
     seating,
     setting,
     outlets: features.outlets,

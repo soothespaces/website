@@ -17,7 +17,8 @@ import {
   LIGHT_LEVELS,
   NOISE_LEVELS,
   SEEDED_FIELDS,
-  SOURCE_LABELS,
+  isAddedHere,
+  sourceLabel,
   describeLocation,
   ringCenter,
   round,
@@ -191,7 +192,7 @@ export function SpaceEditor({ buildings, space }: { buildings: SpaceBuilding[]; 
       <Section title="Space">
         {space ? (
           <p className="text-sm text-muted-foreground">
-            In {building?.shortName || building?.name || space.buildingSlug}. From {SOURCE_LABELS[space.source]}
+            In {building?.shortName || building?.name || space.buildingSlug}. From {sourceLabel(space)}
             {space.sourceUrl ? (
               <>
                 {" "}
@@ -438,7 +439,7 @@ export function SpaceEditor({ buildings, space }: { buildings: SpaceBuilding[]; 
       {kept.length ? (
         <Section title="Kept from the data sources">
           <p className="text-sm text-muted-foreground">
-            These were changed by hand, so refreshing the data from {space ? SOURCE_LABELS[space.source] : "its source"} leaves them as
+            These were changed by hand, so refreshing the data from {space ? sourceLabel(space) : "its source"} leaves them as
             they are. Let the source update one again if its value there is now right.
           </p>
           <ul className="flex flex-col divide-y divide-border rounded-md border border-input text-sm">
@@ -458,7 +459,7 @@ export function SpaceEditor({ buildings, space }: { buildings: SpaceBuilding[]; 
         <Button type="submit" disabled={pending}>
           {pending ? "Saving…" : space ? "Save changes" : "Add space"}
         </Button>
-        {space?.source === "manual" ? (
+        {space && isAddedHere(space) ? (
           <ConfirmDialog
             trigger={
               <Button variant="outline" disabled={pending} className="text-destructive">

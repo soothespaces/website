@@ -1,0 +1,63 @@
+# Lint, type-check, unit tests, a production build, and a smoke test of the
+# built app, on every pull request and every push to main. Migrations have
+# their own workflow (supabase-migrations.yml); deploys are Vercel's.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push to a PR cancels the run it supersedes. Pushes to main always
+# finish, so every commit on main gets a result.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  # Placeholders, not secrets. The build inlines NEXT_PUBLIC_* values into the
+  # browser bundle, so CI must never be given the real ones. Nothing in the
+  # build or the smoke test calls Supabase: every prerendered page is static
+  # shell, and the smoke test reads only that shell. 127.0.0.1:54321 is the
+  # local Supabase port, with nothing listening on the runner, so a stray
+  # call fails fast instead of reaching production.
+  NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # `next build` type-checks too, but this fails sooner and names every
+      # error. `next typegen` writes the PageProps/LayoutProps/RouteContext
+      # globals that a bare `tsc --noEmit` can't find on a fresh checkout.
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      # Starts `next start` on the build above and checks the key pages.
+      - name: Smoke test
+        run: npm run smoke

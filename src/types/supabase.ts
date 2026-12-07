@@ -438,6 +438,7 @@ export type Database = {
           building_slug: string | null;
           created_at: string;
           id: number;
+          is_demo: boolean;
           position: number;
           space_id: string | null;
           user_id: string;
@@ -447,6 +448,7 @@ export type Database = {
           building_slug?: string | null;
           created_at?: string;
           id?: never;
+          is_demo?: boolean;
           position?: number;
           space_id?: string | null;
           user_id?: string;
@@ -455,6 +457,7 @@ export type Database = {
           building_slug?: string | null;
           created_at?: string;
           id?: never;
+          is_demo?: boolean;
           position?: number;
           space_id?: string | null;
           user_id?: string;
@@ -1123,6 +1126,7 @@ export type Database = {
         }[];
       };
       hook_before_user_created: { Args: { event: Json }; Returns: Json };
+      delete_my_account: { Args: never; Returns: undefined };
       is_admin: { Args: never; Returns: boolean };
       my_check_in_history: {
         Args: never;

@@ -9,6 +9,7 @@ import { LocationSettingsNote } from "@/features/check-in/location-prompt";
 import { StudyPreferencesSection } from "@/features/side-view/preferences/study-preferences-section";
 import { InstallAppSection } from "@/features/pwa/install-app-section";
 import { ChoiceGroup } from "./choice-group";
+import { DeleteAccountSection } from "./delete-account";
 
 export function SettingsForm() {
   const { settings, ready, signedIn, persistence, update } = useSettings();
@@ -113,6 +114,7 @@ export function SettingsForm() {
           </form>
         </section>
       ) : null}
+      {signedIn ? <DeleteAccountSection /> : null}
     </div>
   );
 }

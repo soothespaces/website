@@ -27,3 +27,99 @@ aside[aria-label="Study spaces"] [data-detail-scroll]::-webkit-scrollbar-thumb {
     transform: translateX(-100%);
   }
 }
+
+/* How much of the map the phone sheet covers at its peek: up to 45%, or
+   60% on the rooms map (DA-10). The sheet, the legends above it and the
+   Layers list all read this, so they move together. --map-overlay-top is
+   where a panel growing up the map has to stop: under the phone search bar
+   when it's up, otherwise near the top of the map. */
+[data-map-column] {
+  --map-sheet-peek: 45%;
+  --map-overlay-top: 0.625rem;
+}
+
+[data-map-column][data-sheet-peek="tall"] {
+  --map-sheet-peek: 60%;
+}
+
+@media (width < 48rem) {
+  [data-map-column][data-search-bar] {
+    --map-overlay-top: 4.25rem;
+  }
+}
+
+/*
+ * The location card (src/features/check-in/location-prompt.tsx). Its wrapper
+ * covers the map column, so these queries measure the map, not the window:
+ * a wide dock can leave a narrow map on a desktop.
+ *
+ * It sits clear of the Layers button (top left) and of the zoom, locate and
+ * credit column (top right, 3.75rem with its margin). It also sits under
+ * them, so whatever opens over it stays usable (QA: on phones the card
+ * covered the map controls).
+ */
+[data-location-prompt] {
+  container: location-prompt / size;
+}
+
+/* Narrow maps (phones upright): under the Layers button. */
+[data-location-card] {
+  position: absolute;
+  top: 4rem;
+  left: 0.625rem;
+  width: min(22rem, 100% - 4.375rem);
+}
+
+/* Room beside the Layers button: share its row, so the card covers less of
+   the map and none of the Layers button (it sat on top of it on wide
+   screens). 7.5rem clears the button at every text size, since both scale
+   with the root font. */
+@container location-prompt (min-width: 30rem) {
+  [data-location-card] {
+    top: 0.625rem;
+    left: 7.5rem;
+    width: min(22rem, 100% - 11.25rem);
+  }
+}
+
+/* The icon costs a 320px phone two more lines of text. */
+@container location-prompt (max-width: 23.4rem) {
+  [data-location-card-icon] {
+    display: none;
+  }
+}
+
+/* Short maps (phones on their side, small phones with the browser bars
+   showing): just the title and the two buttons, so the card ends above the
+   phone sheet. The sentence still describes the card to screen readers
+   (aria-describedby reads hidden text). */
+@container location-prompt (max-height: 33rem) {
+  [data-location-card-icon],
+  [data-location-card-body] {
+    display: none;
+  }
+}
+
+/* Short and wide: also stop short of a legend in the bottom-right corner. */
+@container location-prompt (min-width: 30rem) and (max-height: 33rem) {
+  [data-location-card] {
+    width: min(22rem, 100% - 17rem);
+  }
+}
+
+/* Short windows: the zoom, locate and credit column reaches down to where a
+   legend sits, so legends move left of it. */
+@media (max-height: 32rem) {
+  [data-map-legend] {
+    right: 3.75rem;
+  }
+}
+
+/* Phones on their side: the peeking sheet would cover the locate button and
+   the credit, so it stops short of that column. Expanded, it still covers
+   the whole map. */
+@media (orientation: landscape) and (max-height: 30rem) {
+  [data-map-sheet][data-sheet-state="peek"] {
+    right: 3.75rem;
+  }
+}
