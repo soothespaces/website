@@ -268,11 +268,31 @@ async function precacheOfflinePage() {
   const response = await fetch(OFFLINE_URL, { cache: "reload" });
   if (!response.ok) throw new Error(`${OFFLINE_URL} answered ${response.status}`);
   const html = await response.clone().text();
-  const shell = await caches.open(CACHE.shell);
-  await shell.put(OFFLINE_URL, response);
   // Everything the offline page needs to render styled. A missing script
   // only costs the Try again button, so failures don't stop the install.
   await Promise.allSettled(staticAssetsIn(html).map((url) => cacheIfMissing(CACHE.static, url)));
+  const shell = await caches.open(CACHE.shell);
+  await shell.put(OFFLINE_URL, response);
+}
+
+const OFFLINE_PAGE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+// The stored /offline page only refreshes on install, but its CSS and JS
+// live in the static cache, which drops its oldest entries. Re-fetch the
+// page and its assets when any of them has gone, or once a day so it
+// follows new deploys. Runs whenever a page reports what it loaded.
+async function ensureOfflinePage() {
+  const cached = await caches.match(OFFLINE_URL, { cacheName: CACHE.shell });
+  if (cached) {
+    const age = Date.now() - Date.parse(cached.headers.get("date") || "");
+    if (age < OFFLINE_PAGE_MAX_AGE_MS) {
+      const staticCache = await caches.open(CACHE.static);
+      const assets = staticAssetsIn(await cached.clone().text());
+      const present = await Promise.all(assets.map((url) => staticCache.match(url)));
+      if (present.every(Boolean)) return;
+    }
+  }
+  await precacheOfflinePage();
 }
 
 async function cacheIfMissing(cacheName, url) {
@@ -307,6 +327,8 @@ self.addEventListener("activate", (event) => {
           .filter((name) => name.startsWith("soothe-") && !keep.has(name))
           .map((name) => caches.delete(name)),
       );
+      // Lowered limits take effect now rather than after the next 20 puts.
+      await Promise.all(Object.keys(LIMIT).map((name) => trim(name, LIMIT[name]).catch(() => {})));
       await self.clients.claim();
       // Pages loaded before this worker controlled them fetched their
       // scripts and map data without it. Ask them for the list (see
@@ -329,6 +351,7 @@ self.addEventListener("message", (event) => {
 });
 
 async function cacheReported(pagePath, urls) {
+  await ensureOfflinePage().catch(() => {});
   if (pagePath && PAGES.has(pagePath)) {
     const key = self.location.origin + pagePath;
     const cached = await caches.match(key, { cacheName: CACHE.pages });
