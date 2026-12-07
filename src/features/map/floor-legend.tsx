@@ -52,6 +52,7 @@ export function FloorLegend({ plan }: { plan: FloorPlan }) {
   return (
     <section
       aria-label="Map legend"
+      data-map-legend=""
       className="absolute right-2 bottom-14 z-10 max-md:bottom-[46%] rounded-md bg-card text-card-foreground shadow-[0_0_0_1px_var(--input)]"
     >
       <Button

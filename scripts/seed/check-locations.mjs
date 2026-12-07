@@ -1,7 +1,9 @@
 // Checks every seeded space_locations row against the floor plans the map
-// draws: the floor must have a GeoJSON in public/floor-plans/index.json, and
-// the room number must be a numbered room polygon on it. Exits 1 if any row
-// misses, so a room that would never color shows up here instead of on the map.
+// draws. A row on a floor with a GeoJSON in public/floor-plans/index.json
+// must name a numbered room polygon on it; exits 1 if one doesn't, so a room
+// that would never color shows up here instead of on the map. Rows on floors
+// with no plan yet (LibCal rooms in buildings MPrint hasn't drawn) are listed
+// but don't fail: they color once that floor is added.
 //
 //   node scripts/seed/check-locations.mjs
 import { readFile } from "node:fs/promises";
@@ -44,18 +46,15 @@ const roomsOn = async (building, floor) => {
 const normalize = (value) => String(value).trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
 
 const misses = [];
+const waiting = [];
 const placed = new Map();
 for (const l of locations) {
   const building = buildingOf.get(l.space);
   const rooms = building ? await roomsOn(building, l.floor) : null;
   const ok = rooms?.has(normalize(l.room)) ?? false;
-  if (!ok) {
-    misses.push(
-      `${l.space} floor ${l.floor} room ${l.room}: ${
-        !building ? "space not in seed" : rooms ? "no such room on the plan" : `no floor plan for ${building} floor ${l.floor}`
-      }`,
-    );
-  }
+  const where = `${l.space} floor ${l.floor} room ${l.room}`;
+  if (!ok && building && !rooms) waiting.push(`${where}: no floor plan for ${building} floor ${l.floor}`);
+  else if (!ok) misses.push(`${where}: ${building ? "no such room on the plan" : "space not in seed"}`);
   const counts = placed.get(building) ?? { spaces: new Set(), rows: 0, ok: 0 };
   counts.spaces.add(l.space);
   counts.rows += 1;
@@ -66,7 +65,14 @@ for (const l of locations) {
 for (const [building, c] of [...placed].sort()) {
   console.log(`${building}: ${c.spaces.size} spaces, ${c.ok}/${c.rows} rooms on the plan`);
 }
-console.log(`${locations.length} rows, ${locations.length - misses.length} match a room on the floor plans`);
+console.log(
+  `${locations.length} rows: ${locations.length - misses.length - waiting.length} match a room on the floor plans, ` +
+    `${waiting.length} wait for a floor plan, ${misses.length} miss`,
+);
+if (waiting.length) {
+  console.log("Waiting for a floor plan:");
+  for (const w of waiting) console.log(`  ${w}`);
+}
 if (misses.length) {
   console.log("Not on a floor plan:");
   for (const m of misses) console.log(`  ${m}`);

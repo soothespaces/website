@@ -1,0 +1,3210 @@
+{
+  "fetched_at": "2026-12-06T23:38:56.206Z",
+  "list_url": "https://its.umich.edu/computing/computers-software/campus-computing-sites/computer-labs-map",
+  "sites": [
+    {
+      "node": 3204,
+      "name": "1443 Washtenaw Building G60",
+      "print_only": false,
+      "location": "G60 1443 WASHTENAW AVENUE BUILDING",
+      "url": "https://its.umich.edu/sites/node/3204",
+      "title": "1443 Washtenaw Building G60",
+      "campus": "Central Campus",
+      "street_address": "1443 WASHTENAW AVE",
+      "room": "G60",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "9 a.m. – 9 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Public",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3214,
+      "name": "AAB 1000 - Student Studios",
+      "print_only": false,
+      "location": "1000 ART ARCHITECTURE BUILDING",
+      "url": "https://its.umich.edu/sites/node/3214",
+      "title": "AAB 1000 - Student Studios",
+      "campus": "North Campus",
+      "street_address": "2000 BONISTEEL BLVD",
+      "room": "1000",
+      "notes": [],
+      "hours": [],
+      "access": null,
+      "computers": [
+        "2 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Tabloid Printing",
+        "Scanning",
+        "Photocopying"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3212,
+      "name": "AAB 2C05",
+      "print_only": false,
+      "location": "2C05 ART ARCHITECTURE BUILDING",
+      "url": "https://its.umich.edu/sites/node/3212",
+      "title": "AAB 2C05",
+      "campus": "North Campus",
+      "street_address": "2000 BONISTEEL BLVD",
+      "room": "2C05",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [],
+      "access": null,
+      "computers": [
+        "2 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing"
+      ],
+      "noise_level": "High"
+    },
+    {
+      "node": 3210,
+      "name": "AAB 3116",
+      "print_only": false,
+      "location": "3116 ART ARCHITECTURE BUILDING",
+      "url": "https://its.umich.edu/sites/node/3210",
+      "title": "AAB 3116",
+      "campus": "North Campus",
+      "street_address": "2000 BONISTEEL BLVD",
+      "room": "3116",
+      "notes": [],
+      "hours": [],
+      "access": "Public",
+      "computers": [],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Tabloid Printing",
+        "Scanning"
+      ],
+      "noise_level": "Medium"
+    },
+    {
+      "node": 3211,
+      "name": "AAB 3158",
+      "print_only": true,
+      "location": "3158 ART ARCHITECTURE BUILDING",
+      "url": null
+    },
+    {
+      "node": 3216,
+      "name": "Alice Lloyd 1055 CLC",
+      "print_only": false,
+      "location": "1055 LLOYD ALICE CROCKER HALL",
+      "url": "https://its.umich.edu/sites/node/3216",
+      "title": "Alice Lloyd 1055 CLC",
+      "campus": "Central Campus",
+      "street_address": "100 OBSERVATORY ST",
+      "room": "1055",
+      "notes": [
+        "​Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "7 Windows Workstations",
+        "6 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3221,
+      "name": "Angell Hall \"The Fishbowl\" Classroom A (Mason G444A)",
+      "print_only": false,
+      "location": "G444A MASON HALL",
+      "url": "https://its.umich.edu/sites/node/3221",
+      "title": "Angell Hall \"The Fishbowl\" Classroom A (Mason G444A)",
+      "campus": "Central Campus",
+      "street_address": "435 S. State St",
+      "room": "G444A",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "10 a.m. – 11:30 p.m."
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7:30 a.m. – 11:30 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "10 a.m. – 11:30 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "26 Windows Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3222,
+      "name": "Angell Hall \"The Fishbowl\" Classroom B (Mason G444B)",
+      "print_only": false,
+      "location": "G444B MASON HALL",
+      "url": "https://its.umich.edu/sites/node/3222",
+      "title": "Angell Hall \"The Fishbowl\" Classroom B (Mason G444B)",
+      "campus": "Central Campus",
+      "street_address": "435 S. State St",
+      "room": "G444B",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "10 a.m. – 11:30 a.m."
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7:30 a.m. – 11:30 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "10 a.m. – 11:30 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "28 Windows Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3223,
+      "name": "Angell Hall \"The Fishbowl\" Classroom C (Mason G444C)",
+      "print_only": false,
+      "location": "G444C MASON HALL",
+      "url": "https://its.umich.edu/sites/node/3223",
+      "title": "Angell Hall \"The Fishbowl\" Classroom C (Mason G444C)",
+      "campus": "Central Campus",
+      "street_address": "435 S. State St",
+      "room": "G444C",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "10 a.m. – 11:30 p.m."
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7:30 a.m. – 11:30 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "10 a.m. – 11:30 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "29 Windows Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3219,
+      "name": "Angell Hall 1012",
+      "print_only": true,
+      "location": "1012 ANGELL JAMES B HALL AND TISCH HALL",
+      "url": null
+    },
+    {
+      "node": 3224,
+      "name": "Angell Hall Courtyard (Fishbowl)",
+      "print_only": false,
+      "location": "G440 MASON HALL",
+      "url": "https://its.umich.edu/sites/node/3224",
+      "title": "Angell Hall Courtyard (Fishbowl)",
+      "campus": "Central Campus",
+      "street_address": "436 S. State St",
+      "room": "G440",
+      "notes": [
+        "The Fishbowl Computing Site can be found on the ground floor of the building directly west of the Diag, in the junction between Haven, Mason, Angell, and Tisch Halls.",
+        "Fishbowl Holiday hours and closures:\n11/25 - Standard hours, closes at 11:30 PM\n11/26-11/27 - Closed\n11/28 - Opens at 10:00 AM\n12/20 - Fishbowl will begin closing at 11:30 PM every night\n12/24 - Fishbowl will close at 4 PM\n1/4 - Reopens at 7:30 AM"
+      ],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "10 a.m. – 11:59 p.m."
+        },
+        {
+          "days": "Monday - Thursday",
+          "slots": "12 a.m. – 11:59 p.m."
+        },
+        {
+          "days": "Friday",
+          "slots": "12 a.m. – 11:30 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "10 a.m. – 11:30 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "85 Windows Workstations",
+        "45 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Tabloid Printing",
+        "Poster Printing",
+        "Consulting",
+        "Scanning",
+        "Color Photocopying"
+      ],
+      "noise_level": "High"
+    },
+    {
+      "node": 3232,
+      "name": "Athletic Center (Ross Athletic Center) 1021",
+      "print_only": false,
+      "location": "1021 ROSS STEPHEN M ACADEMIC CENTER",
+      "url": "https://its.umich.edu/sites/node/3232",
+      "title": "Athletic Center (Ross Athletic Center) 1021",
+      "campus": "South Campus",
+      "street_address": "1110 South State St.",
+      "room": "1021",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [
+        "3 Mac Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3225,
+      "name": "Athletic Center (Ross Athletic Center) 106",
+      "print_only": false,
+      "location": "106 ROSS STEPHEN M ACADEMIC CENTER",
+      "url": "https://its.umich.edu/sites/node/3225",
+      "title": "Athletic Center (Ross Athletic Center) 106",
+      "campus": "South Campus",
+      "street_address": "1110 South State St.",
+      "room": "106",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3226,
+      "name": "Athletic Center (Ross Athletic Center) 110",
+      "print_only": false,
+      "location": "110 ROSS STEPHEN M ACADEMIC CENTER",
+      "url": "https://its.umich.edu/sites/node/3226",
+      "title": "Athletic Center (Ross Athletic Center) 110",
+      "campus": "South Campus",
+      "street_address": "1110 South State St.",
+      "room": "110",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [
+        "6 Windows Workstations",
+        "4 Mac Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3230,
+      "name": "Athletic Center (Ross Athletic Center) 1C22",
+      "print_only": false,
+      "location": "1C22 ROSS STEPHEN M ACADEMIC CENTER",
+      "url": "https://its.umich.edu/sites/node/3230",
+      "title": "Athletic Center (Ross Athletic Center) 1C22",
+      "campus": "South Campus",
+      "street_address": "1110 South State St.",
+      "room": "1C22",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [
+        "7 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning",
+        "Photocopying"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3228,
+      "name": "Athletic Center (Ross Athletic Center) 2100",
+      "print_only": false,
+      "location": "2100 ROSS STEPHEN M ACADEMIC CENTER",
+      "url": "https://its.umich.edu/sites/node/3228",
+      "title": "Athletic Center (Ross Athletic Center) 2100",
+      "campus": "South Campus",
+      "street_address": "1110 South State St.",
+      "room": "2100",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [
+        "2 Windows Workstations",
+        "2 Mac Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3229,
+      "name": "Athletic Center (Ross Athletic Center) 2109",
+      "print_only": false,
+      "location": "2109 ROSS STEPHEN M ACADEMIC CENTER",
+      "url": "https://its.umich.edu/sites/node/3229",
+      "title": "Athletic Center (Ross Athletic Center) 2109",
+      "campus": "South Campus",
+      "street_address": "1110 South State St.",
+      "room": "2109",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [
+        "3 Mac Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3227,
+      "name": "Athletic Center (Ross Athletic Center) 230",
+      "print_only": false,
+      "location": "230 ROSS STEPHEN M ACADEMIC CENTER",
+      "url": "https://its.umich.edu/sites/node/3227",
+      "title": "Athletic Center (Ross Athletic Center) 230",
+      "campus": "South Campus",
+      "street_address": "1110 South State St.",
+      "room": "230",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [
+        "41 Windows Workstations",
+        "15 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3233,
+      "name": "Baits II (Coman) - Residence Halls - 1000",
+      "print_only": false,
+      "location": "1000 BAITS VERA II COMAN HOUSE",
+      "url": "https://its.umich.edu/sites/node/3233",
+      "title": "Baits II (Coman) - Residence Halls - 1000",
+      "campus": "North Campus",
+      "street_address": "1440 Hubbard",
+      "room": "1000",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "4 Windows Workstations",
+        "4 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3234,
+      "name": "Baits II (Coman) - Residence Halls - 2100",
+      "print_only": false,
+      "location": "2100 BAITS VERA II COMAN HOUSE",
+      "url": "https://its.umich.edu/sites/node/3234",
+      "title": "Baits II (Coman) - Residence Halls - 2100",
+      "campus": "North Campus",
+      "street_address": "1440 Hubbard",
+      "room": "2100",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "2 Mac Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3235,
+      "name": "Betsy Barbour 120",
+      "print_only": true,
+      "location": "120 BARBOUR BETSY HOUSE",
+      "url": null
+    },
+    {
+      "node": 3236,
+      "name": "Beyster 1649",
+      "print_only": true,
+      "location": "1649 BEYSTER BOB AND BETTY BUILDING",
+      "url": null
+    },
+    {
+      "node": 3237,
+      "name": "Beyster 1695",
+      "print_only": true,
+      "location": "1695 BEYSTER BOB AND BETTY BUILDING",
+      "url": null
+    },
+    {
+      "node": 3242,
+      "name": "Blau 0566",
+      "print_only": false,
+      "location": "566 BLAU JEFF T HALL",
+      "url": "https://its.umich.edu/sites/node/3242",
+      "title": "Blau 0566",
+      "campus": "Central Campus",
+      "street_address": "700 E University Ave.",
+      "room": "566",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "7 a.m. – 6 p.m."
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7 a.m. – 10 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "7 a.m. – 6 p.m."
+        }
+      ],
+      "access": null,
+      "computers": [],
+      "features": [
+        "B&W Printing",
+        "Tabloid Printing",
+        "Scanning",
+        "Color Photocopying",
+        "Adjustable Height Tables"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3239,
+      "name": "Blau 1554",
+      "print_only": true,
+      "location": "1554 BLAU JEFF T HALL",
+      "url": null
+    },
+    {
+      "node": 3240,
+      "name": "Blau 2554",
+      "print_only": true,
+      "location": "2554 BLAU JEFF T HALL",
+      "url": null
+    },
+    {
+      "node": 3238,
+      "name": "Blau 4521",
+      "print_only": false,
+      "location": "4521 BLAU JEFF T HALL",
+      "url": "https://its.umich.edu/sites/node/3238",
+      "title": "Blau 4521",
+      "campus": "Central Campus",
+      "street_address": "700 E University Ave.",
+      "room": "4521",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "7 a.m. – 6 p.m."
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7 a.m. – 10 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "7 a.m. – 6 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Tabloid Printing",
+        "Scanning",
+        "Adjustable Height Tables"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3244,
+      "name": "Bursley 2000",
+      "print_only": false,
+      "location": "2200 BURSLEY JOSEPH A & MARGUERITE K HALL",
+      "url": "https://its.umich.edu/sites/node/3244",
+      "title": "Bursley 2000",
+      "campus": "North Campus",
+      "street_address": "1931 DUFFIELD ST",
+      "room": "2200",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3245,
+      "name": "Bursley 2322",
+      "print_only": false,
+      "location": "2322 BURSLEY JOSEPH A & MARGUERITE K HALL",
+      "url": "https://its.umich.edu/sites/node/3245",
+      "title": "Bursley 2322",
+      "campus": "North Campus",
+      "street_address": "1931 DUFFIELD ST",
+      "room": "2322",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "7 Windows Workstations",
+        "4 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3246,
+      "name": "Bursley 2506 CLC Annex",
+      "print_only": false,
+      "location": "2506 BURSLEY JOSEPH A & MARGUERITE K HALL",
+      "url": "https://its.umich.edu/sites/node/3246",
+      "title": "Bursley 2506 CLC Annex",
+      "campus": "North Campus",
+      "street_address": "1931 DUFFIELD ST",
+      "room": "2506",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "4 Windows Workstations",
+        "3 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3247,
+      "name": "Bursley 4051",
+      "print_only": true,
+      "location": "4051 BURSLEY JOSEPH A & MARGUERITE K HALL",
+      "url": null
+    },
+    {
+      "node": 3252,
+      "name": "Communication Studies",
+      "print_only": false,
+      "location": "5321 NORTH QUADRANGLE RESIDENTIAL AND ACADEMIC COMPLEX",
+      "url": "https://its.umich.edu/sites/node/3252",
+      "title": "Communication Studies",
+      "campus": "Central Campus",
+      "street_address": "105 S. State",
+      "room": "5321",
+      "notes": [],
+      "hours": [],
+      "access": null,
+      "computers": [
+        "4 Windows Workstations",
+        "2 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3253,
+      "name": "Cooley 1934",
+      "print_only": false,
+      "location": "1934 COOLEY MORTIMER E BUILDING",
+      "url": "https://its.umich.edu/sites/node/3253",
+      "title": "Cooley 1934",
+      "campus": "North Campus",
+      "street_address": "2355 BONISTEEL BLVD",
+      "room": "1934",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Reservation Only - Per Seat",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3255,
+      "name": "Couzens 1211 CLC - Residence Halls",
+      "print_only": false,
+      "location": "1211 COUZENS HALL",
+      "url": "https://its.umich.edu/sites/node/3255",
+      "title": "Couzens 1211 CLC - Residence Halls",
+      "campus": "Central Campus",
+      "street_address": "1300 ANN ST",
+      "room": "1211",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "5 Windows Workstations",
+        "3 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3254,
+      "name": "Couzens 1C31",
+      "print_only": false,
+      "location": "1C31 COUZENS HALL",
+      "url": "https://its.umich.edu/sites/node/3254",
+      "title": "Couzens 1C31",
+      "campus": "Central Campus",
+      "street_address": "1300 ANN ST",
+      "room": "1C31",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3259,
+      "name": "Dental G376 Cyber",
+      "print_only": false,
+      "location": "G376 DENTAL BLDG AND W K KELLOGG FOUNDATION INSTITUTE",
+      "url": "https://its.umich.edu/sites/node/3259",
+      "title": "Dental G376 Cyber",
+      "campus": "Central Campus",
+      "street_address": "1011 UNIVERSITY AVE",
+      "room": "G376",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [],
+      "features": [],
+      "noise_level": "Medium"
+    },
+    {
+      "node": 3260,
+      "name": "Dentistry 3060 Reading Room",
+      "print_only": false,
+      "location": "3060 DENTAL BLDG AND W K KELLOGG FOUNDATION INSTITUTE",
+      "url": "https://its.umich.edu/sites/node/3260",
+      "title": "Dentistry 3060 Reading Room",
+      "campus": "Central Campus",
+      "street_address": "1011 UNIVERSITY AVE",
+      "room": "3060",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7 a.m. – 5 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Departmental Only",
+      "computers": [
+        "2 Windows Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Scanning",
+        "Photocopying"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3261,
+      "name": "Dow 2162",
+      "print_only": true,
+      "location": "2162 DOW HERBERT H BUILDING",
+      "url": null
+    },
+    {
+      "node": 3279,
+      "name": "Duderstadt - Circulation Desk Area 2450A",
+      "print_only": false,
+      "location": "2450A DUDERSTADT JAMES AND ANNE CENTER",
+      "url": "https://its.umich.edu/sites/node/3279",
+      "title": "Duderstadt - Circulation Desk Area 2450A",
+      "campus": "North Campus",
+      "street_address": "2281 BONISTEEL BLVD",
+      "room": "2450A",
+      "notes": [],
+      "hours": [],
+      "access": "Reservation Only - Per Seat",
+      "computers": [
+        "17 Windows Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Tabloid Printing",
+        "Scanning",
+        "Photocopying"
+      ],
+      "noise_level": "Medium"
+    },
+    {
+      "node": 3263,
+      "name": "Duderstadt 1485",
+      "print_only": true,
+      "location": "1485 DUDERSTADT JAMES AND ANNE CENTER",
+      "url": null
+    },
+    {
+      "node": 3264,
+      "name": "Duderstadt 2330",
+      "print_only": true,
+      "location": "2330 DUDERSTADT JAMES AND ANNE CENTER",
+      "url": null
+    },
+    {
+      "node": 3265,
+      "name": "Duderstadt 2400",
+      "print_only": false,
+      "location": "2400 DUDERSTADT JAMES AND ANNE CENTER",
+      "url": "https://its.umich.edu/sites/node/3265",
+      "title": "Duderstadt 2400",
+      "campus": "North Campus",
+      "street_address": "2281 BONISTEEL BLVD",
+      "room": "2400",
+      "notes": [],
+      "hours": [],
+      "access": "Reservation Only - Per Seat",
+      "computers": [
+        "2 Windows Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3266,
+      "name": "Duderstadt 2450",
+      "print_only": false,
+      "location": "2450C DUDERSTADT JAMES AND ANNE CENTER",
+      "url": "https://its.umich.edu/sites/node/3266",
+      "title": "Duderstadt 2450",
+      "campus": "North Campus",
+      "street_address": "2281 BONISTEEL BLVD",
+      "room": "2450C",
+      "notes": [],
+      "hours": [],
+      "access": "Reservation Only - Per Seat",
+      "computers": [
+        "4 Windows Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Tabloid Printing",
+        "Scanning",
+        "Photocopying"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3269,
+      "name": "Duderstadt 3200",
+      "print_only": true,
+      "location": "3200 DUDERSTADT JAMES AND ANNE CENTER",
+      "url": null
+    },
+    {
+      "node": 3272,
+      "name": "Duderstadt 3400",
+      "print_only": true,
+      "location": "3400 DUDERSTADT JAMES AND ANNE CENTER",
+      "url": null
+    },
+    {
+      "node": 3274,
+      "name": "Duderstadt 3C40",
+      "print_only": false,
+      "location": "3C40 DUDERSTADT JAMES AND ANNE CENTER",
+      "url": "https://its.umich.edu/sites/node/3274",
+      "title": "Duderstadt 3C40",
+      "campus": "North Campus",
+      "street_address": "2281 BONISTEEL BLVD",
+      "room": "3C40",
+      "notes": [],
+      "hours": [],
+      "access": "Reservation Only - Per Seat",
+      "computers": [
+        "1 Windows Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3275,
+      "name": "Duderstadt B245A",
+      "print_only": true,
+      "location": "B245A DUDERSTADT JAMES AND ANNE CENTER",
+      "url": null
+    },
+    {
+      "node": 3278,
+      "name": "Duderstadt BC48",
+      "print_only": false,
+      "location": "BC48 DUDERSTADT JAMES AND ANNE CENTER",
+      "url": "https://its.umich.edu/sites/node/3278",
+      "title": "Duderstadt BC48",
+      "campus": "North Campus",
+      "street_address": "2281 BONISTEEL BLVD",
+      "room": "BC48",
+      "notes": [],
+      "hours": [],
+      "access": "Reservation Only - Per Seat",
+      "computers": [
+        "2 Windows Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3281,
+      "name": "Duderstadt Cyber 1F48",
+      "print_only": false,
+      "location": "1F48 DUDERSTADT JAMES AND ANNE CENTER",
+      "url": "https://its.umich.edu/sites/node/3281",
+      "title": "Duderstadt Cyber 1F48",
+      "campus": "North Campus",
+      "street_address": "2281 BONISTEEL BLVD",
+      "room": "1F48",
+      "notes": [],
+      "hours": [],
+      "access": "Reservation Only - Per Seat",
+      "computers": [],
+      "features": [],
+      "noise_level": "High"
+    },
+    {
+      "node": 3282,
+      "name": "East Hall B727",
+      "print_only": false,
+      "location": "B727 EAST HALL",
+      "url": "https://its.umich.edu/sites/node/3282",
+      "title": "East Hall B727",
+      "campus": "Central Campus",
+      "street_address": "530 CHURCH ST",
+      "room": "B727",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "8 a.m. – 5 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3288,
+      "name": "East Quad B3C3",
+      "print_only": false,
+      "location": "B3C3 EAST QUADRANGLE",
+      "url": "https://its.umich.edu/sites/node/3288",
+      "title": "East Quad B3C3",
+      "campus": "Central Campus",
+      "street_address": "701 UNIVERSITY AVE",
+      "room": "B3C3",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3290,
+      "name": "East Quad CLC Annex 1301",
+      "print_only": false,
+      "location": "1301 EAST QUADRANGLE",
+      "url": "https://its.umich.edu/sites/node/3290",
+      "title": "East Quad CLC Annex 1301",
+      "campus": "Central Campus",
+      "street_address": "701 UNIVERSITY AVE",
+      "room": "1301",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "1 Windows Workstations"
+      ],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3289,
+      "name": "East Quad CLC B331",
+      "print_only": false,
+      "location": "B331 EAST QUADRANGLE",
+      "url": "https://its.umich.edu/sites/node/3289",
+      "title": "East Quad CLC B331",
+      "campus": "Central Campus",
+      "street_address": "701 UNIVERSITY AVE",
+      "room": "B331",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "7 Windows Workstations",
+        "9 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3293,
+      "name": "EECS 2331",
+      "print_only": false,
+      "location": "2331 ELECTRICAL ENGINEERING AND COMPUTER SCIENCE BLD",
+      "url": "https://its.umich.edu/sites/node/3293",
+      "title": "EECS 2331",
+      "campus": "North Campus",
+      "street_address": "1301 Beal Ave",
+      "room": "2331",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Reservation Only - Full Room",
+      "computers": [],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3296,
+      "name": "English Department Angell 3023",
+      "print_only": true,
+      "location": "3023 ANGELL JAMES B HALL AND TISCH HALL",
+      "url": null
+    },
+    {
+      "node": 3301,
+      "name": "Fletcher - Residence Halls 102",
+      "print_only": false,
+      "location": "102 FLETCHER HALL",
+      "url": "https://its.umich.edu/sites/node/3301",
+      "title": "Fletcher - Residence Halls 102",
+      "campus": "South Campus",
+      "street_address": "915 Sybil St",
+      "room": "102",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "3 Windows Workstations",
+        "2 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3578,
+      "name": "Ford Motor Company Research Building 3000",
+      "print_only": false,
+      "location": "3000",
+      "url": "https://its.umich.edu/sites/node/3578",
+      "title": "Ford Motor Company Research Building 3000",
+      "campus": "North Campus",
+      "street_address": "2505 Hayward St, Ann Arbor, MI 48109",
+      "room": "3000",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7 a.m. – 7 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Public",
+      "computers": [],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3304,
+      "name": "Ford School - Reading Room 3100",
+      "print_only": true,
+      "location": "3100 WEILL JOAN & SANFORD HALL",
+      "url": null
+    },
+    {
+      "node": 3302,
+      "name": "Ford School 3117",
+      "print_only": false,
+      "location": "3117 WEILL JOAN & SANFORD HALL",
+      "url": "https://its.umich.edu/sites/node/3302",
+      "title": "Ford School 3117",
+      "campus": "Central Campus",
+      "street_address": "735 STATE ST",
+      "room": "3117",
+      "notes": [
+        "The printers in this location have been retired. Learn more about Sites print optimization."
+      ],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7:30 a.m. – 6 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "33 Windows Workstations",
+        "2 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3307,
+      "name": "FXB 1236",
+      "print_only": true,
+      "location": "1236 BAGNOUD FRANCOIS-XAVIER BUILDING",
+      "url": null
+    },
+    {
+      "node": 3310,
+      "name": "FXB CAEN Lab B085",
+      "print_only": false,
+      "location": "B085 BAGNOUD FRANCOIS-XAVIER BUILDING",
+      "url": "https://its.umich.edu/sites/node/3310",
+      "title": "FXB CAEN Lab B085",
+      "campus": "North Campus",
+      "street_address": "1320 Beal Ave",
+      "room": "B085",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Public",
+      "computers": [],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Scanning",
+        "Photocopying"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3311,
+      "name": "GFL 224",
+      "print_only": false,
+      "location": "224 GORGUZE FAMILY LABORATORY",
+      "url": "https://its.umich.edu/sites/node/3311",
+      "title": "GFL 224",
+      "campus": "North Campus",
+      "street_address": "2609 Draper Dr",
+      "room": "224",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Limited - Contact department",
+      "computers": [],
+      "features": [
+        "B&W Printing",
+        "Tabloid Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3313,
+      "name": "GG Brown 2570",
+      "print_only": false,
+      "location": "2570 BROWN GEORGE GRANGER MEMORIAL LABORATORIES",
+      "url": "https://its.umich.edu/sites/node/3313",
+      "title": "GG Brown 2570",
+      "campus": "North Campus",
+      "street_address": "2350 Hayward Street",
+      "room": "2570",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Reservation Only - Full Room",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3315,
+      "name": "GG Brown Blue Lounge 1280",
+      "print_only": true,
+      "location": "1280 BROWN GEORGE GRANGER MEMORIAL LABORATORIES",
+      "url": null
+    },
+    {
+      "node": 3572,
+      "name": "Hatcher 212 (GLIB)",
+      "print_only": false,
+      "location": "212 HATCHER H NORTH GRADUATE LIBRARY",
+      "url": "https://its.umich.edu/sites/node/3572",
+      "title": "Hatcher 212 (GLIB)",
+      "campus": "Central Campus",
+      "street_address": "913 S. UNIVERSITY AVE",
+      "room": "212",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "1 a.m. – 7 p.m."
+        },
+        {
+          "days": "Monday - Thursday",
+          "slots": "8 a.m. – 7 p.m."
+        },
+        {
+          "days": "Friday",
+          "slots": "8 a.m. – 5 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "10 a.m. – 6 p.m."
+        }
+      ],
+      "access": null,
+      "computers": [
+        "28 Windows Workstations",
+        "5 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Scanning",
+        "Photocopying"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3330,
+      "name": "Henderson 10 - Residence Halls",
+      "print_only": false,
+      "location": "10 HENDERSON MARY BARTRON HOUSE",
+      "url": "https://its.umich.edu/sites/node/3330",
+      "title": "Henderson 10 - Residence Halls",
+      "campus": "Central Campus",
+      "street_address": "1330 HILL ST",
+      "room": "10",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "2 Windows Workstations",
+        "2 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3331,
+      "name": "Honors Program Office Mason 1330",
+      "print_only": false,
+      "location": "1330 MASON HALL",
+      "url": "https://its.umich.edu/sites/node/3331",
+      "title": "Honors Program Office Mason 1330",
+      "campus": "Central Campus",
+      "street_address": "419 STATE ST",
+      "room": "1330",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3333,
+      "name": "Jeffries Hall 00C5-Hallway",
+      "print_only": false,
+      "location": "Jeffries Hall",
+      "url": "https://its.umich.edu/sites/node/3333",
+      "title": "Jeffries Hall 00C5-Hallway",
+      "campus": "Central Campus",
+      "street_address": "701 South State Street",
+      "room": null,
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3336,
+      "name": "Law Library- Reading Room 313",
+      "print_only": true,
+      "location": "313 COOK WILLIAM W LEGAL RESEARCH LIBRARY",
+      "url": null
+    },
+    {
+      "node": 3337,
+      "name": "Law School 1C02",
+      "print_only": false,
+      "location": "1C04 COOK WILLIAM W LEGAL RESEARCH LIBRARY",
+      "url": "https://its.umich.edu/sites/node/3337",
+      "title": "Law School 1C02",
+      "campus": "Central Campus",
+      "street_address": "801 MONROE ST",
+      "room": "1C04",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Medium"
+    },
+    {
+      "node": 3339,
+      "name": "Lawyers Club M4190",
+      "print_only": true,
+      "location": "M4190 LAWYERS CLUB AND MUNGER CHARLES T RESIDENCES",
+      "url": null
+    },
+    {
+      "node": 3565,
+      "name": "LSA Main Atrium Printing Site",
+      "print_only": false,
+      "location": "Main Atrium LITERATURE SCIENCE AND THE ARTS",
+      "url": "https://its.umich.edu/sites/node/3565",
+      "title": "LSA Main Atrium Printing Site",
+      "campus": "Central Campus",
+      "street_address": "500 STATE ST",
+      "room": "Main Atrium",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "12 p.m. – 10 p.m."
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "8 a.m. – 10 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "12 p.m. – 6 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": null
+    },
+    {
+      "node": 3347,
+      "name": "Lurie Biomedical Building (LBME) 1130",
+      "print_only": false,
+      "location": "1310 LURIE ANN AND ROBERT H BIOMEDICAL ENGINEERING BLD",
+      "url": "https://its.umich.edu/sites/node/3347",
+      "title": "Lurie Biomedical Building (LBME) 1130",
+      "campus": "North Campus",
+      "street_address": "1101 BEAL AVE",
+      "room": "1310",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "8 a.m. – 12 a.m."
+        }
+      ],
+      "access": "Departmental Only",
+      "computers": [],
+      "features": [
+        "B&W Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3348,
+      "name": "Martha Cook B09 - Residence Halls",
+      "print_only": false,
+      "location": "B09 COOK MARTHA BUILDING",
+      "url": "https://its.umich.edu/sites/node/3348",
+      "title": "Martha Cook B09 - Residence Halls",
+      "campus": "Central Campus",
+      "street_address": "906 South University",
+      "room": "B09",
+      "notes": [
+        "Click here to view the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "4 Windows Workstations",
+        "3 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3350,
+      "name": "Mary Markley 1036 - Residence Halls",
+      "print_only": false,
+      "location": "1036 MARKLEY MARY BUTLER HALL",
+      "url": "https://its.umich.edu/sites/node/3350",
+      "title": "Mary Markley 1036 - Residence Halls",
+      "campus": "Central Campus",
+      "street_address": "1503 Washington Heights",
+      "room": "1036",
+      "notes": [
+        "Click here to view the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "10 Windows Workstations",
+        "14 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning",
+        "Adjustable Height Tables"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3349,
+      "name": "Mary Markley 4011 (Browse/Print Only)",
+      "print_only": false,
+      "location": "4011 MARKLEY MARY BUTLER HALL",
+      "url": "https://its.umich.edu/sites/node/3349",
+      "title": "Mary Markley 4011 (Browse/Print Only)",
+      "campus": "Central Campus",
+      "street_address": "1503 Washington Heights",
+      "room": "4011",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3352,
+      "name": "Michigan League 1C11",
+      "print_only": false,
+      "location": "1C11 MICHIGAN LEAGUE",
+      "url": "https://its.umich.edu/sites/node/3352",
+      "title": "Michigan League 1C11",
+      "campus": "Central Campus",
+      "street_address": "911 N. UNIVERSITY AVE",
+      "room": "1C11",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "8 a.m. – 5 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "All valid Mcard",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Medium"
+    },
+    {
+      "node": 3354,
+      "name": "Michigan Union 2002 - IdeaHub",
+      "print_only": true,
+      "location": "2002 Michigan Union",
+      "url": null
+    },
+    {
+      "node": 3353,
+      "name": "Michigan Union Basement B620",
+      "print_only": false,
+      "location": "B620 Michigan Union",
+      "url": "https://its.umich.edu/sites/node/3353",
+      "title": "Michigan Union Basement B620",
+      "campus": "Central Campus",
+      "street_address": "530 S State St",
+      "room": "B620",
+      "notes": [
+        "Access via the Union is currently available M-F 8-6.\n24/7 access is available from the West Quad South Courtyard off of East Madison."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "12 a.m. – 11:59 p.m."
+        }
+      ],
+      "access": "All valid Mcard",
+      "computers": [
+        "29 Windows Workstations",
+        "18 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Tabloid Printing",
+        "Scanning",
+        "Photocopying",
+        "Adjustable Height Tables"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3355,
+      "name": "Michigan Union Tap Room G108",
+      "print_only": false,
+      "location": "G108 Michigan Union",
+      "url": "https://its.umich.edu/sites/node/3355",
+      "title": "Michigan Union Tap Room G108",
+      "campus": "Central Campus",
+      "street_address": "530 S State St",
+      "room": "G108",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "12 a.m. – 2 a.m., 9 a.m. – 12 a.m."
+        },
+        {
+          "days": "Monday - Saturday",
+          "slots": "12 a.m. – 2 a.m., 7 a.m. – 12 a.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "6 Windows Workstations",
+        "6 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Medium"
+    },
+    {
+      "node": 3356,
+      "name": "MLB 2001 LSA Technology Services",
+      "print_only": true,
+      "location": "2001 MODERN LANGUAGES BUILDING",
+      "url": null
+    },
+    {
+      "node": 3358,
+      "name": "Mosher Jordan 161 (Browse/Print Only)",
+      "print_only": false,
+      "location": "161 MOSHER ELIZA M HALL & JORDAN MYRA B HALL",
+      "url": "https://its.umich.edu/sites/node/3358",
+      "title": "Mosher Jordan 161 (Browse/Print Only)",
+      "campus": "Central Campus",
+      "street_address": "200 Observatory",
+      "room": "161",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [],
+      "features": [],
+      "noise_level": "Medium"
+    },
+    {
+      "node": 3359,
+      "name": "Mosher Jordan 163 - Residence Halls",
+      "print_only": false,
+      "location": "163 MOSHER ELIZA M HALL & JORDAN MYRA B HALL",
+      "url": "https://its.umich.edu/sites/node/3359",
+      "title": "Mosher Jordan 163 - Residence Halls",
+      "campus": "Central Campus",
+      "street_address": "200 Observatory",
+      "room": "163",
+      "notes": [
+        "Click here to view the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "6 Windows Workstations",
+        "4 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3360,
+      "name": "Munger 8072 (Browse/Print Only)",
+      "print_only": false,
+      "location": "8072 MUNGER GRADUATE RESIDENCES",
+      "url": "https://its.umich.edu/sites/node/3360",
+      "title": "Munger 8072 (Browse/Print Only)",
+      "campus": "Central Campus",
+      "street_address": "540 Thompson St",
+      "room": "8072",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3361,
+      "name": "Munger G119 - Residence Halls",
+      "print_only": false,
+      "location": "G119 MUNGER GRADUATE RESIDENCES",
+      "url": "https://its.umich.edu/sites/node/3361",
+      "title": "Munger G119 - Residence Halls",
+      "campus": "Central Campus",
+      "street_address": "540 Thompson St",
+      "room": "G119",
+      "notes": [
+        "Click here to view the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "4 Windows Workstations",
+        "4 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3363,
+      "name": "NAME 134 - CAEN Lab",
+      "print_only": false,
+      "location": "134 NAVAL ARCHITECTURE AND MARINE ENGINEERING",
+      "url": "https://its.umich.edu/sites/node/3363",
+      "title": "NAME 134 - CAEN Lab",
+      "campus": "North Campus",
+      "street_address": "2600 Draper",
+      "room": "134",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Reservation Only - Per Seat",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3362,
+      "name": "NAME 244",
+      "print_only": true,
+      "location": "244 NAVAL ARCHITECTURE AND MARINE ENGINEERING",
+      "url": null
+    },
+    {
+      "node": 3469,
+      "name": "Newberry B01",
+      "print_only": false,
+      "location": "B01 NEWBERRY HELEN H RESIDENCE",
+      "url": "https://its.umich.edu/sites/node/3469",
+      "title": "Newberry B01",
+      "campus": "Central Campus",
+      "street_address": "541 Thompson",
+      "room": "B01",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3367,
+      "name": "North Quad 1150",
+      "print_only": true,
+      "location": "1150 NORTH QUADRANGLE RESIDENTIAL AND ACADEMIC COMPLEX",
+      "url": null
+    },
+    {
+      "node": 3370,
+      "name": "North Quad 21C3 Media Gateway",
+      "print_only": true,
+      "location": "21C3 NORTH QUADRANGLE RESIDENTIAL AND ACADEMIC COMPLEX",
+      "url": null
+    },
+    {
+      "node": 3368,
+      "name": "North Quad 3171 CLC - Residence Halls",
+      "print_only": false,
+      "location": "3171 NORTH QUADRANGLE RESIDENTIAL AND ACADEMIC COMPLEX",
+      "url": "https://its.umich.edu/sites/node/3368",
+      "title": "North Quad 3171 CLC - Residence Halls",
+      "campus": "Central Campus",
+      "street_address": "105 S. State",
+      "room": "3171",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "7 Windows Workstations",
+        "5 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning",
+        "Adjustable Height Tables"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3369,
+      "name": "North Quad Language Resource Center (LRC)",
+      "print_only": true,
+      "location": "1500 NORTH QUADRANGLE RESIDENTIAL AND ACADEMIC COMPLEX",
+      "url": null
+    },
+    {
+      "node": 3373,
+      "name": "Northwood Community Center 215",
+      "print_only": false,
+      "location": "215 Northwood COMMUNITY CENTER",
+      "url": "https://its.umich.edu/sites/node/3373",
+      "title": "Northwood Community Center 215",
+      "campus": "North Campus",
+      "street_address": "1000 McIntyre",
+      "room": "215",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [
+        "1 Windows Workstations"
+      ],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3376,
+      "name": "Oxford 110A - Residence Halls",
+      "print_only": false,
+      "location": "110A OH LAUREL HARPER SEELEY HALL",
+      "url": "https://its.umich.edu/sites/node/3376",
+      "title": "Oxford 110A - Residence Halls",
+      "campus": "Central Campus",
+      "street_address": "627 OXFORD RD",
+      "room": "110A",
+      "notes": [
+        "Click here to view the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "6 Windows Workstations",
+        "3 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3380,
+      "name": "Palmer Commons 3021",
+      "print_only": false,
+      "location": "3021 PALMER COMMONS",
+      "url": "https://its.umich.edu/sites/node/3380",
+      "title": "Palmer Commons 3021",
+      "campus": "Central Campus",
+      "street_address": "100 Washtenaw Ave.",
+      "room": "3021",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "11 a.m. – 7 p.m."
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7 a.m. – 11 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "8 a.m. – 4 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "5 Windows Workstations",
+        "3 Mac Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3381,
+      "name": "Palmer Commons 3025",
+      "print_only": true,
+      "location": "3025 PALMER COMMONS",
+      "url": null
+    },
+    {
+      "node": 3385,
+      "name": "Perlman Honors Commons (Mason G421)",
+      "print_only": false,
+      "location": "G421 MASON HALL",
+      "url": "https://its.umich.edu/sites/node/3385",
+      "title": "Perlman Honors Commons (Mason G421)",
+      "campus": "Central Campus",
+      "street_address": "437 S. State St",
+      "room": "G421",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [
+        "16 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3388,
+      "name": "Pierpont Commons 1221 - Piano Lounge",
+      "print_only": false,
+      "location": "1221 PIERPONT WILBUR K COMMONS",
+      "url": "https://its.umich.edu/sites/node/3388",
+      "title": "Pierpont Commons 1221 - Piano Lounge",
+      "campus": "North Campus",
+      "street_address": "2101 Bonisteel BLVD",
+      "room": "1221",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "11 a.m. – 11 p.m."
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7 a.m. – 11 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "10 a.m. – 11 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "3 Windows Workstations",
+        "5 Mac Workstations"
+      ],
+      "features": [
+        "Scanning"
+      ],
+      "noise_level": "High"
+    },
+    {
+      "node": 3389,
+      "name": "Pierpont Commons BC08",
+      "print_only": false,
+      "location": "BC08 PIERPONT WILBUR K COMMONS",
+      "url": "https://its.umich.edu/sites/node/3389",
+      "title": "Pierpont Commons BC08",
+      "campus": "North Campus",
+      "street_address": "2101 Bonisteel BLVD",
+      "room": "BC08",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "11 a.m. – 11 p.m."
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7 a.m. – 11 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "10 a.m. – 11 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [],
+      "features": [
+        "B&W Printing"
+      ],
+      "noise_level": "Medium"
+    },
+    {
+      "node": 3397,
+      "name": "Political Science 7713 - Grad Lab",
+      "print_only": false,
+      "location": "7713 HAVEN HALL",
+      "url": "https://its.umich.edu/sites/node/3397",
+      "title": "Political Science 7713 - Grad Lab",
+      "campus": "Central Campus",
+      "street_address": "505 STATE ST",
+      "room": "7713",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Departmental Only",
+      "computers": [
+        "6 Windows Workstations",
+        "2 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning",
+        "Adjustable Height Tables"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3403,
+      "name": "Psychology Advising Office Cyber (East Hall 1343)",
+      "print_only": false,
+      "location": "1343 EAST HALL",
+      "url": "https://its.umich.edu/sites/node/3403",
+      "title": "Psychology Advising Office Cyber (East Hall 1343)",
+      "campus": "Central Campus",
+      "street_address": "530 CHURCH ST",
+      "room": "1343",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "8 a.m. – 4:30 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Departmental Only",
+      "computers": [],
+      "features": [],
+      "noise_level": "Medium"
+    },
+    {
+      "node": 3404,
+      "name": "Rackham 2006",
+      "print_only": true,
+      "location": "2006 RACKHAM HORACE H SCHOOL OF GRADUATE STUDIES",
+      "url": null
+    },
+    {
+      "node": 3405,
+      "name": "Ross Business School 00C1",
+      "print_only": true,
+      "location": "00C1 ROSS SCHOOL OF BUSINESS BUILDING",
+      "url": null
+    },
+    {
+      "node": 3406,
+      "name": "Ross Business School 10C1",
+      "print_only": true,
+      "location": "10C1 ROSS SCHOOL OF BUSINESS BUILDING",
+      "url": null
+    },
+    {
+      "node": 3407,
+      "name": "Ross Business School 10C4",
+      "print_only": true,
+      "location": "10C4 ROSS SCHOOL OF BUSINESS BUILDING",
+      "url": null
+    },
+    {
+      "node": 3408,
+      "name": "Ross Business School 20C1",
+      "print_only": true,
+      "location": "20C1 ROSS SCHOOL OF BUSINESS BUILDING",
+      "url": null
+    },
+    {
+      "node": 3413,
+      "name": "School of Music 1280 - Commons",
+      "print_only": false,
+      "location": "1280 MOORE EARL V BLDG",
+      "url": "https://its.umich.edu/sites/node/3413",
+      "title": "School of Music 1280 - Commons",
+      "campus": "North Campus",
+      "street_address": "1100 Baits",
+      "room": "1280",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "6:30 a.m. – 10 p.m."
+        }
+      ],
+      "access": "Departmental Only",
+      "computers": [
+        "6 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning"
+      ],
+      "noise_level": "Medium"
+    },
+    {
+      "node": 3414,
+      "name": "School of Music Library 3239",
+      "print_only": false,
+      "location": "3239 MOORE EARL V BLDG",
+      "url": "https://its.umich.edu/sites/node/3414",
+      "title": "School of Music Library 3239",
+      "campus": "North Campus",
+      "street_address": "1100 Baits",
+      "room": "3239",
+      "notes": [
+        "The doors to the music library are locked after operating hours."
+      ],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "1 p.m. – 8 p.m."
+        },
+        {
+          "days": "Monday - Thursday",
+          "slots": "9 a.m. – 8 p.m."
+        },
+        {
+          "days": "Friday",
+          "slots": "9 a.m. – 5 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "2 Windows Workstations",
+        "7 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Scanning",
+        "Photocopying"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3416,
+      "name": "School of Nursing A135",
+      "print_only": false,
+      "location": "A135 426 NORTH INGALLS BUILDING",
+      "url": "https://its.umich.edu/sites/node/3416",
+      "title": "School of Nursing A135",
+      "campus": "Medical Campus",
+      "street_address": "426 North INGALLS ST",
+      "room": "A135",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7 a.m. – 8 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Departmental Only",
+      "computers": [
+        "2 Windows Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Scanning",
+        "Color Photocopying"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3417,
+      "name": "School of Social Work (SSW) B700",
+      "print_only": false,
+      "location": "B700 SCHOOL OF SOCIAL WORK BUILDING",
+      "url": "https://its.umich.edu/sites/node/3417",
+      "title": "School of Social Work (SSW) B700",
+      "campus": "Central Campus",
+      "street_address": "1080 South University",
+      "room": "B700",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Friday",
+          "slots": "8 a.m. – 10 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "8 a.m. – 5 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "13 Windows Workstations",
+        "1 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Scanning",
+        "Adjustable Height Tables"
+      ],
+      "noise_level": "Medium"
+    },
+    {
+      "node": 3418,
+      "name": "Science Learning Center (SLC) (CHEM 1720)",
+      "print_only": false,
+      "location": "1720 CHEMISTRY & DOW WILLARD H LABORATORY",
+      "url": "https://its.umich.edu/sites/node/3418",
+      "title": "Science Learning Center (SLC) (CHEM 1720)",
+      "campus": "Central Campus",
+      "street_address": "930 UNIVERSITY AVE",
+      "room": "1720",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Thursday",
+          "slots": "9 a.m. – 7 p.m."
+        },
+        {
+          "days": "Friday",
+          "slots": "9 a.m. – 4 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "35 Windows Workstations",
+        "22 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Tabloid Printing",
+        "Scanning"
+      ],
+      "noise_level": "Medium"
+    },
+    {
+      "node": 3420,
+      "name": "Science Learning Center (SLC) Satellite (CHEM 2165)",
+      "print_only": false,
+      "location": "2165 UNDERGRADUATE SCIENCE BUILDING",
+      "url": "https://its.umich.edu/sites/node/3420",
+      "title": "Science Learning Center (SLC) Satellite (CHEM 2165)",
+      "campus": "Central Campus",
+      "street_address": "204 WASHTENAW AVE",
+      "room": "2165",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "12 p.m. – 10 p.m."
+        },
+        {
+          "days": "Monday - Thursday",
+          "slots": "9 a.m. – 10 p.m."
+        },
+        {
+          "days": "Friday",
+          "slots": "9 a.m. – 4 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "12 Windows Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Tabloid Printing",
+        "Scanning",
+        "Photocopying"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3421,
+      "name": "SEAS - Classroom (Dana 3325)",
+      "print_only": false,
+      "location": "3325 DANA SAMUEL TRASK BUILDING",
+      "url": "https://its.umich.edu/sites/node/3421",
+      "title": "SEAS - Classroom (Dana 3325)",
+      "campus": "Central Campus",
+      "street_address": "440 CHURCH ST",
+      "room": "3325",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "7 a.m. – 8 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "23 Windows Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Tabloid Printing",
+        "Scanning",
+        "Photocopying",
+        "Adjustable Height Tables"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3571,
+      "name": "SEAS Public Computer Lab (Dana 3313)",
+      "print_only": false,
+      "location": "3313 DANA SAMUEL TRASK BUILDING DANA SAMUEL TRASK BUILDING",
+      "url": "https://its.umich.edu/sites/node/3571",
+      "title": "SEAS Public Computer Lab (Dana 3313)",
+      "campus": "Central Campus",
+      "street_address": "440 Church St.",
+      "room": "3313 DANA SAMUEL TRASK BUILDING",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "7 a.m. – 8 p.m."
+        }
+      ],
+      "access": null,
+      "computers": [
+        "5 Windows Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3423,
+      "name": "SEB 1330",
+      "print_only": true,
+      "location": "1330 EDUCATION SCHOOL OF",
+      "url": null
+    },
+    {
+      "node": 3425,
+      "name": "SEB 2232",
+      "print_only": false,
+      "location": "2232 EDUCATION SCHOOL OF",
+      "url": "https://its.umich.edu/sites/node/3425",
+      "title": "SEB 2232",
+      "campus": "Central Campus",
+      "street_address": "610 E. University Ave.",
+      "room": "2232",
+      "notes": [
+        "The printers in this location have been retired. Learn more about Sites print optimization."
+      ],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "8 a.m. – 5 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Reservation Only - Per Seat",
+      "computers": [
+        "17 Mac Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3426,
+      "name": "SEB 2302",
+      "print_only": false,
+      "location": "2302 EDUCATION SCHOOL OF",
+      "url": "https://its.umich.edu/sites/node/3426",
+      "title": "SEB 2302",
+      "campus": "Central Campus",
+      "street_address": "610 E. University Ave.",
+      "room": "2302",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "8 a.m. – 5 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Reservation Only - Per Seat",
+      "computers": [
+        "25 Windows Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3427,
+      "name": "SEB Brandon Center 2007",
+      "print_only": false,
+      "location": "2007 EDUCATION SCHOOL OF",
+      "url": "https://its.umich.edu/sites/node/3427",
+      "title": "SEB Brandon Center 2007",
+      "campus": "Central Campus",
+      "street_address": "610 E. University Ave.",
+      "room": "2007",
+      "notes": [
+        "The Brandon Center is open for room reservations (limited capacity) and equipment loans by appointment only; please email [email protected] for assistance or call 734-764-5427."
+      ],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "8 a.m. – 5 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Reservation Only - Full Room",
+      "computers": [
+        "2 Windows Workstations",
+        "2 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Tabloid Printing",
+        "Scanning",
+        "Photocopying"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3215,
+      "name": "Shapiro 2064 Adaptive Technology Computing Site (Knox Center)",
+      "print_only": false,
+      "location": "2064 SHAPIRO HAROLD T AND VIVIAN B LIBRARY",
+      "url": "https://its.umich.edu/sites/node/3215",
+      "title": "Shapiro 2064 Adaptive Technology Computing Site (Knox Center)",
+      "campus": "Central Campus",
+      "street_address": "919 S. UNIVERSITY AVE",
+      "room": "2064",
+      "notes": [
+        "MCard required; only open to students registered with SSD."
+      ],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "10 a.m. – 12 a.m."
+        },
+        {
+          "days": "Monday - Thursday",
+          "slots": "9 a.m. – 12 a.m."
+        },
+        {
+          "days": "Friday",
+          "slots": "9 a.m. – 6 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "10 a.m. – 6 p.m."
+        }
+      ],
+      "access": "All valid Mcard",
+      "computers": [
+        "11 Windows Workstations",
+        "4 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Scanning",
+        "Adjustable Height Tables",
+        "Adaptive Technology"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3429,
+      "name": "Shapiro Undergraduate Library 1000",
+      "print_only": false,
+      "location": "1000 SHAPIRO HAROLD T AND VIVIAN B LIBRARY",
+      "url": "https://its.umich.edu/sites/node/3429",
+      "title": "Shapiro Undergraduate Library 1000",
+      "campus": "Central Campus",
+      "street_address": "919 South University",
+      "room": "1000",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "10 a.m. – 12 a.m."
+        },
+        {
+          "days": "Monday - Thursday",
+          "slots": "8 a.m. – 12 a.m."
+        },
+        {
+          "days": "Friday",
+          "slots": "8 a.m. – 6 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "10 a.m. – 6 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "28 Windows Workstations",
+        "20 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Scanning",
+        "Adjustable Height Tables"
+      ],
+      "noise_level": "Medium"
+    },
+    {
+      "node": 3430,
+      "name": "Shapiro Undergraduate Library 2000",
+      "print_only": false,
+      "location": "2000 SHAPIRO HAROLD T AND VIVIAN B LIBRARY",
+      "url": "https://its.umich.edu/sites/node/3430",
+      "title": "Shapiro Undergraduate Library 2000",
+      "campus": "Central Campus",
+      "street_address": "919 South University",
+      "room": "2000",
+      "notes": [
+        "Mcard required after 5pm and on weekends."
+      ],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "10 a.m. – 12 a.m."
+        },
+        {
+          "days": "Monday - Thursday",
+          "slots": "9 a.m. – 12 a.m."
+        },
+        {
+          "days": "Friday",
+          "slots": "9 a.m. – 6 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "10 a.m. – 6 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "27 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3431,
+      "name": "Shapiro Undergraduate Library 2054",
+      "print_only": false,
+      "location": "2054 SHAPIRO HAROLD T AND VIVIAN B LIBRARY",
+      "url": "https://its.umich.edu/sites/node/3431",
+      "title": "Shapiro Undergraduate Library 2054",
+      "campus": "Central Campus",
+      "street_address": "919 South University",
+      "room": "2054",
+      "notes": [
+        "The printers in this location have been retired. Learn more about Sites print optimization."
+      ],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "10 a.m. – 12 a.m."
+        },
+        {
+          "days": "Monday - Thursday",
+          "slots": "9 a.m. – 12 a.m."
+        },
+        {
+          "days": "Friday",
+          "slots": "9 a.m. – 6 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "10 a.m. – 6 p.m."
+        }
+      ],
+      "access": "Public",
+      "computers": [
+        "28 Windows Workstations"
+      ],
+      "features": [
+        "Adjustable Height Tables"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3435,
+      "name": "South Quad 9503 - Residence Halls",
+      "print_only": false,
+      "location": "9503 SOUTH QUADRANGLE",
+      "url": "https://its.umich.edu/sites/node/3435",
+      "title": "South Quad 9503 - Residence Halls",
+      "campus": "Central Campus",
+      "street_address": "600 E. Madison",
+      "room": "9503",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "21 Windows Workstations",
+        "13 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Scanning",
+        "Adjustable Height Tables"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3438,
+      "name": "SPH I 2C61",
+      "print_only": true,
+      "location": "2C61 VAUGHAN HENRY FRIEZE PUBLIC HEALTH BUILDING",
+      "url": null
+    },
+    {
+      "node": 3439,
+      "name": "SPH II G442",
+      "print_only": true,
+      "location": "G442 FRANCIS THOMAS JR PUBLIC HEALTH",
+      "url": null
+    },
+    {
+      "node": 3440,
+      "name": "SPH II G442A",
+      "print_only": false,
+      "location": "G442A FRANCIS THOMAS JR PUBLIC HEALTH",
+      "url": "https://its.umich.edu/sites/node/3440",
+      "title": "SPH II G442A",
+      "campus": "Central Campus",
+      "street_address": "1420 WASHINGTON HTS",
+      "room": "G442A",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7 a.m. – 5 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Reservation Only - Full Room",
+      "computers": [
+        "26 Windows Workstations"
+      ],
+      "features": [
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3441,
+      "name": "SPH II G442B",
+      "print_only": false,
+      "location": "G442B FRANCIS THOMAS JR PUBLIC HEALTH",
+      "url": "https://its.umich.edu/sites/node/3441",
+      "title": "SPH II G442B",
+      "campus": "Central Campus",
+      "street_address": "1420 WASHINGTON HTS",
+      "room": "G442B",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7 a.m. – 5 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Reservation Only - Full Room",
+      "computers": [
+        "13 Windows Workstations"
+      ],
+      "features": [
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3442,
+      "name": "SPH II G442C",
+      "print_only": false,
+      "location": "G442C FRANCIS THOMAS JR PUBLIC HEALTH",
+      "url": "https://its.umich.edu/sites/node/3442",
+      "title": "SPH II G442C",
+      "campus": "Central Campus",
+      "street_address": "1420 WASHINGTON HTS",
+      "room": "G442C",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday",
+          "slots": "Closed"
+        },
+        {
+          "days": "Monday - Friday",
+          "slots": "7 a.m. – 5 p.m."
+        },
+        {
+          "days": "Saturday",
+          "slots": "Closed"
+        }
+      ],
+      "access": "Reservation Only - Full Room",
+      "computers": [
+        "25 Windows Workstations",
+        "3 Mac Workstations"
+      ],
+      "features": [
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3444,
+      "name": "Stockwell 1015 CLC - Residence Halls",
+      "print_only": false,
+      "location": "1015 STOCKWELL MADELON LOUISA HALL",
+      "url": "https://its.umich.edu/sites/node/3444",
+      "title": "Stockwell 1015 CLC - Residence Halls",
+      "campus": "Central Campus",
+      "street_address": "324 Observatory",
+      "room": "1015",
+      "notes": [
+        "Click here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [
+        "4 Windows Workstations",
+        "9 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3443,
+      "name": "Stockwell 1C05 (Browse/Print Only)",
+      "print_only": false,
+      "location": "1C05 STOCKWELL MADELON LOUISA HALL",
+      "url": "https://its.umich.edu/sites/node/3443",
+      "title": "Stockwell 1C05 (Browse/Print Only)",
+      "campus": "Central Campus",
+      "street_address": "324 Observatory",
+      "room": "1C05",
+      "notes": [],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3446,
+      "name": "Student Activities Building 1215",
+      "print_only": true,
+      "location": "1215 STUDENT ACTIVITIES",
+      "url": null
+    },
+    {
+      "node": 3450,
+      "name": "Taubman Health Sciences Library 4200",
+      "print_only": false,
+      "location": "4200 TAUBMAN A ALFRED HEALTH SCIENCES LIBRARY",
+      "url": "https://its.umich.edu/sites/node/3450",
+      "title": "Taubman Health Sciences Library 4200",
+      "campus": "Medical Campus",
+      "street_address": "1135 Catherine St.",
+      "room": "4200",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [
+        "8 Windows Workstations",
+        "7 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Tabloid Printing",
+        "Scanning",
+        "Photocopying",
+        "Color Photocopying",
+        "Adjustable Height Tables"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3451,
+      "name": "Taubman Health Sciences Library 5020",
+      "print_only": true,
+      "location": "5020 TAUBMAN A ALFRED HEALTH SCIENCES LIBRARY",
+      "url": null
+    },
+    {
+      "node": 3452,
+      "name": "Taubman Health Sciences Library 5215",
+      "print_only": false,
+      "location": "5215 TAUBMAN A ALFRED HEALTH SCIENCES LIBRARY",
+      "url": "https://its.umich.edu/sites/node/3452",
+      "title": "Taubman Health Sciences Library 5215",
+      "campus": "Medical Campus",
+      "street_address": "1135 Catherine St.",
+      "room": "5215",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [
+        "23 Windows Workstations",
+        "10 Mac Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3453,
+      "name": "Taubman Health Sciences Library 5219",
+      "print_only": false,
+      "location": "5219 TAUBMAN A ALFRED HEALTH SCIENCES LIBRARY",
+      "url": "https://its.umich.edu/sites/node/3453",
+      "title": "Taubman Health Sciences Library 5219",
+      "campus": "Medical Campus",
+      "street_address": "1135 Catherine St.",
+      "room": "5219",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [
+        "23 Windows Workstations",
+        "10 Mac Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3454,
+      "name": "Taubman Health Sciences Library 5225",
+      "print_only": false,
+      "location": "5225 TAUBMAN A ALFRED HEALTH SCIENCES LIBRARY",
+      "url": "https://its.umich.edu/sites/node/3454",
+      "title": "Taubman Health Sciences Library 5225",
+      "campus": "Medical Campus",
+      "street_address": "1135 Catherine St.",
+      "room": "5225",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [
+        "52 Windows Workstations",
+        "22 Mac Workstations"
+      ],
+      "features": [
+        "Adjustable Height Tables"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3455,
+      "name": "Taubman Health Sciences Library 6401",
+      "print_only": false,
+      "location": "6401 TAUBMAN A ALFRED HEALTH SCIENCES LIBRARY",
+      "url": "https://its.umich.edu/sites/node/3455",
+      "title": "Taubman Health Sciences Library 6401",
+      "campus": "Medical Campus",
+      "street_address": "1135 Catherine St.",
+      "room": "6401",
+      "notes": [],
+      "hours": [],
+      "access": "Limited - Contact department",
+      "computers": [
+        "23 Windows Workstations",
+        "5 Mac Workstations"
+      ],
+      "features": [],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3457,
+      "name": "Trotter Multicultural Center 2002",
+      "print_only": true,
+      "location": "2002 TROTTER WILLIAM MONROE MULTICULTURAL CENTER",
+      "url": null
+    },
+    {
+      "node": 3461,
+      "name": "Weiser Hall 103",
+      "print_only": true,
+      "location": "103 WEISER HALL",
+      "url": null
+    },
+    {
+      "node": 3467,
+      "name": "West Quad 3041 CLC - Residence Halls",
+      "print_only": false,
+      "location": "3041 WEST QUADRANGLE",
+      "url": "https://its.umich.edu/sites/node/3467",
+      "title": "West Quad 3041 CLC - Residence Halls",
+      "campus": "Central Campus",
+      "street_address": "541 Thompson",
+      "room": "3041",
+      "notes": [
+        "The Sites Computers have been removed from this location to accommodate a summer camp. The computers will be reinstalled and available for standard use before the fall semester of 2026.\nClick here to see the computer availability map."
+      ],
+      "hours": [
+        {
+          "days": "Sunday - Saturday",
+          "slots": "Open all day"
+        }
+      ],
+      "access": "Residents Only",
+      "computers": [],
+      "features": [
+        "B&W Printing",
+        "Scanning"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3579,
+      "name": "Wolverine Village Bldg 1 - 1510",
+      "print_only": false,
+      "location": "1510",
+      "url": "https://its.umich.edu/sites/node/3579",
+      "title": "Wolverine Village Bldg 1 - 1510",
+      "campus": "Central Campus",
+      "street_address": "355 Hill St.",
+      "room": "1510",
+      "notes": [],
+      "hours": [],
+      "access": "All valid Mcard",
+      "computers": [
+        "5 Windows Workstations",
+        "3 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Tabloid Printing"
+      ],
+      "noise_level": "Low"
+    },
+    {
+      "node": 3580,
+      "name": "Wolverine Village Bldg 2 - 1570",
+      "print_only": false,
+      "location": "1570",
+      "url": "https://its.umich.edu/sites/node/3580",
+      "title": "Wolverine Village Bldg 2 - 1570",
+      "campus": "Central Campus",
+      "street_address": "355 Hill St.",
+      "room": "1570",
+      "notes": [],
+      "hours": [],
+      "access": "All valid Mcard",
+      "computers": [
+        "5 Windows Workstations",
+        "3 Mac Workstations"
+      ],
+      "features": [
+        "B&W Printing",
+        "Color Printing",
+        "Tabloid Printing"
+      ],
+      "noise_level": "Low"
+    }
+  ]
+}

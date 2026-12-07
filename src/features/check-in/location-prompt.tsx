@@ -24,10 +24,14 @@ import {
 //
 // DA-02: it never opens on a timer and never takes focus. It comes in after
 // the visitor touches the map itself (a pan, a tap on the canvas, or a key
-// while the map has focus), once that tap has ended, is announced politely, and sits clear of the
-// map's controls: the top-left of the map on wide screens, and under the
-// search bar, left of the zoom and locate column, on phones. On a phone it
-// only shows over Home, so it never covers a building's plan.
+// while the map has focus), once that tap has ended, and is announced
+// politely. On a phone it only shows over Home, so it never covers a
+// building's plan.
+//
+// It never covers a map control: it sits clear of the Layers button and the
+// zoom and locate column, and anything that opens over it (Layers, a legend,
+// the credits, the phone sheet) draws on top. Where it goes, and how much of
+// it shows on short maps, is CSS in src/features/map/map-layout.css.
 /** How long after a tap ends before the card may appear, and before its buttons answer. */
 const SETTLE_MS = 500;
 
@@ -130,14 +134,12 @@ export function LocationPrompt() {
     await request();
   }
 
-  // Phones: under the search bar and left of the control column (the search
-  // bar's own right edge), clear of the sheet. Wide: the map's top-left corner,
-  // which nothing else uses.
+  // The wrapper covers the map column and lets every touch through; the card
+  // inside it is placed by map-layout.css. z-[1] keeps it under MapLibre's
+  // controls (z-index 2), the Layers panel and legends (z-10) and the phone
+  // sheet (z-20).
   return (
-    <div
-      aria-live="polite"
-      className={`pointer-events-none absolute z-30 flex ${wide ? "top-3 left-3" : "top-16 right-[3.75rem] left-2.5"}`}
-    >
+    <div aria-live="polite" data-location-prompt="" className="pointer-events-none absolute inset-0 z-[1]">
       {visible ? (
         <section
           ref={cardRef}
@@ -151,17 +153,21 @@ export function LocationPrompt() {
             event.preventDefault();
             notNow();
           }}
-          className="pointer-events-auto flex w-[min(22rem,100%)] flex-col gap-3 rounded-xl border border-border bg-card p-3 text-card-foreground shadow-[0_0_0_1px_var(--border),0_8px_24px_rgb(0_0_0/0.16)] outline-none animate-fade-in"
+          data-location-card=""
+          className="pointer-events-auto flex flex-col gap-3 rounded-xl border border-border bg-card p-3 text-card-foreground shadow-[0_0_0_1px_var(--border),0_8px_24px_rgb(0_0_0/0.16)] outline-none animate-fade-in"
         >
           <div className="flex items-start gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+            <span
+              data-location-card-icon=""
+              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary"
+            >
               <PinIcon size="lg" />
             </span>
             <div className="flex flex-col gap-1">
               <h2 id={titleId} className="text-base">
                 See what&apos;s around you
               </h2>
-              <p id={bodyId} className="text-sm text-muted-foreground">
+              <p id={bodyId} data-location-card-body="" className="text-sm text-muted-foreground">
                 Turn on location to see spaces near you, and we&apos;ll ask how a space is when you get there.
               </p>
             </div>
