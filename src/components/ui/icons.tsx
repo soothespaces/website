@@ -34,6 +34,7 @@ import {
   SpeakerOffIcon as SoundOffGlyph,
   SpeakerQuietIcon as SoundQuietGlyph,
   SunIcon as LightGlyph,
+  TargetIcon as TargetGlyph,
   TrashIcon as TrashGlyph,
 } from "@radix-ui/react-icons";
 import type { ComponentProps } from "react";
@@ -114,6 +115,7 @@ export const SoundLoudIcon = icon("SoundLoudIcon", SoundLoudGlyph);
 export const SoundModerateIcon = icon("SoundModerateIcon", SoundModerateGlyph);
 export const SoundOffIcon = icon("SoundOffIcon", SoundOffGlyph);
 export const SoundQuietIcon = icon("SoundQuietIcon", SoundQuietGlyph);
+export const TargetIcon = icon("TargetIcon", TargetGlyph);
 export const TrashIcon = icon("TrashIcon", TrashGlyph);
 export const WarningIcon = icon("WarningIcon", WarningGlyph);
 

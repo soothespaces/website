@@ -5,7 +5,7 @@
  "height": 1208,
  "dilation": 5,
  "wall": 200,
- "readBy": "Claude, from read_rooms.py candidates contact sheets, 2026-10-22",
+ "readBy": "Claude, from read_rooms.py candidates contact sheets, 2026-10-22; 423 (the stacks, printed between two shelf lines, which the candidate finder missed) placed by hand in the aisle beside it, and 423A moved inside its own room by the east stair (its printed label sits on the wall line), Claude, 2026-12-07",
  "skipped": "UP/DN, door, stair, column, window and fixture glyphs.",
  "readings": [
   {
@@ -240,8 +240,8 @@
   },
   {
    "text": "423A",
-   "x": 1343.5,
-   "y": 901.5
+   "x": 1335.0,
+   "y": 897.0
   },
   {
    "text": "4C12",
@@ -272,6 +272,11 @@
    "text": "423C",
    "x": 1343.0,
    "y": 1108.5
+  },
+  {
+   "text": "423",
+   "x": 796.0,
+   "y": 1012.0
   }
  ]
 }

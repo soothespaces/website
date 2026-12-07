@@ -3,7 +3,7 @@
 -- hand: change overrides.json or re-fetch, then rebuild.
 --
 -- 466 buildings (446 with footprints), 88 spaces (77 listed),
--- 224 LibCal bookable items (203 listed, 193 linked to a space), 143 space locations,
+-- 224 LibCal bookable items (203 listed, 193 linked to a space), 164 space locations,
 -- 963 Library opening-hours rows, 133 from ITS and University Unions pages,
 -- 2653 building entrances (1281 linked to a building).
 -- 27 Google places (scripts/serpapi/raw/places/), 128 Google opening-hours rows, 522 popular-times rows.
@@ -1004,7 +1004,7 @@ The floor also has large computing areas on the outer perimeter of the floor in 
 
 Features include study desks, comfortable booths, and open tables. Lots of natural light fills the space and bookshelves line the walls.
 
-While this is generally a quiet space, there may occasionally be conversation and noise when classes or events are held in the Oka Tadoku Room or Quiet Study Room.', null, null, 'quiet'::public.noise_level, '{natural_light,wheelchair_accessible}'::public.space_feature[], 8, 'https://www.lib.umich.edu/_astro/Asia%20Libary%20-%20Tadoku%20Reading%20Room_edited_25mqcY.webp', 'Students using seating in the Tadoku Room with laptops and booths in the background', 'um_library'::public.space_source, 'https://www.lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/asia-library-reading-room', null, true),
+While this is generally a quiet space, there may occasionally be conversation and noise when classes or events are held in the Oka Tadoku Room or Quiet Study Room.', 4, null, 'quiet'::public.noise_level, '{natural_light,wheelchair_accessible}'::public.space_feature[], 8, 'https://www.lib.umich.edu/_astro/Asia%20Libary%20-%20Tadoku%20Reading%20Room_edited_25mqcY.webp', 'Students using seating in the Tadoku Room with laptops and booths in the background', 'um_library'::public.space_source, 'https://www.lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/asia-library-reading-room', null, true),
   ('berts-study-lounge', 'harold-t-and-vivian-b-shapiro-library', 'Bert''s Study Lounge', 'Floor 1 · Bert''s Study Lounge', 'A café-like atmosphere with mixed seating, good for individual study or group meetings.', 'The Bert’s Study Lounge is next to the Shapiro Lobby Information Services Desk and lined with digital displays on wood-slated and regular walls. It has couches, armchairs and ottomans, a mix of small round tables for 1-2 people, and single-seat bar-height tables.
 
 In addition to the lounge space, there’s a number of regular and bar-height tables in the atrium between the Shapiro entrances.
@@ -1026,7 +1026,7 @@ Expect the sounds of steady traffic with people passing through on their way bet
 
 There is also counter-height seating and a small number of campus computing site computers along the map cases on the opposite end of the floor.
 
-You can have covered drinks (such as water bottles) in this space, but we don''t allow food to protect the maps and keep the area clean.', null, null, 'low_noise'::public.noise_level, '{external_monitors,natural_light,wheelchair_accessible}'::public.space_feature[], null, 'https://www.lib.umich.edu/_astro/clark-library-study1_36nA5.webp', 'Students studying at rectangular tables in comfy chairs alongside windows.', 'um_library'::public.space_source, 'https://www.lib.umich.edu/visit-and-study/study-spaces/low-noise-study-spaces/clark-library-seating-area', null, true),
+You can have covered drinks (such as water bottles) in this space, but we don''t allow food to protect the maps and keep the area clean.', 2, null, 'low_noise'::public.noise_level, '{external_monitors,natural_light,wheelchair_accessible}'::public.space_feature[], null, 'https://www.lib.umich.edu/_astro/clark-library-study1_36nA5.webp', 'Students studying at rectangular tables in comfy chairs alongside windows.', 'um_library'::public.space_source, 'https://www.lib.umich.edu/visit-and-study/study-spaces/low-noise-study-spaces/clark-library-seating-area', null, true),
   ('duderstadt-center-interview-rooms', 'james-and-anne-duderstadt-center', 'Duderstadt Center Interview Rooms', 'Floor 2 · Interview rooms', 'Small rooms you can book up to 3 days in advance.', 'Most of these collaboration rooms are designed to accommodate 1–2 people. They each have a table, movable chairs, and a wall-mounted whiteboard.
 
 Book up to 3 days in advance through the Duderstadt Center.
@@ -1168,10 +1168,10 @@ See our bookable room and booth guidelines for information about reservation max
 
 Access to the room is available by keycode only to members of Michigan Caregivers and Student Parents (MCaSP).
 
-For more information or to join the group, email studentparents@umich.edu.', null, null, 'conversational'::public.noise_level, '{all_gender_restroom_on_floor,wheelchair_accessible,whiteboards}'::public.space_feature[], 9, 'https://www.lib.umich.edu/_astro/Shapiro%20-%20Student%20Parent%20Caregiver%20Study%20Room-2_edited_e0dbe.webp', 'A wall with a jungle mural, high back chairs, child-size desk, little free library lending book shelves, and table with a shared display.', 'um_library'::public.space_source, 'https://www.lib.umich.edu/visit-and-study/study-spaces/student-parent-and-caregiver-study-room', null, true),
+For more information or to join the group, email studentparents@umich.edu.', 0, null, 'conversational'::public.noise_level, '{all_gender_restroom_on_floor,wheelchair_accessible,whiteboards}'::public.space_feature[], 9, 'https://www.lib.umich.edu/_astro/Shapiro%20-%20Student%20Parent%20Caregiver%20Study%20Room-2_edited_e0dbe.webp', 'A wall with a jungle mural, high back chairs, child-size desk, little free library lending book shelves, and table with a shared display.', 'um_library'::public.space_source, 'https://www.lib.umich.edu/visit-and-study/study-spaces/student-parent-and-caregiver-study-room', null, true),
   ('taubman-health-sciences-library-study-space', 'alfred-a-taubman-health-sciences-library', 'Taubman Health Sciences Library Study Space', 'Study space', 'A wide variety of seating options, plus computing, in a light-filled space for focused work.', 'The Taubman Health Sciences Library is a distinct space located within the broader building. Enter the library through the double-glass doors off the lobby to find this mixed seating study area. The space is generally quiet, but you’ll notice some noise with the doors opening and closing and people walking through.
 
-Extended hours are available for medical students and graduate students from dentistry, kinesiology, nursing, pharmacy, public health, and social work. Use MCard for entry.', null, null, 'quiet'::public.noise_level, '{external_monitors,natural_light,wheelchair_accessible}'::public.space_feature[], null, 'https://www.lib.umich.edu/_astro/Taubman-Study1-Sept2019_Zp6Rea.webp', 'Open and deep space full of students working.', 'um_library'::public.space_source, 'https://www.lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/taubman-health-sciences-library-study-space', null, true),
+Extended hours are available for medical students and graduate students from dentistry, kinesiology, nursing, pharmacy, public health, and social work. Use MCard for entry.', 4, null, 'quiet'::public.noise_level, '{external_monitors,natural_light,wheelchair_accessible}'::public.space_feature[], null, 'https://www.lib.umich.edu/_astro/Taubman-Study1-Sept2019_Zp6Rea.webp', 'Open and deep space full of students working.', 'um_library'::public.space_source, 'https://www.lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/taubman-health-sciences-library-study-space', null, true),
   ('shapiro-library-1f', 'harold-t-and-vivian-b-shapiro-library', 'Shapiro Library — 1st Floor', null, null, null, 1, '1st Floor', 'quiet'::public.noise_level, '{outlets,printing,scanners}'::public.space_feature[], 120, null, null, 'mguide'::public.space_source, null, 'shapiro-1', false),
   ('shapiro-library-2f', 'harold-t-and-vivian-b-shapiro-library', 'Shapiro Library — 2nd Floor', null, null, null, 2, '2nd Floor', 'low_noise'::public.noise_level, '{group_rooms,outlets,whiteboards}'::public.space_feature[], 80, null, null, 'mguide'::public.space_source, null, 'shapiro-2', false),
   ('shapiro-library-basement', 'harold-t-and-vivian-b-shapiro-library', 'Shapiro Library — Basement (UGLI)', null, null, null, 0, 'Basement', 'conversational'::public.noise_level, '{computers,group_rooms,outlets,printing}'::public.space_feature[], 200, null, null, 'mguide'::public.space_source, null, 'ugli-basement', false),
@@ -2642,7 +2642,12 @@ delete from public.space_locations where created_by = 'seed';
 insert into public.space_locations (space_id, floor, room_number, created_by)
 select s.id, v.floor, v.room_number, 'seed'
 from (values
+  ('asia-library-reading-room', 4::smallint, '421'),
+  ('asia-library-reading-room', 4::smallint, '421A'),
   ('bbb-collaboration-pod', 1::smallint, '1695'),
+  ('berts-study-lounge', 1::smallint, '1L01'),
+  ('clark-commons-seating-areas', 3::smallint, '3045'),
+  ('clark-library-seating-area', 2::smallint, '260J'),
   ('csrb-hoteling-space', 2::smallint, '2204'),
   ('duderstadt-center-interview-rooms', 2::smallint, '2340'),
   ('duderstadt-center-interview-rooms', 2::smallint, '2344'),
@@ -2652,7 +2657,6 @@ from (values
   ('duderstadt-center-interview-rooms', 2::smallint, '2364'),
   ('duderstadt-center-interview-rooms', 2::smallint, '2368'),
   ('duderstadt-center-interview-rooms', 2::smallint, '2372'),
-  ('duderstadt-center-interview-rooms', 2::smallint, '2374'),
   ('duderstadt-center-interview-rooms', 2::smallint, '2380'),
   ('duderstadt-center-interview-rooms', 2::smallint, '2382'),
   ('duderstadt-center-interview-rooms', 2::smallint, '2384'),
@@ -2662,6 +2666,12 @@ from (values
   ('gg-brown-2502-collaboration-computers', 2::smallint, '2502'),
   ('gg-brown-2570', 2::smallint, '2570'),
   ('hatcher-north-212a', 2::smallint, '212'),
+  ('hatcher-north-floor-2', 2::smallint, '201'),
+  ('hatcher-north-floor-2', 2::smallint, '203'),
+  ('hatcher-north-floor-2', 2::smallint, '206'),
+  ('hatcher-north-stacks-study-tables', 2::smallint, '214'),
+  ('hatcher-north-stacks-study-tables', 4::smallint, '423'),
+  ('hatcher-reference-reading-room', 2::smallint, '200'),
   ('hatcher-south-bookable-daily-carrels', 3::smallint, '3001'),
   ('hatcher-south-bookable-daily-carrels', 3::smallint, '3003'),
   ('hatcher-south-bookable-daily-carrels', 3::smallint, '3004'),
@@ -2765,11 +2775,16 @@ from (values
   ('hatcher-south-bookable-weekly-carrels', 6::smallint, '6055'),
   ('hatcher-south-bookable-weekly-carrels', 6::smallint, '6056'),
   ('hatcher-south-bookable-weekly-carrels', 6::smallint, '6071'),
+  ('international-studies-reading-room', 1::smallint, '110'),
   ('lbme-collaboration-computers', 1::smallint, '1200'),
   ('lbme-huddle-spaces', 1::smallint, '1300B'),
   ('lbme-huddle-spaces', 1::smallint, '1300C'),
   ('lbme-student-conference-room', 1::smallint, '1210'),
+  ('music-library-carrels', 4::smallint, '4250'),
+  ('music-library-floors-3-and-4', 3::smallint, '3250'),
+  ('music-library-floors-3-and-4', 4::smallint, '4250'),
   ('ncrc-student-space', 0::smallint, 'G129'),
+  ('shapiro-basement', 0::smallint, 'B000'),
   ('shapiro-bookable-study-rooms', 2::smallint, '2122'),
   ('shapiro-bookable-study-rooms', 2::smallint, '2124'),
   ('shapiro-bookable-study-rooms', 2::smallint, '2126'),
@@ -2784,7 +2799,13 @@ from (values
   ('shapiro-bookable-study-rooms', 2::smallint, '2144'),
   ('shapiro-bookable-study-rooms', 3::smallint, '3042'),
   ('shapiro-bookable-study-rooms', 3::smallint, '3046'),
-  ('shapiro-reading-room', 3::smallint, '3100')
+  ('shapiro-floor-1', 1::smallint, '1000'),
+  ('shapiro-floor-1', 1::smallint, '1050'),
+  ('shapiro-floor-2', 2::smallint, '2000'),
+  ('shapiro-floor-4', 4::smallint, '4000'),
+  ('shapiro-reading-room', 3::smallint, '3100'),
+  ('student-parent-and-caregiver-study-room', 0::smallint, 'B002'),
+  ('taubman-health-sciences-library-study-space', 4::smallint, '4200')
 ) as v (space_slug, floor, room_number)
 join public.spaces s on s.slug = v.space_slug
 where not exists (select 1 from public.space_locations l where l.space_id = s.id);
