@@ -290,24 +290,45 @@ export default function FloorStack3D({
   return <DeckOverlay layers={layers} />;
 }
 
-// deck.gl as a MapLibre control, drawing into the map's own context.
+type OverlayControl = {
+  deck: MapboxOverlay;
+  onAdd: (map: import("maplibre-gl").Map) => HTMLElement;
+  onRemove: () => void;
+};
+
+// deck.gl as a MapLibre control, on its own canvas above the map's.
 function DeckOverlay({ layers }: { layers: DeckLayer[] }) {
-  const overlay = useControl<MapboxOverlay>(
-    () =>
-      new MapboxOverlay({
-        interleaved: false,
-        layers: [],
-        // MapboxOverlayProps types views as null (DeckProps' default); the
-        // overlay reads a "mapbox" view at runtime (_getViews).
-        ...({
+  const control = useControl<OverlayControl>(() => {
+    const deck = new MapboxOverlay({
+      interleaved: false,
+      layers: [],
+      // MapboxOverlayProps types views as null (DeckProps' default); the
+      // overlay reads a "mapbox" view at runtime (_getViews).
+      ...({
         // The overlay's own view (id "mapbox" replaces its default). The
         // default far plane is 1.01x the distance to the ground, so from
         // straight above everything under the street (basements) fell past
         // it and wasn't drawn.
-          views: new MapView({ id: "mapbox", farZMultiplier: 4 }),
-        } as unknown as MapboxOverlayProps),
-      }),
-  );
+        views: new MapView({ id: "mapbox", farZMultiplier: 4 }),
+      } as unknown as MapboxOverlayProps),
+    });
+    return {
+      deck,
+      // MapLibre puts a control's element in its control corner, which sits
+      // above popups and markers, so the floors covered an entrance's popup.
+      // The deck canvas goes right after the map's canvas instead: over the
+      // flat map, under the markers and popups that follow it.
+      onAdd(map) {
+        const element = deck.onAdd(map);
+        map.getCanvas().after(element);
+        return document.createElement("div");
+      },
+      onRemove() {
+        deck.onRemove();
+      },
+    };
+  });
+  const overlay = control.deck;
   useEffect(() => {
     overlay.setProps({ layers });
   }, [overlay, layers]);
