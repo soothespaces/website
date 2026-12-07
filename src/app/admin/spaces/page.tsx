@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ContentPage } from "@/components/content-page";
 import { Button } from "@/components/ui/button";
 import { getSpaceBuildings, getSpaceRows } from "@/features/admin-spaces/data";
-import { SOURCE_LABELS } from "@/features/admin-spaces/space";
+import { sourceLabel } from "@/features/admin-spaces/space";
 
 export const metadata: Metadata = {
   title: "Spaces",
@@ -61,7 +61,7 @@ export default async function SpacesAdminPage({ searchParams }: PageProps<"/admi
                   {[
                     s.buildingName,
                     s.floorLabel,
-                    SOURCE_LABELS[s.source],
+                    sourceLabel(s),
                     s.onMap ? "on the map" : "not on the map",
                     s.edited ? "edited by hand" : null,
                     s.isListed ? null : "hidden",
