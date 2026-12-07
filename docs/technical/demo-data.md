@@ -1,6 +1,7 @@
 # Demo Data
 
-Status: added 2026-12-06 for the final demo (Dec 11). Remove it after the demo.
+Status: added 2026-12-06 for the final demo (Dec 11). Load it on the evening of
+Dec 10 or the morning of Dec 11; remove it right after the demo.
 
 Production had one check-in and one favorite, so everything built on check-ins
 looked empty. The roadmap planned "busyness patterns seeded with simulated data
@@ -55,14 +56,18 @@ means is decided when the SQL runs, against that database:
   can't add a tag (such as wheelchair access) that the listing doesn't have.
 - **Rooms.** Up to 24 rooms on listed floor plans (`room_zones`) get a few
   check-ins each. If there are none, the load says so and skips them.
-- **The team.** Tanner (by email) and teammates Calvin, Gjonpjer and Mark Zhu (by
-  name or uniqname) are looked up in `auth.users` when the SQL runs. Anyone who
-  has never signed in is skipped, and the load prints who matched. Each match
+- **The team.** Tanner, Calvin, Gjonpjer and Mark Zhu are looked up in
+  `auth.users` by exact email only, the addresses in `TEAM_CONTACTS`
+  (`src/components/legal-document.tsx`; the script refuses to run if its list
+  drifts from that one). Nobody is matched by name. Anyone who has never signed in
+  is skipped, and the load prints who matched, by first name only (the Actions log
+  is public). Each match
   gets a personal history at a handful of regular spots (about 10 to 20 check-ins,
   none in the last two hours, so the hourly limit never blocks a live check-in),
   and 4 to 7 favorites that overlap on the most popular spaces, after their real
-  ones. Tanner also gets exactly two check-ins at two spaces he hasn't saved: a
-  third check-in there in the demo offers "Add to your spots".
+  ones. Tanner also gets exactly two demo check-ins at two spaces he hasn't saved:
+  if he has no real check-ins there, a third in the demo offers "Add to your
+  spots". The load names those spaces.
 - **Everyone else** is stored with `user_id` null, which is what check-ins from a
   deleted account look like. The aggregates count them; nobody's own history
   shows them. That keeps the team's "Your spots" believable instead of giving
@@ -98,12 +103,26 @@ Production data only goes in through the **Load production data** workflow
   counts. Then it prints what the aggregate functions return for a few demo-path
   spaces (`scripts/demo/check.sql`). Reloading is safe: the load checksums the
   real (not demo) check-ins and favorites before and after, and rolls back if
-  they differ.
+  they differ. It waits at most 5 seconds for a lock (`lock_timeout`), so it fails
+  instead of holding up the live site; just run it again.
 - `demo_data_remove` deletes every `is_demo` row and prints how many.
 
-Run `demo_data` the evening before the demo or that morning (times are relative
-to the load), and again after any teammate signs in for the first time so they
-get a history. Remove it after the demo.
+Run `demo_data` on the evening of Dec 10 or the morning of Dec 11 (times are
+relative to the load, so "the last 3 hours" is only fresh close to the demo), and
+again after any teammate signs in for the first time so they get a history. Run
+`demo_data_remove` right after the demo.
+
+Two things to know:
+
+- A demo favorite a teammate removes and adds back in the app becomes a real
+  favorite (`is_demo` false), so `demo_data_remove` won't delete it. Remove it in
+  the app if you don't want it.
+- If the `demo_data` part ran before this migration merged and the PR is then
+  closed without merging, the schema it added stays behind. Drop it by hand:
+  `drop trigger favorites_keep_demo_flag on public.favorites;`,
+  `drop function private.keep_favorite_demo_flag();`, and
+  `alter table ... drop column is_demo` on `private.check_ins` and
+  `public.favorites` (after `demo_data_remove`).
 
 To try it locally: `npx supabase db reset`, then
 `node scripts/demo/generate.mjs | psql "$LOCAL_DB_URL"`. Locally there are no
@@ -114,4 +133,4 @@ accounts, so add `auth.users` rows first if you want personal histories.
 The check-ins are simulated. Real students may see "From check-ins" values that
 came from this data. In the demo, say so plainly ("the activity here is seeded
 for the demo; real check-ins work the same way"), and run `demo_data_remove`
-afterwards.
+right after the demo.
