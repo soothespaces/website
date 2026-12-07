@@ -312,6 +312,7 @@ function DeckOverlay({ layers }: { layers: DeckLayer[] }) {
         views: new MapView({ id: "mapbox", farZMultiplier: 4 }),
       } as unknown as MapboxOverlayProps),
     });
+    const placeholder = document.createElement("div");
     return {
       deck,
       // MapLibre puts a control's element in its control corner, which sits
@@ -321,10 +322,12 @@ function DeckOverlay({ layers }: { layers: DeckLayer[] }) {
       onAdd(map) {
         const element = deck.onAdd(map);
         map.getCanvas().after(element);
-        return document.createElement("div");
+        return placeholder;
       },
       onRemove() {
         deck.onRemove();
+        // MapLibre leaves removing a control's element to the control.
+        placeholder.remove();
       },
     };
   });

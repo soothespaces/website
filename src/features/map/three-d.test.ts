@@ -64,6 +64,20 @@ test("a wing's level stacks only that wing", () => {
   assert.equal(stack.floorBase, FLOOR_HEIGHT);
 });
 
+test("floors keep their height when the floors under them aren't drawn", () => {
+  // Michigan Union: floors 2-4 aren't placed yet.
+  const union = [-1, 0, 1, 5, 6, 7].map((floor) => ({ level: String(floor), floor }));
+  const stack = stackFor(union, union[3]!);
+  assert.equal(stack.floorBase, 4 * FLOOR_HEIGHT);
+  assert.deepEqual(
+    stack.slabs.map((slab) => slab.base),
+    [-2, -1, 0, 4].map((n) => n * FLOOR_HEIGHT),
+  );
+  // Weill Hall starts at floor 3.
+  const weill = [3, 4, 5].map((floor) => ({ level: String(floor), floor }));
+  assert.equal(stackFor(weill, weill[0]!).floorBase, 2 * FLOOR_HEIGHT);
+});
+
 test("a level that isn't in the list stacks nothing", () => {
   assert.deepEqual(stackFor(shapiro, { level: "9", floor: 9 }).slabs, []);
 });

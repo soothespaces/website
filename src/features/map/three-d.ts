@@ -43,8 +43,8 @@ export function isBelowGround(floor: number) {
 }
 
 /**
- * The open building's floors as a stack, at their real heights: the lowest
- * floor at or above 1 is the street, each basement a floor further down. A
+ * The open building's floors as a stack, at their real heights: floor 1 is
+ * the street, each basement (0, -1) a floor further down. A
  * wing's level (Hatcher North 2) stacks only that wing's floors; the other
  * wing stays a plain extrusion.
  */
@@ -52,10 +52,12 @@ export function stackFor(plans: readonly StackPlan[], current: StackPlan): Stack
   const wing = current.wing?.code ?? null;
   const levels = plans.filter((plan) => (plan.wing?.code ?? null) === wing).sort((a, b) => a.floor - b.floor);
   const index = levels.findIndex((plan) => plan.level === current.level);
-  const below = levels.filter((plan) => isBelowGround(plan.floor)).length;
   if (index < 0) return { slabs: [], floorBase: 0 };
+  // By floor number, not position in the list: a building whose middle
+  // floors aren't drawn (Union 2-4) keeps its upper floors at their height.
+  const heightOf = (floor: number) => (floor - 1) * FLOOR_HEIGHT;
   const slabs = levels.slice(0, index + 1).map((plan, k) => {
-    const base = (k - below) * FLOOR_HEIGHT;
+    const base = heightOf(plan.floor);
     return {
       level: plan.level,
       floor: plan.floor,
@@ -65,7 +67,7 @@ export function stackFor(plans: readonly StackPlan[], current: StackPlan): Stack
       current: k === index,
     };
   });
-  return { slabs, floorBase: (index - below) * FLOOR_HEIGHT };
+  return { slabs, floorBase: heightOf(levels[index]!.floor) };
 }
 
 type IndexedPlan = { floor: number; wing?: { code: string; record?: string | null } | null };
