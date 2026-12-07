@@ -14,11 +14,11 @@ import {
 } from "react";
 import { useSession } from "@/lib/auth/use-session";
 import { getSupabaseEnv } from "@/lib/supabase/env";
-import { isEmptySettings, loadAccountSettings, saveAccountSettings } from "./account";
+import { loadAccountSettings, saveAccountSettings } from "./account";
+import { planAccountLoad } from "./onboarding";
 import {
   applyDisplayAttributes,
   DEFAULT_SETTINGS,
-  parseSettings,
   readStoredSettings,
   writeStoredSettings,
   SETTINGS_STORAGE_KEY,
@@ -40,6 +40,8 @@ type SettingsContextValue = {
   ready: boolean;
   /** False while the session is still loading, so the sign-in prompt doesn't flash. */
   signedIn: boolean;
+  /** This account's first sign-in (or an unfinished tour): open the welcome tour. */
+  onboardingDue: boolean;
   persistence: SettingsPersistence;
   update: (patch: Partial<Settings>) => void;
   updateStudy: (patch: Partial<StudyPreferences>) => void;
@@ -75,6 +77,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     userId: string;
     status: "account" | "account-error" | "device-error";
   } | null>(null);
+  // The account whose row asked for the welcome tour on this visit.
+  const [onboardingFor, setOnboardingFor] = useState<string | null>(null);
 
   const settingsRef = useRef(settings);
   const extrasRef = useRef<Record<string, unknown>>({});
@@ -138,19 +142,23 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         if (cancelled) return;
         // A non-empty account row wins, unless the user already changed
         // something in this visit. An empty row takes the device copy, which
-        // is what the sign-in prompt promises.
-        if (!isEmptySettings(remote) && !userChanged.current) {
-          const parsed = parseSettings(remote);
-          extrasRef.current = parsed.extras;
-          settingsRef.current = parsed.settings;
-          savedLocal = writeStoredSettings(parsed.settings, parsed.extras);
-          applyDisplayAttributes(parsed.settings, parsed.extras);
-          applyTheme(parsed.settings.theme);
-          setSettings(parsed.settings);
-        } else {
-          savedLocal = writeStoredSettings(settingsRef.current, extrasRef.current);
+        // is what the sign-in prompt promises, and opens the welcome tour.
+        const plan = planAccountLoad(
+          remote,
+          { settings: settingsRef.current, extras: extrasRef.current },
+          userChanged.current,
+        );
+        extrasRef.current = plan.extras;
+        settingsRef.current = plan.settings;
+        setSettings(plan.settings);
+        if (plan.showOnboarding) setOnboardingFor(userId);
+        savedLocal = writeStoredSettings(plan.settings, plan.extras);
+        if (plan.saveToAccount) {
           if (!savedLocal) throw new Error("Could not write local settings");
-          await saveAccountSettings(userId, settingsRef.current, extrasRef.current);
+          await saveAccountSettings(userId, plan.settings, plan.extras);
+        } else {
+          applyDisplayAttributes(plan.settings, plan.extras);
+          applyTheme(plan.settings.theme);
         }
         if (!cancelled) setAccountSync({ userId, status: "account" });
       } catch {
@@ -205,6 +213,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         settings,
         ready,
         signedIn: userId !== null,
+        // Stays true until the tour is finished or closed on this account.
+        onboardingDue: userId !== null && onboardingFor === userId && settings.onboarding === "pending",
         persistence,
         update,
         updateStudy,

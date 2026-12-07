@@ -2,13 +2,6 @@ import type { Json } from "@/types/supabase";
 import { createClient } from "@/lib/supabase/client";
 import { settingsDocument, type Settings } from "./model";
 
-export function isEmptySettings(value: unknown): boolean {
-  return (
-    value == null ||
-    (typeof value === "object" && !Array.isArray(value) && Object.keys(value as object).length === 0)
-  );
-}
-
 export async function loadAccountSettings(userId: string): Promise<unknown | null> {
   const supabase = createClient();
   const { data, error } = await supabase
