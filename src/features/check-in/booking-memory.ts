@@ -3,7 +3,7 @@ import { detroitParts, formatClock } from "@/lib/detroit";
 // A booking the user was looking at when they tapped Book (K3 / SOS-161).
 // LibCal is read-only, so this is the only record that they might be there.
 
-const KEY = "soothespaces:bookings";
+export const BOOKINGS_STORAGE_KEY = "soothespaces:bookings";
 
 export type SavedBooking = {
   roomName: string;
@@ -110,7 +110,7 @@ function browserStore(): Store {
 
 export function readBookings(storage: Store = browserStore()): SavedBooking[] {
   try {
-    const raw = storage?.getItem(KEY);
+    const raw = storage?.getItem(BOOKINGS_STORAGE_KEY);
     if (!raw) return [];
     return parseBookings(JSON.parse(raw) as unknown);
   } catch {
@@ -120,7 +120,7 @@ export function readBookings(storage: Store = browserStore()): SavedBooking[] {
 
 export function writeBookings(bookings: readonly SavedBooking[], storage: Store = browserStore()): void {
   try {
-    storage?.setItem(KEY, JSON.stringify(bookings));
+    storage?.setItem(BOOKINGS_STORAGE_KEY, JSON.stringify(bookings));
   } catch {
     // Storage can be unavailable. Skip the booking quietly.
   }

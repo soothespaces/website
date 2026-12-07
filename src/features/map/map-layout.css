@@ -28,6 +28,26 @@ aside[aria-label="Study spaces"] [data-detail-scroll]::-webkit-scrollbar-thumb {
   }
 }
 
+/* How much of the map the phone sheet covers at its peek: up to 45%, or
+   60% on the rooms map (DA-10). The sheet, the legends above it and the
+   Layers list all read this, so they move together. --map-overlay-top is
+   where a panel growing up the map has to stop: under the phone search bar
+   when it's up, otherwise near the top of the map. */
+[data-map-column] {
+  --map-sheet-peek: 45%;
+  --map-overlay-top: 0.625rem;
+}
+
+[data-map-column][data-sheet-peek="tall"] {
+  --map-sheet-peek: 60%;
+}
+
+@media (width < 48rem) {
+  [data-map-column][data-search-bar] {
+    --map-overlay-top: 4.25rem;
+  }
+}
+
 /*
  * The location card (src/features/check-in/location-prompt.tsx). Its wrapper
  * covers the map column, so these queries measure the map, not the window:

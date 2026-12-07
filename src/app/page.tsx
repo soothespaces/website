@@ -5,6 +5,7 @@ import { PageWidth } from "@/components/page-width";
 import { SceneShowcase } from "@/components/hero/scene-showcase";
 import { COMMONS } from "@/components/hero/scenes";
 import { Button } from "@/components/ui/button";
+import { AccountDeletedToast } from "@/features/account/account-deleted-toast";
 import { ROUTES } from "@/lib/site";
 
 const CONDITIONS = [
@@ -44,6 +45,7 @@ const STEPS = [
 export default function Home() {
   return (
     <>
+      <AccountDeletedToast />
       <section aria-labelledby="hero">
         <PageWidth className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
           <div className="flex flex-col gap-6">

@@ -9,6 +9,7 @@ import { LocationSettingsNote } from "@/features/check-in/location-prompt";
 import { ReplayTourSection } from "@/features/onboarding/replay-tour-section";
 import { StudyPreferencesSection } from "@/features/side-view/preferences/study-preferences-section";
 import { ChoiceGroup } from "./choice-group";
+import { DeleteAccountSection } from "./delete-account";
 import {
   CONTRAST_OPTIONS,
   MOTION_OPTIONS,
@@ -106,6 +107,7 @@ export function SettingsForm() {
           </form>
         </section>
       ) : null}
+      {signedIn ? <DeleteAccountSection /> : null}
     </div>
   );
 }

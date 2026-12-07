@@ -83,7 +83,8 @@ export function MapSheet() {
       : undefined;
   // The rooms map keeps a real drawer height so the floor stays visible and
   // the list scrolls above the Book row. 60% so the first room rows show at
-  // the peek (DA-10).
+  // the peek (DA-10). Other screens peek at up to 45%. Both come from
+  // --map-sheet-peek (map-layout.css), which the legends and Layers read too.
   const roomsMap = route.kind === "rooms-map";
   return (
     <section
@@ -107,7 +108,7 @@ export function MapSheet() {
       } ${
         expanded
           ? "top-0 rounded-none border-t border-border"
-          : `rounded-t-2xl shadow-[0_0_0_1px_var(--border),0_-4px_16px_rgb(0_0_0/0.12)] ${roomsMap ? "h-[60%]" : "max-h-[45%]"}`
+          : `rounded-t-2xl shadow-[0_0_0_1px_var(--border),0_-4px_16px_rgb(0_0_0/0.12)] ${roomsMap ? "h-(--map-sheet-peek)" : "max-h-(--map-sheet-peek)"}`
       }`}
     >
       <Button

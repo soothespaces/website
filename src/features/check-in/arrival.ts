@@ -6,7 +6,7 @@ import { isInsideBuilding } from "@/lib/location";
 
 export const ARRIVAL_DWELL_MS = 60_000;
 
-const ARRIVAL_KEY = "soothespaces:arrival-prompted";
+export const ARRIVAL_KEY = "soothespaces:arrival-prompted";
 
 export type ArrivalPoint = { latitude: number; longitude: number };
 
