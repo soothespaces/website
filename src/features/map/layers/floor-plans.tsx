@@ -169,7 +169,10 @@ export function FloorPlanLayers({
           minzoom={FLOOR_PLAN_MIN_ZOOM - 1}
           filter={["==", ["get", "loc_ObjectNum"], recordNumber]}
           paint={{ "fill-color": colors.card, "fill-opacity": 1 }}
-          beforeId={`${id}-structure`}
+          // Its own slot, just under the plan's band: the structure layer
+          // may not exist yet when the plate mounts (the Source adds its
+          // layers a tick later), and a missing beforeId drops the layer.
+          beforeId={SLOTS.floorPlate}
         />
       ) : null}
     <FloorPrintersLayer plan={plan} rooms={coloring.rooms} />
