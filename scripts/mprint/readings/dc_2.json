@@ -5,6 +5,7 @@
  "height": 2370,
  "dilation": 8,
  "wall": 200,
+ "splitShared": true,
  "readBy": "Claude, from read_rooms.py candidates contact sheets and full-resolution crops, 2026-12-06 (earlier visual read 2026-10-09)",
  "skipped": "Nothing printed was skipped. 2388, 2321K, 2S35, 2S36, 2S43, 2E11, 2V37, 2304 and 2001I were missed by the candidate finder and placed by hand from the sheet; the two FIRST FLOOR - BELOW notes and the two ROOF notes on the west wing are read so those areas drop out. 1356C, 1356D and 1356E are printed with a 1 (first-floor rooms seen from above) and are read as printed.",
  "note": "LibCal (umich-nc.libcal.com, lid 11261, scripts/seed/raw/libcal-items.json on pull request 14) lists interview rooms 2340, 2344, 2348, 2352, 2360, 2364, 2368, 2372, 2374, 2380, 2382, 2384. All but 2374 are printed here; 2374 is not on the sheet. The study-room run is 2360, 2364, 2368, 2372, 2376. LibCal lists 2374 and not 2376. 2378, 2386 and 2388 are on the plan beside 2380-2384 and are not in LibCal. Extensions (2335A-G, 2356A-E, 2321A and the rest) and letter classes (2C corridor, 2S stair, 2E elevator, 2V vestibule) are on the sheet and are not LibCal rooms. At dilation 8 every interview room gets its own region. The library's open floor does not split: the lobby (2420, 2450A, 2450C), the west open area (2430) and the open-to-below edge are one region that takes 2F45, and the corridors, the northeast stacks (2400), the southwest corner (2200), 2330 and 2381 are one region that takes 2397, the number nearest its middle.",

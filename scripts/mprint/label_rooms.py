@@ -60,6 +60,47 @@ def segment(gray: np.ndarray, dilation: int, wall: int) -> tuple[np.ndarray, lis
     return labels, keep
 
 
+def apply_splits(labels: np.ndarray, splits: list[dict]) -> dict[int, str]:
+    """
+    Split regions that hold several printed numbers (an open floor with no
+    walls between its areas) between those numbers: each pixel goes to the
+    nearest one. `splits` is [{"region": id, "points": [[x, y, number], ...]}],
+    from read_rooms.py grow with "splitShared". Relabels `labels` in place and
+    returns each new region's number. Deterministic, so the vectorizer gets
+    the same regions grow labeled.
+    """
+    next_id = int(labels.max()) + 1
+    added: dict[int, str] = {}
+    for split in splits:
+        ys, xs = np.nonzero(labels == split["region"])
+        if len(xs) == 0:
+            continue
+        points = np.asarray([[p[0], p[1]] for p in split["points"]], dtype=float)
+        owner = np.empty(len(xs), dtype=np.int64)
+        # In chunks: an open floor can be millions of pixels.
+        for start in range(0, len(xs), 500_000):
+            dx = xs[start:start + 500_000, None] - points[None, :, 0]
+            dy = ys[start:start + 500_000, None] - points[None, :, 1]
+            owner[start:start + 500_000] = np.argmin(dx * dx + dy * dy, axis=1)
+        for k, point in enumerate(split["points"]):
+            pick = owner == k
+            labels[ys[pick], xs[pick]] = next_id
+            added[next_id] = str(point[2])
+            next_id += 1
+    return added
+
+
+def segment_labeled(gray: np.ndarray, spec: dict) -> tuple[np.ndarray, list[int]]:
+    """segment() for a labels file, with any splits it records applied."""
+    labels, keep = segment(gray, spec["dilation"], spec["wall"])
+    splits = spec.get("splits") or []
+    if splits:
+        added = apply_splits(labels, splits)
+        split = {s["region"] for s in splits}
+        keep = sorted((set(keep) - split) | set(added))
+    return labels, keep
+
+
 def sha256(path: str) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -139,7 +180,7 @@ def load_labels(args) -> tuple[dict, np.ndarray, Image.Image, np.ndarray]:
     if spec["sha256"] != sha256(args.image):
         sys.exit(f"{args.image} differs from the image {args.labels} was labeled on (sha256 mismatch). Re-run sheet.")
     rgb, gray = load_plan(args.image)
-    labels, keep = segment(gray, spec["dilation"], spec["wall"])
+    labels, keep = segment_labeled(gray, spec)
     unknown = sorted(set(spec["labels"]) - {str(i) for i in keep}, key=int)
     unlabeled = sorted({str(i) for i in keep} - set(spec["labels"]), key=int)
     if unknown or unlabeled:

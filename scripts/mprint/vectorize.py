@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
 from geom import apply_homography, lnglat_homography, mask_polygons, signed_area
-from label_rooms import load_plan, segment, sha256
+from label_rooms import load_plan, segment, segment_labeled, sha256
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
@@ -187,7 +187,7 @@ def vectorize(image: str, labels_path: str | None, simplify: float, corners_path
         spec = json.loads(Path(labels_path).read_text())
         if spec["sha256"] != sha256(image):
             sys.exit(f"{image} differs from the image {labels_path} was labeled on. Re-run label_rooms.py sheet.")
-        labels, keep = segment(gray, spec["dilation"], spec["wall"])
+        labels, keep = segment_labeled(gray, spec)
         # A labels file from read_rooms.py may name regions under segment()'s
         # size cutoff (a numbered closet); those only have to exist.
         unknown = sorted({k for k in spec["labels"] if not 0 < int(k) <= int(labels.max())}, key=int)
