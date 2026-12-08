@@ -3,7 +3,7 @@
 -- hand: change overrides.json or re-fetch, then rebuild.
 --
 -- 466 buildings (446 with footprints), 88 spaces (77 listed),
--- 224 LibCal bookable items (203 listed, 193 linked to a space), 184 space locations,
+-- 224 LibCal bookable items (203 listed, 193 linked to a space), 185 space locations,
 -- 963 Library opening-hours rows, 133 from ITS and University Unions pages,
 -- 2653 building entrances (1281 linked to a building).
 -- 27 Google places (scripts/serpapi/raw/places/), 128 Google opening-hours rows, 522 popular-times rows.
@@ -2643,6 +2643,7 @@ insert into public.space_locations (space_id, floor, room_number, created_by)
 select s.id, v.floor, v.room_number, 'seed'
 from (values
   ('angell-hall-fishbowl', 0::smallint, 'G440'),
+  ('art-architecture-and-engineering-library-floor-2-computing-spaces', 2::smallint, '2200'),
   ('art-architecture-and-engineering-library-floor-2-computing-spaces', 2::smallint, '2430'),
   ('art-architecture-and-engineering-library-floor-2-computing-spaces', 2::smallint, '2450A'),
   ('art-architecture-and-engineering-library-floor-2-lobby-spaces', 2::smallint, '2420'),
@@ -2671,7 +2672,7 @@ from (values
   ('duderstadt-center-interview-rooms', 2::smallint, '2380'),
   ('duderstadt-center-interview-rooms', 2::smallint, '2382'),
   ('duderstadt-center-interview-rooms', 2::smallint, '2384'),
-  ('fine-arts-library-floor-2', 2::smallint, '260'),
+  ('fine-arts-library-floor-2', 2::smallint, '230'),
   ('ford-robotics-building-3000', 3::smallint, '3000'),
   ('fxb-caen-lab', 0::smallint, 'B085'),
   ('fxb-student-conference-spaces', 1::smallint, '1133B'),
