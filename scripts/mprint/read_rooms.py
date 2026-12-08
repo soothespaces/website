@@ -40,7 +40,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
-from label_rooms import font, load_plan, segment, sha256
+from label_rooms import apply_splits, font, load_plan, segment, sha256
 from room_names import classify
 
 HERE = Path(__file__).resolve().parent
@@ -212,6 +212,22 @@ def grow(image: str, readings_path: str, dilation: int | None = None, wall: int 
         else:
             claims.setdefault(region, []).append(reading)
 
+    splits = []
+    if spec.get("splitShared"):
+        # An open floor drawn without walls between its areas is one region
+        # with several printed numbers (Duderstadt 2's lobby 2420/2450C and
+        # west area 2430/2450A). Split it between them, nearest number wins.
+        for region, found in sorted(claims.items()):
+            if len(found) > 1:
+                splits.append({"region": region, "points": [[r["x"], r["y"], r["text"]] for r in found]})
+        added = apply_splits(labels, splits)
+        for split in splits:
+            claims.pop(split["region"], None)
+            keep.discard(split["region"])
+        for region, number in added.items():
+            claims[region] = [{"text": number}]
+            keep.add(region)
+
     keep_list = sorted(keep | set(claims) | blocked)
     keep = set(keep_list)
     assigned: dict[int, str] = {}
@@ -257,6 +273,7 @@ def grow(image: str, readings_path: str, dilation: int | None = None, wall: int 
         "wall": wall,
         "labeledBy": f"read_rooms.py grow from {Path(readings_path).name}",
         "labels": {str(r): assigned.get(r) for r in keep_list},
+        **({"splits": splits} if splits else {}),
     }
     report = {
         "readings": len(spec["readings"]),

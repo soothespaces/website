@@ -20,6 +20,7 @@ from geom import (
     signed_area,
     simplify_ring,
 )
+from label_rooms import apply_splits
 from read_rooms import grow, libcal_room
 from vectorize import vectorize
 
@@ -291,6 +292,30 @@ class GrowTests(unittest.TestCase):
         self.assertEqual(sorted(n for n in result["labels"].values() if n), ["3001", "3001", "3002"])
         self.assertEqual([m["into"] for m in report["merges"]], ["3001"])
         self.assertEqual(report["unplaced"], [])
+
+
+class SplitTests(unittest.TestCase):
+    def test_open_region_splits_between_its_printed_numbers(self):
+        # One open region (id 1) with two numbers printed in it, and a walled
+        # room (id 2) that stays as it is.
+        labels = np.zeros((10, 20), dtype=np.int32)
+        labels[:, :14] = 1
+        labels[:, 16:] = 2
+        added = apply_splits(labels, [{"region": 1, "points": [[2, 5, "2420"], [12, 5, "2430"]]}])
+        self.assertEqual(sorted(added.values()), ["2420", "2430"])
+        self.assertFalse((labels == 1).any())
+        left = [k for k, v in added.items() if v == "2420"][0]
+        right = [k for k, v in added.items() if v == "2430"][0]
+        # Nearest number wins: columns 0-6 go left, 8-13 right (7 is the tie).
+        self.assertTrue((labels[:, :7] == left).all())
+        self.assertTrue((labels[:, 8:14] == right).all())
+        self.assertTrue((labels[:, 16:] == 2).all())
+        # The same input gives the same ids, so grow and vectorize agree.
+        again = np.zeros((10, 20), dtype=np.int32)
+        again[:, :14] = 1
+        again[:, 16:] = 2
+        self.assertEqual(apply_splits(again, [{"region": 1, "points": [[2, 5, "2420"], [12, 5, "2430"]]}]), added)
+        self.assertTrue((again == labels).all())
 
 
 if __name__ == "__main__":

@@ -116,6 +116,14 @@ holds hand-kept room facts (Clark Commons is 3045); their names go on the map
 as `roomName`. The step-by-step is the repo skill
 [`.claude/skills/label-floor`](../../.claude/skills/label-floor/SKILL.md).
 
+An open floor drawn without walls between its areas is one region holding
+several printed numbers (Duderstadt floor 2's lobby 2420 and 2450C, its west
+area 2430 and 2450A). Set `"splitShared": true` in that floor's readings and
+`grow` splits each such region between its numbers, each pixel going to the
+nearest one; the labels file records the splits (`splits`) so `vectorize.py`
+draws the same rooms. Floors without the flag keep one room per region, named
+for the number nearest its middle.
+
 `room_names.py` classifies a printed number: plain room, lettered extension
 (`2335A`), or a letter class (`2S` stair, `2C` corridor, `2E` elevator, `2V`
 vestibule). Only plain rooms are matched to LibCal. `readings/dc_2.json` is
